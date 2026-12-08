@@ -160,7 +160,8 @@ def evaluate_register(
             orig_edits += levenshtein(g_orig, p_orig)
             orig_ref_chars += len(g_orig)
 
-            if "translation" in g_block or "translation" in p_block:
+            # a gold file may verify only the original text: then the translation is not scored
+            if "translation" in g_block:
                 g_trans = normalize_text(str(g_block.get("translation", "")))
                 p_trans = normalize_text(str(p_block.get("translation", "")))
                 trans_edits += levenshtein(g_trans, p_trans)
@@ -255,8 +256,11 @@ def render_eval_report(report: dict) -> str:
         f"Eval: {report['dir']} vs gold ({report['gold']})",
         f"Records: matched={rec['matched']}, missing={rec['missing']}, extra={rec['extra']}",
         f"CER original: {cer['original']:.2%} ({cer['original_edits']}/{cer['original_ref_chars']})",
-        f"CER translation: {cer['translation']:.2%} ({cer['translation_edits']}/{cer['translation_ref_chars']})",
     ]
+    if cer["translation_ref_chars"]:
+        lines.append(f"CER translation: {cer['translation']:.2%} ({cer['translation_edits']}/{cer['translation_ref_chars']})")
+    else:
+        lines.append("CER translation: not scored (gold has no translations)")
     if report["fields"]:
         lines.append("Fields:")
         for key, data in report["fields"].items():

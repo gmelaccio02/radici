@@ -90,3 +90,27 @@ def test_eval_cer_fields_records_and_uncertainty(tmp_path: Path, capsys) -> None
     assert main(["transcribe", "eval", str(reg), "--gold", str(gold_dir)]) == 0
     out_text = capsys.readouterr().out
     assert "CER original:" in out_text and "Uncertainty [?]:" in out_text
+
+
+def test_translation_not_scored_when_gold_has_none(tmp_path) -> None:
+    import json
+    import shutil
+    from pathlib import Path
+
+    from radici.transcribe.eval import evaluate_register, render_eval_report
+
+    example = Path(__file__).resolve().parents[1] / "examples" / "carignano-1811"
+    register = tmp_path / "reg"
+    shutil.copytree(example, register)
+    gold = register / "gold"
+    gold.mkdir()
+    for path in (register / "transcriptions").glob("*.json"):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for page in data["pages"]:
+            for block in page["blocks"]:
+                block.pop("translation", None)
+        (gold / path.name).write_text(json.dumps(data), encoding="utf-8")
+    report = evaluate_register(register, gold)
+    assert report["cer"]["translation_ref_chars"] == 0
+    assert report["cer"]["original_edits"] == 0
+    assert "not scored" in render_eval_report(report)
