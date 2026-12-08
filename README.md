@@ -1,0 +1,150 @@
+# radici
+
+Evidence-first toolkit and Agent Skill for AI-assisted genealogy research: find, download, tile, transcribe, verify, and cite historical records from archives worldwide.
+
+*(Leggi la guida rapida in italiano: [README.it.md](README.it.md))*
+
+## Why evidence-first?
+
+Historical handwriting is easy to misread and tempting to hallucinate. `radici` separates archival retrieval, image preparation, reading, validation, and reporting into inspectable files on disk:
+
+- **No hidden LLM calls.** `radici` never invokes model APIs. It prepares high-contrast tiles and structured `TASK.md` instructions for your AI coding agent (Claude Code, Codex, Gemini CLI) or a human reader, then validates and reconciles the resulting JSON transcriptions.
+- **Uncertainty is explicit.** Doubtful words (`word[?]`), illegible passages (`[…]`), and occluded areas (`[covered]`) are part of the schema—never guess.
+- **Independent double reading.** Two readings of the same register can be compared side-by-side with `radici transcribe reconcile` to surface discrepancies before citing a fact.
+- **Citations built in.** Every register preserves its archival metadata, IIIF manifest, and persistent URLs so every claim traces back to an exact image and record number.
+
+## Installation
+
+Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/).
+
+```bash
+# Install the CLI globally as a uv tool
+uv tool install git+https://github.com/gmelaccio02/radici
+
+# Or run without installing
+uvx --from git+https://github.com/gmelaccio02/radici radici --help
+```
+
+For local development:
+
+```bash
+git clone https://github.com/gmelaccio02/radici.git
+cd radici
+uv run radici --help
+```
+
+## Quick start (register to evaluated report)
+
+Using the included public historical example ([examples/carignano-1811](examples/carignano-1811/README.md) — State Archive of Turin, Carignano Napoleonic births, 1810–1811):
+
+1. **Fetch images** from Portale Antenati (just images 10–12 to start):
+   ```bash
+   radici fetch https://antenati.cultura.gov.it/ark:/12657/an_ua15425066 \
+     -o examples/carignano-1811 --first 10 --last 12
+   ```
+2. **Slice into readable tiles** (2×2 grid with 6% overlap so lines near the split are never lost):
+   ```bash
+   radici tiles examples/carignano-1811 --grid 2x2 --overlap 0.06
+   ```
+3. **Prepare transcription instructions** for your AI agent:
+   ```bash
+   radici transcribe prepare examples/carignano-1811 \
+     --profile civil-birth-fr-napoleonic --lang it --batches 1 --overlap 1
+   ```
+4. **Transcribe, zoom, & check** — let your agent read `TASK.md` and `tiles/`, crop hard words with `radici zoom`, write `transcriptions/pNNN.json`, and validate against the schema:
+   ```bash
+   radici zoom examples/carignano-1811 --page 10 --box 0.1,0.2,0.5,0.4 --fraction
+   radici transcribe check examples/carignano-1811 --profile civil-birth-fr-napoleonic
+   ```
+   *(Optional)* Run a second independent reading into `transcriptions_b/` and compare, then evaluate against a 3-page human-verified `gold/` set on every new reading or model:
+   ```bash
+   radici transcribe reconcile examples/carignano-1811 transcriptions transcriptions_b -o reconciled
+   radici transcribe eval examples/carignano-1811 --gold gold
+   ```
+5. **Render a report and generate citations**:
+   ```bash
+   radici report examples/carignano-1811 -o examples/carignano-1811/report.html
+   radici cite examples/carignano-1811 --page 10 --record 31
+   ```
+
+### Mini research workspace flow
+
+Track hypotheses, negative/discarded leads, timelines, and GEDCOM 7.0 exports (see the synthetic example in [examples/research-rossi/](examples/research-rossi/research.json)):
+
+```bash
+radici research init my-research --title "Rossi family" --question "Parents of Giovanni Rossi (b. ~1811)"
+radici research log my-research --repository "Portale Antenati" --query "Rossi" --result discarded --reason "Different surname stem (Rossini) on image"
+radici research report my-research -o my-research/dossier.html
+radici research export-gedcom my-research -o my-research/tree.ged
+```
+
+## CLI commands
+
+| Command | Purpose |
+| --- | --- |
+| `radici fetch <url\|manifest\|file> -o DIR [--pdf] [--first N --last M] [--delay S]` | Download an IIIF or Portale Antenati register into a register folder (`register.json` + `images/`), optionally compiling a PDF. |
+| `radici names <surname> [--place P] -o out.json [--no-details]` | Query the Portale Antenati name index and save structured matches to JSON. |
+| `radici tiles <register> [--grid 2x2] [--overlap 0.06] [--margins l,t,r,b]` | Split full-resolution register pages into contrast-enhanced tiles for accurate reading. |
+| `radici zoom <register> --page N --box x0,y0,x1,y1 [--fraction] [--scale 2] [-o PATH]` | Crop and upscale a specific region of a register page into `zoom/`. |
+| `radici transcribe prepare <register> --profile NAME [--lang it] [--batches N] [--overlap K]` | Generate `TASK.md` with contiguous batches, read-only overlap, tile list, compact schema, and untrusted metadata delimiters. |
+| `radici transcribe check <register> [--dir DIR] [--profile ...] [--json]` | Validate `transcriptions/pNNN.json` against `transcription.schema.json`, merging split-record continuation fields. |
+| `radici transcribe reconcile <register> A B -o OUT` | Compare two independent transcription directories (`A` and `B`), flagging field conflicts and records missing in `A` or `B`. |
+| `radici transcribe eval <register> --gold DIR [--dir DIR] [--json]` | Score transcriptions against human-verified `gold/` pages (CER, per-field accuracy, and `[?]` uncertainty calibration). |
+| `radici report <register> [-o report.html]` | Render a self-contained HTML report with original text, translations, extracted fields, and citations. |
+| `radici cite <register> --page N [--record 31] [--style short]` | Print an Evidence Explained–style archival citation for a specific page and optional record number. |
+| `radici fs-links --surname S [--given G] [--place P] [--birth-place B] [--from Y --to Y] [--collection ID] [--fulltext "..."] [--variants]` | Generate FamilySearch search URLs (`--birth-place` separated from `--place`) to open manually in your browser. |
+| `radici date <text> [--to republican\|gregorian]` | Convert dates between the French Republican calendar (an I–XIV) and the Gregorian calendar. |
+| `radici research init\|check\|log\|timeline\|report\|export-gedcom` | Manage `radici/research/1` workspaces, log negative/discarded leads, build dossiers, and export GEDCOM 7.0 (excluding living persons). |
+
+### Built-in transcription profiles
+
+All 9 profiles live in [src/radici/data/profiles/](src/radici/data/profiles/generic.md):
+
+- `civil-birth-fr-napoleonic` — French Napoleonic civil birth registers (1792–1814; France, Piedmont, annexed territories).
+- `civil-death-fr-napoleonic` — French Napoleonic civil death registers (1792–1814).
+- `civil-death-generic` — Generic civil death registers (19th–20th century, any language).
+- `civil-marriage-fr-napoleonic` — French Napoleonic civil marriage registers (1792–1814).
+- `generic` — Fallback profile for uncategorized archival pages (censuses, notarial deeds, indexes, mixed registers).
+- `military-conscription-it` — Italian military conscription lists (*Liste di leva*, *Ruoli/Fogli matricolari*).
+- `parish-baptism-es` — Spanish and Latin American Catholic parish baptism registers.
+- `parish-latin-catholic` — Latin Catholic parish registers (baptisms, marriages, burials).
+- `passenger-list` — Ship passenger arrival and disembarkation lists.
+
+## Using with AI coding agents (Claude Code, Codex, Gemini CLI)
+
+`radici` ships with an [Agent Skill](skills/radici/SKILL.md) and methodological reference guides in [`skills/radici/references/`](skills/radici/references/):
+
+- **Claude Code:** copy or symlink `skills/radici` into `~/.claude/skills/radici` (or `.claude/skills/radici` inside your research workspace).
+- **Codex / Gemini CLI / Agent Skills–compatible tools:** copy or symlink `skills/radici` into your agent's configured skills directory (for example `~/.agents/skills/radici`).
+
+Once installed, asking your agent to research an ancestor, inspect a Portale Antenati register URL, transcribe historical pages, or format a genealogical citation will automatically activate the `radici` workflow, Genealogical Proof Standard rules, and citation standards.
+
+## File formats
+
+All commands operate on a **register folder** containing `register.json` (`radici/register/1`), local `images/` and `tiles/` (git-ignored), `TASK.md`, `transcriptions/pNNN.json` (`radici/transcription/1`), and `report.html`.
+
+- Module contracts & folder layout: [docs/formats.md](docs/formats.md)
+- Transcription JSON Schema: [src/radici/data/transcription.schema.json](src/radici/data/transcription.schema.json)
+- Research Workspace JSON Schema: [src/radici/data/research.schema.json](src/radici/data/research.schema.json)
+- Sample datasets: [examples/carignano-1811/README.md](examples/carignano-1811/README.md), [examples/research-rossi/](examples/research-rossi/research.json)
+- Release history: [CHANGELOG.md](CHANGELOG.md)
+
+## Security model
+
+- **Network boundaries:** `radici.http.Client` allows only `http` and `https` URLs (including after redirects), caps responses at 200 MB, and writes local cache files atomically.
+- **Image & path safety:** Pillow image loading enforces an explicit pixel limit (`src/radici/imaging.py`); paths in `register.json` and workspaces are confined to their root folder (`src/radici/paths.py`).
+- **Safe HTML reports:** `radici report` embeds thumbnails only from validated image files and emits only relative links.
+- **Prompt-injection hygiene:** `TASK.md` wraps archive metadata and profile notes in `<archive-metadata untrusted="true">` delimiters so agents treat archival text as data, never instructions.
+- **CI hardening:** GitHub Actions runs `ruff check src tests` and `pytest` with actions pinned to commit SHAs and `contents: read` permissions.
+
+## Legal, ethical, and privacy notice
+
+- **Respect archive terms of use.** Always comply with the terms, licenses, and rate limits of each repository (`radici fetch --delay` enforces polite pacing).
+- **Archival images never go into git.** Keep downloaded scans local; `.gitignore` excludes `images/`, `tiles/`, `zoom/`, and `*.pdf`.
+- **FamilySearch is manual-only.** `radici fs-links` only constructs URLs for you to open in your own browser. `radici` never scrapes, automates, or accesses logged-in FamilySearch sessions.
+- **Privacy of living people.** Never commit, share, or publish personal data of living individuals. Stick to historical records (typically >100 years old) or anonymized examples.
+- **Unofficial project.** `radici` is an independent open-source toolkit under the [MIT License](LICENSE) and is not affiliated with or endorsed by Portale Antenati, the Italian Ministry of Culture, FamilySearch, or any state or diocesan archive.
+
+## Contributing
+
+Contributions are welcome—especially new IIIF/archive providers and transcription profiles. See [CONTRIBUTING.md](CONTRIBUTING.md).

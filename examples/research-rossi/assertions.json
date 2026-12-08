@@ -1,0 +1,55 @@
+{
+  "schema": "radici/research/1",
+  "items": [
+    {
+      "id": "A1",
+      "source": "S1",
+      "statement": "Giovanni Rossi was baptized on 1822-03-19 in Carignano.",
+      "person": "P1",
+      "field": "baptism",
+      "value": "1822-03-19",
+      "information": "primary",
+      "evidence": "direct"
+    },
+    {
+      "id": "A2",
+      "source": "S2",
+      "statement": "Giovanni Rossi married Maria Bianchi on 1850-05-11 in Carignano.",
+      "person": "P1",
+      "field": "marriage",
+      "value": "1850-05-11",
+      "information": "primary",
+      "evidence": "direct"
+    },
+    {
+      "id": "A3",
+      "source": "S3",
+      "statement": "Luigi Rossi was born on 1855-08-04 in Carignano to Giovanni Rossi and Maria Bianchi.",
+      "person": "P3",
+      "field": "birth",
+      "value": "1855-08-04",
+      "information": "primary",
+      "evidence": "direct"
+    },
+    {
+      "id": "A4",
+      "source": "S4",
+      "statement": "Juan Rossi (aged 60, blacksmith from Carignano) arrived in Buenos Aires on 1882-10-14 with Maria Bianchi and Luigi Rossi.",
+      "person": "P1",
+      "field": "migration",
+      "value": "1882-10-14",
+      "information": "secondary",
+      "evidence": "direct"
+    },
+    {
+      "id": "A5",
+      "source": "S4",
+      "statement": "Passenger list gives origin as Carignano, contradicting the hypothesis of origin in Naples.",
+      "person": "P1",
+      "field": "origin",
+      "value": "Carignano",
+      "information": "secondary",
+      "evidence": "indirect"
+    }
+  ]
+}

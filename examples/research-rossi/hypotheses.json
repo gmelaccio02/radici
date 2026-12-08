@@ -1,0 +1,23 @@
+{
+  "schema": "radici/research/1",
+  "items": [
+    {
+      "id": "H1",
+      "statement": "Giovanni Rossi of Carignano emigrated to Buenos Aires in 1882 with Maria Bianchi and Luigi Rossi.",
+      "status": "proven",
+      "for": ["A1", "A2", "A3", "A4"],
+      "against": [],
+      "decisive_document": "S4 (fictional passenger arrival list matching age, occupation, town, wife, and son)",
+      "reasoning": "Names, ages, occupation, and town of origin align across Italian civil/parish records and the Argentine arrival list."
+    },
+    {
+      "id": "H2",
+      "statement": "Juan Rossi of the 1882 Buenos Aires arrival list originated in Naples.",
+      "status": "rejected",
+      "for": [],
+      "against": ["A4", "A5"],
+      "decisive_document": "S4",
+      "reasoning": "The arrival list explicitly states Carignano as town of origin and matches the Piedmontese family unit."
+    }
+  ]
+}

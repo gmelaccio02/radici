@@ -1,0 +1,170 @@
+{
+  "schema": "radici/transcription/1",
+  "image": 12,
+  "reader": "claude (AI reading, not human-verified)",
+  "pages": [
+    {
+      "side": "left",
+      "kind": "records",
+      "blocks": [
+        {
+          "kind": "record",
+          "number": "37",
+          "margin": "Lanterno[?] Joseph Antoine",
+          "continues_from_previous": true,
+          "continues_on_next": false,
+          "original": "… de trente-huit ans négociant de savon domicilié en cette commune, lequel nous a présenté un enfant de sexe masculin né le seize de janvier courant à onze heures du soir, de lui déclarant et de Marie Dominique Gamba[?] son épouse domiciliée en cette commune, et auquel enfant il a dit de vouloir donner les prénoms de Joseph Antoine. Ces présentations et déclarations faites en présence des sieurs Jean Augustin Testa secrétaire de la mairie âgé de soixante-trois ans, et Jean Baptiste Arduino huissier âgé de trente-trois ans, qui ont signé avec nous après lecture, le comparant ayant dit de ne pas savoir écrire.",
+          "original_lang": "fr",
+          "translation": "… trentotto anni, commerciante di sapone, domiciliato in questo comune, il quale ci ha presentato un bambino di sesso maschile nato il sedici gennaio corrente alle undici di sera, da lui dichiarante e da Maria Domenica (Marie Dominique) Gamba[?] sua moglie, domiciliata in questo comune, e al quale bambino ha detto di voler dare i nomi di Giuseppe Antonio (Joseph Antoine). Queste presentazioni e dichiarazioni sono state fatte in presenza dei signori Giovanni Agostino (Jean Augustin) Testa, segretario del municipio, di sessantatré anni, e Giovanni Battista (Jean Baptiste) Arduino, usciere, di trentatré anni, i quali hanno firmato con noi dopo lettura, avendo il comparente dichiarato di non saper scrivere.",
+          "translation_lang": "it",
+          "signatures": [
+            "Jean Augustin Testa",
+            "Jean Baptiste Arduino",
+            "[firma del sindaco]"
+          ],
+          "fields": {
+            "witnesses": [
+              "Jean Augustin Testa, segretario del municipio, 63 anni",
+              "Jean Baptiste Arduino, usciere, 33 anni"
+            ]
+          },
+          "uncertain": [
+            "cognome Lanterno[?]",
+            "mestiere 'de savon'[?]",
+            "cognome della madre Gamba[?]"
+          ]
+        },
+        {
+          "kind": "record",
+          "number": "38",
+          "margin": "Capello Jean Baptiste",
+          "continues_from_previous": false,
+          "continues_on_next": false,
+          "original": "L'an mil huit cent onze ce jourd'hui dix-neuf de janvier à neuf heures du matin, par devant nous maire soussigné faisant fonction d'officier de l'état civil de la commune de Carignan, département du Pô, est comparu Jean Capello âgé de trente-cinq ans tisserand domicilié en cette commune, lequel nous a présenté un enfant de sexe masculin né le dix-sept[?] de janvier courant à trois heures après minuit, de lui déclarant et de Hyacinthe Chiesa son épouse domiciliée de même en cette commune, et auquel enfant il a dit de vouloir donner les prénoms de Jean Baptiste. Ces présentations et déclarations faites en présence des sieurs Jean Augustin Testa secrétaire de la mairie âgé de soixante-trois ans, et Jean Baptiste Arduino huissier âgé de trente-trois ans, qui ont signé avec nous et le comparant après lecture.",
+          "original_lang": "fr",
+          "translation": "L'anno milleottocentoundici, oggi diciannove gennaio, alle nove del mattino, davanti a noi sindaco sottoscritto, facente funzione di ufficiale dello stato civile del comune di Carignano, dipartimento del Po, è comparso Giovanni (Jean) Capello, di trentacinque anni, tessitore, domiciliato in questo comune, il quale ci ha presentato un bambino di sesso maschile nato il diciassette[?] gennaio corrente alle tre dopo mezzanotte, da lui dichiarante e da Giacinta (Hyacinthe) Chiesa sua moglie, domiciliata anch'ella in questo comune, e al quale bambino ha detto di voler dare i nomi di Giovanni Battista (Jean Baptiste). Queste presentazioni e dichiarazioni sono state fatte in presenza dei signori Giovanni Agostino (Jean Augustin) Testa, segretario del municipio, di sessantatré anni, e Giovanni Battista (Jean Baptiste) Arduino, usciere, di trentatré anni, i quali hanno firmato con noi e con il comparente dopo lettura.",
+          "translation_lang": "it",
+          "signatures": [
+            "Jean Augustin Testa",
+            "Jean Baptiste Arduino",
+            "Capello Giovanni",
+            "[firma del sindaco]"
+          ],
+          "fields": {
+            "event_type": "birth",
+            "record_date": "1811-01-19",
+            "record_time": "9 del mattino",
+            "event_date": "1811-01-17[?]",
+            "event_time": "3 dopo mezzanotte",
+            "surname": "Capello",
+            "given_name": "Jean Baptiste",
+            "given_name_normalized": "Giovanni Battista",
+            "sex": "M",
+            "father": "Jean Capello",
+            "father_age": "35",
+            "father_occupation": "tisserand (tessitore)",
+            "mother": "Hyacinthe Chiesa",
+            "residence": "comune di Carignano",
+            "informant": "il padre",
+            "witnesses": [
+              "Jean Augustin Testa, segretario del municipio, 63 anni",
+              "Jean Baptiste Arduino, usciere, 33 anni"
+            ],
+            "notes": "il padre firma «Capello Giovanni»",
+            "event_place": "Carignano"
+          },
+          "uncertain": [
+            "giorno di nascita dix-sept[?] (parola finale troncata a margine)"
+          ]
+        }
+      ]
+    },
+    {
+      "side": "right",
+      "kind": "records",
+      "blocks": [
+        {
+          "kind": "record",
+          "number": "39",
+          "margin": "Boccardo[?] Jean",
+          "continues_from_previous": false,
+          "continues_on_next": false,
+          "original": "L'an mil huit cent onze ce jourd'hui vingt de janvier à dix heures du matin, par devant nous maire soussigné faisant fonction d'officier de l'état civil de la commune de Carignan, département du Pô, est comparu Jean Boccardo[?] âgé de trente-quatre ans cultivateur domicilié sur ce territoire, lequel nous a présenté un enfant de sexe masculin né le dix-huit de janvier courant à dix heures du soir, de lui déclarant et de Catherine Mejnardi[?] son épouse domiciliée comme dessus, et auquel enfant il a dit de vouloir donner les prénoms de Jean. Ces présentations et déclarations faites en présence des sieurs Jean Augustin Testa secrétaire de la mairie âgé de soixante-trois ans, et Jean Baptiste Arduino huissier âgé de trente-trois ans, qui ont signé avec nous après lecture, le comparant ayant dit de ne pas savoir écrire.",
+          "original_lang": "fr",
+          "translation": "L'anno milleottocentoundici, oggi venti gennaio, alle dieci del mattino, davanti a noi sindaco sottoscritto, facente funzione di ufficiale dello stato civile del comune di Carignano, dipartimento del Po, è comparso Giovanni (Jean) Boccardo[?], di trentaquattro anni, coltivatore, domiciliato sul territorio di questo comune, il quale ci ha presentato un bambino di sesso maschile nato il diciotto gennaio corrente alle dieci di sera, da lui dichiarante e da Caterina (Catherine) Mejnardi[?] sua moglie, domiciliata come sopra, e al quale bambino ha detto di voler dare i nomi di Giovanni. Queste presentazioni e dichiarazioni sono state fatte in presenza dei signori Giovanni Agostino (Jean Augustin) Testa, segretario del municipio, di sessantatré anni, e Giovanni Battista (Jean Baptiste) Arduino, usciere, di trentatré anni, i quali hanno firmato con noi dopo lettura, avendo il comparente dichiarato di non saper scrivere.",
+          "translation_lang": "it",
+          "signatures": [
+            "Jean Augustin Testa",
+            "Jean Baptiste Arduino",
+            "[firma del sindaco]"
+          ],
+          "fields": {
+            "event_type": "birth",
+            "record_date": "1811-01-20",
+            "record_time": "10 del mattino",
+            "event_date": "1811-01-18",
+            "event_time": "10 di sera",
+            "surname": "Boccardo[?]",
+            "given_name": "Jean",
+            "given_name_normalized": "Giovanni",
+            "sex": "M",
+            "father": "Jean Boccardo[?]",
+            "father_age": "34",
+            "father_occupation": "cultivateur (coltivatore)",
+            "mother": "Catherine Mejnardi[?]",
+            "residence": "territorio di Carignano",
+            "informant": "il padre",
+            "witnesses": [
+              "Jean Augustin Testa, segretario del municipio, 63 anni",
+              "Jean Baptiste Arduino, usciere, 33 anni"
+            ],
+            "event_place": "Carignano"
+          },
+          "uncertain": [
+            "cognome Boccardo[?] (scritto Bocardo/Boceardo)",
+            "cognome della madre Mejnardi[?]"
+          ]
+        },
+        {
+          "kind": "record",
+          "number": "40",
+          "margin": "Canavesio Jean Baptiste",
+          "continues_from_previous": false,
+          "continues_on_next": false,
+          "original": "L'an mil huit cent onze ce jourd'hui vingt de janvier à quatre heures après midi, par devant nous maire soussigné faisant fonction d'officier de l'état civil de la commune de Carignan, département du Pô, est comparu Canavesio Jean Baptiste âgé de trente ans cultivateur domicilié sur ce territoire, lequel nous a présenté un enfant de sexe masculin né le douze de janvier courant à six heures du matin, de lui déclarant et de Lucie Canavesio son épouse domiciliée de même sur ce territoire, et auquel enfant il a dit de vouloir donner les prénoms de Jean Baptiste. Ces présentations et déclarations faites en présence des sieurs Jean Augustin Testa secrétaire de la mairie âgé de soixante-trois ans, et Jean Baptiste Arduino huissier âgé de trente-trois ans, qui ont signé avec nous après lecture, le comparant ayant dit de ne pas savoir écrire.",
+          "original_lang": "fr",
+          "translation": "L'anno milleottocentoundici, oggi venti gennaio, alle quattro del pomeriggio, davanti a noi sindaco sottoscritto, facente funzione di ufficiale dello stato civile del comune di Carignano, dipartimento del Po, è comparso Giovanni Battista (Jean Baptiste) Canavesio, di trenta anni, coltivatore, domiciliato sul territorio di questo comune, il quale ci ha presentato un bambino di sesso maschile nato il dodici gennaio corrente alle sei del mattino, da lui dichiarante e da Lucia (Lucie) Canavesio sua moglie, domiciliata anch'ella sul territorio di questo comune, e al quale bambino ha detto di voler dare i nomi di Giovanni Battista. Queste presentazioni e dichiarazioni sono state fatte in presenza dei signori Giovanni Agostino (Jean Augustin) Testa, segretario del municipio, di sessantatré anni, e Giovanni Battista (Jean Baptiste) Arduino, usciere, di trentatré anni, i quali hanno firmato con noi dopo lettura, avendo il comparente dichiarato di non saper scrivere.",
+          "translation_lang": "it",
+          "signatures": [
+            "Jean Augustin Testa",
+            "Jean Baptiste Arduino",
+            "[firma del sindaco]"
+          ],
+          "fields": {
+            "event_type": "birth",
+            "record_date": "1811-01-20",
+            "record_time": "4 del pomeriggio",
+            "event_date": "1811-01-12",
+            "event_time": "6 del mattino",
+            "surname": "Canavesio",
+            "given_name": "Jean Baptiste",
+            "given_name_normalized": "Giovanni Battista",
+            "sex": "M",
+            "father": "Jean Baptiste Canavesio",
+            "father_age": "30",
+            "father_occupation": "cultivateur (coltivatore)",
+            "mother": "Lucie Canavesio",
+            "residence": "territorio di Carignano",
+            "informant": "il padre",
+            "witnesses": [
+              "Jean Augustin Testa, segretario del municipio, 63 anni",
+              "Jean Baptiste Arduino, usciere, 33 anni"
+            ],
+            "event_place": "Carignano"
+          },
+          "uncertain": []
+        }
+      ]
+    }
+  ]
+}

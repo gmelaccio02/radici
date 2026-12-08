@@ -1,0 +1,20 @@
+{
+  "schema": "radici/transcription/1",
+  "image": 1,
+  "reader": "human:test",
+  "pages": [{
+    "side": "single",
+    "kind": "records",
+    "blocks": [{
+      "kind": "record",
+      "number": "31",
+      "margin": "<Anna> O'Malley[?]",
+      "original": "<Anna> O'Malley[?] was born […] [covered].",
+      "original_lang": "en",
+      "translation": "<Anna> was born.",
+      "translation_lang": "en",
+      "fields": {"surname": "O'Malley", "given_name": "<Anna>", "event_type": "birth", "witnesses": ["A <Witness>"]},
+      "uncertain": ["O'Malley[?]"]
+    }]
+  }]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "radici/research/1",
+  "items": [
+    {
+      "id": "P1",
+      "names": [
+        {
+          "given": "Giovanni",
+          "surname": "Rossi",
+          "lang": "it",
+          "as_written": "Giovanni Rossi",
+          "source": "S1"
+        },
+        {
+          "given": "Juan",
+          "surname": "Rossi",
+          "lang": "es",
+          "as_written": "Juan Rossi",
+          "source": "S4"
+        }
+      ],
+      "sex": "M",
+      "living": false,
+      "notes": "Fictional patriarch; blacksmith in Carignano."
+    },
+    {
+      "id": "P2",
+      "names": [
+        {
+          "given": "Maria",
+          "surname": "Bianchi",
+          "lang": "it",
+          "as_written": "Maria Bianchi",
+          "source": "S2"
+        }
+      ],
+      "sex": "F",
+      "living": false,
+      "notes": "Fictional spouse of Giovanni Rossi."
+    },
+    {
+      "id": "P3",
+      "names": [
+        {
+          "given": "Luigi",
+          "surname": "Rossi",
+          "lang": "it",
+          "as_written": "Luigi Rossi",
+          "source": "S3"
+        }
+      ],
+      "sex": "M",
+      "living": false,
+      "notes": "Fictional son of Giovanni Rossi and Maria Bianchi."
+    }
+  ]
+}

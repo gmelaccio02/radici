@@ -1,0 +1,2 @@
+"""radici: AI-assisted genealogy research toolkit."""
+__version__ = "0.2.0"

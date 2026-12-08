@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gmelaccio02/radici/schemas/transcription-1.json",
+  "title": "radici transcription of one register image",
+  "type": "object",
+  "required": ["schema", "image", "pages"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "radici/transcription/1" },
+    "image": { "type": "integer", "minimum": 1, "description": "1-based image number in register.json" },
+    "duplicate_of": { "type": ["integer", "null"], "description": "set when this image repeats another one; pages may then be empty" },
+    "reader": { "type": "string", "description": "who/what produced this reading, e.g. 'claude-opus-5-5', 'gemini', 'human:initials'" },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["side", "kind", "blocks"],
+        "additionalProperties": false,
+        "properties": {
+          "side": { "enum": ["left", "right", "single"] },
+          "kind": { "enum": ["records", "cover", "title", "blank", "index", "other"] },
+          "notes": { "type": "string" },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["kind", "original"],
+              "additionalProperties": false,
+              "properties": {
+                "kind": { "enum": ["record", "text"] },
+                "number": { "type": "string", "description": "record number as written, e.g. '31' or '31 bis'" },
+                "margin": { "type": "string", "description": "marginal note, usually the name of the subject" },
+                "continues_from_previous": { "type": "boolean" },
+                "continues_on_next": { "type": "boolean" },
+                "original": { "type": "string", "description": "faithful transcription; [?] after a doubtful word, […] illegible, [covered] hidden" },
+                "original_lang": { "type": "string", "description": "ISO 639-1 code, e.g. fr, it, es, la" },
+                "translation": { "type": "string" },
+                "translation_lang": { "type": "string" },
+                "signatures": { "type": "array", "items": { "type": "string" } },
+                "fields": {
+                  "type": "object",
+                  "description": "structured data read from the record; keys below are recommended, profiles may require some of them",
+                  "properties": {
+                    "event_type": { "enum": ["birth", "baptism", "marriage", "death", "burial", "census", "migration", "other"] },
+                    "record_date": { "type": "string", "description": "ISO date when possible (YYYY-MM-DD), else as written" },
+                    "event_date": { "type": "string" },
+                    "event_place": { "type": "string" },
+                    "surname": { "type": "string" },
+                    "given_name": { "type": "string", "description": "as written" },
+                    "given_name_normalized": { "type": "string", "description": "in the translation language" },
+                    "sex": { "enum": ["M", "F", "U"] },
+                    "age": { "type": "string" },
+                    "father": { "type": "string" },
+                    "father_age": { "type": "string" },
+                    "father_occupation": { "type": "string" },
+                    "mother": { "type": "string" },
+                    "spouse": { "type": "string" },
+                    "residence": { "type": "string" },
+                    "origin": { "type": "string", "description": "birthplace/origin when stated (key for emigrants)" },
+                    "informant": { "type": "string" },
+                    "witnesses": { "type": "array", "items": { "type": "string" } },
+                    "notes": { "type": "string" }
+                  },
+                  "additionalProperties": true
+                },
+                "uncertain": { "type": "array", "items": { "type": "string" }, "description": "short list of doubtful readings; empty if none" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

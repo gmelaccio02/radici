@@ -1,0 +1,154 @@
+{
+ "@context": "http://iiif.io/api/presentation/2/context.json",
+ "@id": "https://dam-antenati.cultura.gov.it/antenati/containers/w9Xx3Py/manifest",
+ "@type": "sc:Manifest",
+ "sequences": [
+  {
+   "@id": "https://dam-antenati.cultura.gov.it/antenati/containers/w9Xx3Py/manifest/sequence",
+   "@type": "sc:Sequence",
+   "label": "Struttura fisica",
+   "canvases": [
+    {
+     "@id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wl9eXmD",
+     "@type": "sc:Canvas",
+     "width": 1000,
+     "height": 1000,
+     "images": [
+      {
+       "@id": "https://dam-antenati.cultura.gov.it/antenati/containers/w9Xx3Py/manifest/annotation/wl9eXmD",
+       "@type": "oa:Annotation",
+       "motivation": "sc:painting",
+       "on": "https://dam-antenati.cultura.gov.it/antenati/containers/w9Xx3Py/manifest/canvas/wl9eXmD",
+       "resource": {
+        "@id": "https://iiif-antenati.cultura.gov.it/iiif/2/wl9eXmD/full/full/0/default.jpg",
+        "@type": "dctypes:Image",
+        "format": "image/jpeg",
+        "width": 1000,
+        "height": 1000,
+        "service": {
+         "@context": "http://iiif.io/api/image/2/context.json",
+         "@id": "https://iiif-antenati.cultura.gov.it/iiif/2/wl9eXmD",
+         "profile": "http://iiif.io/api/image/2/level2.json"
+        }
+       }
+      }
+     ],
+     "thumbnail": {
+      "@id": "https://iiif-antenati.cultura.gov.it/thumb/antenati/w/wl/wl9/wl9eXmD/005512153_00801-thumbnail.jpg"
+     },
+     "label": "pag. 1"
+    },
+    {
+     "@id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/LoozXJV",
+     "@type": "sc:Canvas",
+     "width": 1000,
+     "height": 1000,
+     "images": [
+      {
+       "@id": "https://dam-antenati.cultura.gov.it/antenati/containers/w9Xx3Py/manifest/annotation/LoozXJV",
+       "@type": "oa:Annotation",
+       "motivation": "sc:painting",
+       "on": "https://dam-antenati.cultura.gov.it/antenati/containers/w9Xx3Py/manifest/canvas/LoozXJV",
+       "resource": {
+        "@id": "https://iiif-antenati.cultura.gov.it/iiif/2/LoozXJV/full/full/0/default.jpg",
+        "@type": "dctypes:Image",
+        "format": "image/jpeg",
+        "width": 1000,
+        "height": 1000,
+        "service": {
+         "@context": "http://iiif.io/api/image/2/context.json",
+         "@id": "https://iiif-antenati.cultura.gov.it/iiif/2/LoozXJV",
+         "profile": "http://iiif.io/api/image/2/level2.json"
+        }
+       }
+      }
+     ],
+     "thumbnail": {
+      "@id": "https://iiif-antenati.cultura.gov.it/thumb/antenati/L/Lo/Loo/LoozXJV/005512153_00802-thumbnail.jpg"
+     },
+     "label": "pag. 2"
+    },
+    {
+     "@id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/La72lWr",
+     "@type": "sc:Canvas",
+     "width": 1000,
+     "height": 1000,
+     "images": [
+      {
+       "@id": "https://dam-antenati.cultura.gov.it/antenati/containers/w9Xx3Py/manifest/annotation/La72lWr",
+       "@type": "oa:Annotation",
+       "motivation": "sc:painting",
+       "on": "https://dam-antenati.cultura.gov.it/antenati/containers/w9Xx3Py/manifest/canvas/La72lWr",
+       "resource": {
+        "@id": "https://iiif-antenati.cultura.gov.it/iiif/2/La72lWr/full/full/0/default.jpg",
+        "@type": "dctypes:Image",
+        "format": "image/jpeg",
+        "width": 1000,
+        "height": 1000,
+        "service": {
+         "@context": "http://iiif.io/api/image/2/context.json",
+         "@id": "https://iiif-antenati.cultura.gov.it/iiif/2/La72lWr",
+         "profile": "http://iiif.io/api/image/2/level2.json"
+        }
+       }
+      }
+     ],
+     "thumbnail": {
+      "@id": "https://iiif-antenati.cultura.gov.it/thumb/antenati/L/La/La7/La72lWr/005512153_00803-thumbnail.jpg"
+     },
+     "label": "pag. 3"
+    }
+   ]
+  }
+ ],
+ "metadata": [
+  {
+   "label": "Titolo",
+   "value": "1810-1811"
+  },
+  {
+   "label": "Tipologia",
+   "value": "Nati"
+  },
+  {
+   "label": "Datazione",
+   "value": "1810/01/01 - 1811/12/31"
+  },
+  {
+   "label": "Contesto archivistico",
+   "value": "Archivio di Stato di Torino > Stato civile napoleonico > Carignano"
+  },
+  {
+   "label": "Conservato da",
+   "value": "Archivio di Stato di Torino"
+  },
+  {
+   "label": "Licenza",
+   "value": "<a href=\"https://antenati.cultura.gov.it/licenze\">https://antenati.cultura.gov.it/licenze</a>"
+  },
+  {
+   "label": "Diritti",
+   "value": "<a href=\"https://antenati.cultura.gov.it/diritti\">https://antenati.cultura.gov.it/diritti</a>"
+  },
+  {
+   "label": "Vedi il registro",
+   "value": "<a href=\"https://antenati.cultura.gov.it/ark:/12657/an_ua15425066\">https://antenati.cultura.gov.it/ark:/12657/an_ua15425066</a>"
+  },
+  {
+   "label": "Lingua",
+   "value": "it"
+  }
+ ],
+ "label": "Archivio di Stato di Torino > Stato civile napoleonico > Carignano > 1810-1811",
+ "description": [
+  "Archivio di Stato di Torino > Stato civile napoleonico > Carignano > 1810-1811"
+ ],
+ "logo": {
+  "@id": "https://dam-antenati.cultura.gov.it/static/logo-antenati.svg",
+  "service": {
+   "@context": "http://iiif.io/api/image/2/context.json",
+   "@id": "https://dam-antenati.cultura.gov.it/static/logo-antenati.svg",
+   "profile": "http://iiif.io/api/image/2/level2.json"
+  }
+ }
+}

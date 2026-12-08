@@ -1,0 +1,8 @@
+{
+  "schema": "radici/register/1",
+  "title": "State Archive > Civil registration > Testville > 1811 > Births",
+  "provider": "iiif",
+  "source_url": "https://example.test/ark:/12345/test",
+  "metadata": {"Locality": "Testville", "Year": "1811", "Tipologia": "Births"},
+  "pages": [{"n": 1, "file": "images/p001.jpg", "label": "page 1"}]
+}

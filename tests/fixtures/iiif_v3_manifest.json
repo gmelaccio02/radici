@@ -1,0 +1,119 @@
+{
+ "@context": "http://iiif.io/api/presentation/3/context.json",
+ "id": "https://example.org/iiif/book1/manifest",
+ "type": "Manifest",
+ "label": {
+  "en": [
+   "Sample parish register 1790"
+  ],
+  "it": [
+   "Registro parrocchiale di esempio 1790"
+  ]
+ },
+ "metadata": [
+  {
+   "label": {
+    "en": [
+     "Type"
+    ]
+   },
+   "value": {
+    "en": [
+     "Baptisms"
+    ]
+   }
+  },
+  {
+   "label": {
+    "en": [
+     "Date"
+    ]
+   },
+   "value": {
+    "none": [
+     "1790"
+    ]
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "https://example.org/iiif/book1/canvas/1",
+   "type": "Canvas",
+   "label": {
+    "none": [
+     "f. 1"
+    ]
+   },
+   "width": 2000,
+   "height": 3000,
+   "items": [
+    {
+     "id": "https://example.org/iiif/book1/page/1",
+     "type": "AnnotationPage",
+     "items": [
+      {
+       "id": "https://example.org/iiif/book1/annotation/1",
+       "type": "Annotation",
+       "motivation": "painting",
+       "target": "https://example.org/iiif/book1/canvas/1",
+       "body": {
+        "id": "https://example.org/images/img1/full/max/0/default.jpg",
+        "type": "Image",
+        "format": "image/jpeg",
+        "width": 2000,
+        "height": 3000,
+        "service": [
+         {
+          "id": "https://example.org/images/img1",
+          "type": "ImageService3",
+          "profile": "level2"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "https://example.org/iiif/book1/canvas/2",
+   "type": "Canvas",
+   "label": {
+    "none": [
+     "f. 2"
+    ]
+   },
+   "width": 2000,
+   "height": 3000,
+   "items": [
+    {
+     "id": "https://example.org/iiif/book1/page/2",
+     "type": "AnnotationPage",
+     "items": [
+      {
+       "id": "https://example.org/iiif/book1/annotation/2",
+       "type": "Annotation",
+       "motivation": "painting",
+       "target": "https://example.org/iiif/book1/canvas/2",
+       "body": {
+        "id": "https://example.org/images/img2/full/max/0/default.jpg",
+        "type": "Image",
+        "format": "image/jpeg",
+        "width": 2000,
+        "height": 3000,
+        "service": [
+         {
+          "id": "https://example.org/images/img2",
+          "type": "ImageService3",
+          "profile": "level2"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

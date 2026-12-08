@@ -1,0 +1,565 @@
+{
+  "schema": "radici/register/1",
+  "title": "Archivio di Stato di Torino > Stato civile napoleonico > Carignano > 1810-1811 > Nati",
+  "provider": "antenati",
+  "source_url": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066",
+  "manifest_url": "https://dam-antenati.cultura.gov.it/antenati/containers/w9Xx3Py/manifest",
+  "metadata": {
+    "Titolo": "1810-1811",
+    "Tipologia": "Nati",
+    "Datazione": "1810/01/01 - 1811/12/31",
+    "Contesto archivistico": "Archivio di Stato di Torino > Stato civile napoleonico > Carignano",
+    "Conservato da": "Archivio di Stato di Torino",
+    "Licenza": "https://antenati.cultura.gov.it/licenze",
+    "Diritti": "https://antenati.cultura.gov.it/diritti",
+    "Vedi il registro": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066",
+    "Lingua": "it"
+  },
+  "fetched_at": "2026-12-08T12:00:00Z",
+  "pages": [
+    {
+      "n": 1,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wl9eXmD",
+      "label": "pag. 1",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/wl9eXmD",
+      "width": 3617,
+      "height": 2763
+    },
+    {
+      "n": 2,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/LoozXJV",
+      "label": "pag. 2",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/LoozXJV",
+      "width": 3694,
+      "height": 2706
+    },
+    {
+      "n": 3,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/La72lWr",
+      "label": "pag. 3",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/La72lWr",
+      "width": 3693,
+      "height": 2707
+    },
+    {
+      "n": 4,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wjp6KWD",
+      "label": "pag. 4",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/wjp6KWD",
+      "width": 3704,
+      "height": 2699
+    },
+    {
+      "n": 5,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/LypJN9V",
+      "label": "pag. 5",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/LypJN9V",
+      "width": 3705,
+      "height": 2699
+    },
+    {
+      "n": 6,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/0AO672N",
+      "label": "pag. 6",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/0AO672N",
+      "width": 3695,
+      "height": 2705
+    },
+    {
+      "n": 7,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wl9eXAM",
+      "label": "pag. 7",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/wl9eXAM",
+      "width": 3716,
+      "height": 2690
+    },
+    {
+      "n": 8,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/0nndmlg",
+      "label": "pag. 8",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/0nndmlg",
+      "width": 3715,
+      "height": 2690
+    },
+    {
+      "n": 9,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wEOdzPK",
+      "label": "pag. 9",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/wEOdzPK",
+      "width": 3707,
+      "height": 2696
+    },
+    {
+      "n": 10,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/5Y7nxmg",
+      "label": "pag. 10",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/5Y7nxmg",
+      "width": 3707,
+      "height": 2697
+    },
+    {
+      "n": 11,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/04EYBye",
+      "label": "pag. 11",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/04EYBye",
+      "width": 3707,
+      "height": 2697
+    },
+    {
+      "n": 12,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/02nEOj3",
+      "label": "pag. 12",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/02nEOj3",
+      "width": 3707,
+      "height": 2697
+    },
+    {
+      "n": 13,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/5gj1JmG",
+      "label": "pag. 13",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/5gj1JmG",
+      "width": 3705,
+      "height": 2697
+    },
+    {
+      "n": 14,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/LPnJqmn",
+      "label": "pag. 14",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/LPnJqmn",
+      "width": 3734,
+      "height": 2677
+    },
+    {
+      "n": 15,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/w1lo2ez",
+      "label": "pag. 15",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/w1lo2ez",
+      "width": 3705,
+      "height": 2698
+    },
+    {
+      "n": 16,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/w6Y4mAa",
+      "label": "pag. 16",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/w6Y4mAa",
+      "width": 3705,
+      "height": 2698
+    },
+    {
+      "n": 17,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/LN9KVmp",
+      "label": "pag. 17",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/LN9KVmp",
+      "width": 3653,
+      "height": 2736
+    },
+    {
+      "n": 18,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/0ZDkKm6",
+      "label": "pag. 18",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/0ZDkKm6",
+      "width": 3712,
+      "height": 2693
+    },
+    {
+      "n": 19,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/LzAb6q1",
+      "label": "pag. 19",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/LzAb6q1",
+      "width": 3707,
+      "height": 2696
+    },
+    {
+      "n": 20,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/0MAR7m3",
+      "label": "pag. 20",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/0MAR7m3",
+      "width": 3705,
+      "height": 2698
+    },
+    {
+      "n": 21,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/03oa2Qk",
+      "label": "pag. 21",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/03oa2Qk",
+      "width": 3726,
+      "height": 2682
+    },
+    {
+      "n": 22,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/LDOZVqE",
+      "label": "pag. 22",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/LDOZVqE",
+      "width": 3698,
+      "height": 2703
+    },
+    {
+      "n": 23,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/5Ky3mNr",
+      "label": "pag. 23",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/5Ky3mNr",
+      "width": 3708,
+      "height": 2695
+    },
+    {
+      "n": 24,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/0JQ7V6B",
+      "label": "pag. 24",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/0JQ7V6B",
+      "width": 3732,
+      "height": 2679
+    },
+    {
+      "n": 25,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/5GOvV13",
+      "label": "pag. 25",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/5GOvV13",
+      "width": 3680,
+      "height": 2716
+    },
+    {
+      "n": 26,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wkANXpZ",
+      "label": "pag. 26",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/wkANXpZ",
+      "width": 3702,
+      "height": 2700
+    },
+    {
+      "n": 27,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wQobvmb",
+      "label": "pag. 27",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/wQobvmb",
+      "width": 3742,
+      "height": 2672
+    },
+    {
+      "n": 28,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/LpkvGoE",
+      "label": "pag. 28",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/LpkvGoE",
+      "width": 3732,
+      "height": 2678
+    },
+    {
+      "n": 29,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/w9Xx3Z9",
+      "label": "pag. 29",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/w9Xx3Z9",
+      "width": 3658,
+      "height": 2733
+    },
+    {
+      "n": 30,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/0nndm6g",
+      "label": "pag. 30",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/0nndm6g",
+      "width": 3703,
+      "height": 2700
+    },
+    {
+      "n": 31,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wEOdz3K",
+      "label": "pag. 31",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/wEOdz3K",
+      "width": 3711,
+      "height": 2694
+    },
+    {
+      "n": 32,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/5Y7nxpg",
+      "label": "pag. 32",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/5Y7nxpg",
+      "width": 3693,
+      "height": 2707
+    },
+    {
+      "n": 33,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/04EYBVe",
+      "label": "pag. 33",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/04EYBVe",
+      "width": 3728,
+      "height": 2681
+    },
+    {
+      "n": 34,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/02nEOr3",
+      "label": "pag. 34",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/02nEOr3",
+      "width": 3693,
+      "height": 2707
+    },
+    {
+      "n": 35,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/5gj1JgG",
+      "label": "pag. 35",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/5gj1JgG",
+      "width": 3707,
+      "height": 2697
+    },
+    {
+      "n": 36,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/LPnJq3n",
+      "label": "pag. 36",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/LPnJq3n",
+      "width": 3707,
+      "height": 2697
+    },
+    {
+      "n": 37,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/w1lo2Pz",
+      "label": "pag. 37",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/w1lo2Pz",
+      "width": 3700,
+      "height": 2701
+    },
+    {
+      "n": 38,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wOlmq3Y",
+      "label": "pag. 38",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/wOlmq3Y",
+      "width": 3693,
+      "height": 2707
+    },
+    {
+      "n": 39,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/LN9KV3p",
+      "label": "pag. 39",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/LN9KV3p",
+      "width": 3693,
+      "height": 2706
+    },
+    {
+      "n": 40,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/0ZDkKA6",
+      "label": "pag. 40",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/0ZDkKA6",
+      "width": 3704,
+      "height": 2698
+    },
+    {
+      "n": 41,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/LzAb6o1",
+      "label": "pag. 41",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/LzAb6o1",
+      "width": 3696,
+      "height": 2704
+    },
+    {
+      "n": 42,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wWX9bQm",
+      "label": "pag. 42",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/wWX9bQm",
+      "width": 3702,
+      "height": 2701
+    },
+    {
+      "n": 43,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/578XDNo",
+      "label": "pag. 43",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/578XDNo",
+      "width": 3719,
+      "height": 2687
+    },
+    {
+      "n": 44,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/LDOZV3E",
+      "label": "pag. 44",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/LDOZV3E",
+      "width": 3693,
+      "height": 2707
+    },
+    {
+      "n": 45,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/5Ky3mJr",
+      "label": "pag. 45",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/5Ky3mJr",
+      "width": 3700,
+      "height": 2702
+    },
+    {
+      "n": 46,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/0JQ7V3B",
+      "label": "pag. 46",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/0JQ7V3B",
+      "width": 3647,
+      "height": 2740
+    },
+    {
+      "n": 47,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/5GOvVK3",
+      "label": "pag. 47",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/5GOvVK3",
+      "width": 3722,
+      "height": 2686
+    },
+    {
+      "n": 48,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wkANX1Z",
+      "label": "pag. 48",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/wkANX1Z",
+      "width": 3741,
+      "height": 2671
+    },
+    {
+      "n": 49,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wQobv3b",
+      "label": "pag. 49",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/wQobv3b",
+      "width": 3772,
+      "height": 2649
+    },
+    {
+      "n": 50,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/LpkvGeE",
+      "label": "pag. 50",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/LpkvGeE",
+      "width": 3735,
+      "height": 2676
+    },
+    {
+      "n": 51,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/w9Xx3a9",
+      "label": "pag. 51",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/w9Xx3a9",
+      "width": 3755,
+      "height": 2663
+    },
+    {
+      "n": 52,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/0nndmkg",
+      "label": "pag. 52",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/0nndmkg",
+      "width": 3700,
+      "height": 2701
+    },
+    {
+      "n": 53,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/La72l1A",
+      "label": "pag. 53",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/La72l1A",
+      "width": 3672,
+      "height": 2722
+    },
+    {
+      "n": 54,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/5Y7nx4g",
+      "label": "pag. 54",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/5Y7nx4g",
+      "width": 3712,
+      "height": 2693
+    },
+    {
+      "n": 55,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wQobv9K",
+      "label": "pag. 55",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/wQobv9K",
+      "width": 3688,
+      "height": 2711
+    },
+    {
+      "n": 56,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/LpkvGnq",
+      "label": "pag. 56",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/LpkvGnq",
+      "width": 3687,
+      "height": 2711
+    },
+    {
+      "n": 57,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wl9eXp2",
+      "label": "pag. 57",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/wl9eXp2",
+      "width": 3668,
+      "height": 2725
+    },
+    {
+      "n": 58,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/0nndmkn",
+      "label": "pag. 58",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/0nndmkn",
+      "width": 3694,
+      "height": 2705
+    },
+    {
+      "n": 59,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wEOdzVr",
+      "label": "pag. 59",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/wEOdzVr",
+      "width": 3686,
+      "height": 2711
+    },
+    {
+      "n": 60,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/58427E8",
+      "label": "pag. 60",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/58427E8",
+      "width": 3686,
+      "height": 2712
+    },
+    {
+      "n": 61,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/04EYB9W",
+      "label": "pag. 61",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/04EYB9W",
+      "width": 3709,
+      "height": 2695
+    },
+    {
+      "n": 62,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/02nEOpv",
+      "label": "pag. 62",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/02nEOpv",
+      "width": 3690,
+      "height": 2709
+    },
+    {
+      "n": 63,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/5gj1JZy",
+      "label": "pag. 63",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/5gj1JZy",
+      "width": 3688,
+      "height": 2710
+    },
+    {
+      "n": 64,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/wrYMXEj",
+      "label": "pag. 64",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/wrYMXEj",
+      "width": 3676,
+      "height": 2719
+    },
+    {
+      "n": 65,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/5V4Axa1",
+      "label": "pag. 65",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/5V4Axa1",
+      "width": 3700,
+      "height": 2701
+    },
+    {
+      "n": 66,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/w6Y4mne",
+      "label": "pag. 66",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/w6Y4mne",
+      "width": 3708,
+      "height": 2695
+    },
+    {
+      "n": 67,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/Le7PaND",
+      "label": "pag. 67",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/Le7PaND",
+      "width": 3709,
+      "height": 2695
+    },
+    {
+      "n": 68,
+      "canvas_id": "https://antenati.cultura.gov.it/ark:/12657/an_ua15425066/5d7qE6Y",
+      "label": "pag. 68",
+      "image_service": "https://iiif-antenati.cultura.gov.it/iiif/2/5d7qE6Y",
+      "width": 3648,
+      "height": 2740
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "radici/research/1",
+  "items": [
+    {
+      "id": "S1",
+      "citation": "[Fictional] Parish of San Giovanni Battista (Carignano, Torino), Baptisms 1822, p. 14, record 27, Giovanni Rossi.",
+      "short_citation": "Carignano Baptisms 1822, rec. 27 (fictional)",
+      "kind": "original",
+      "page": 14,
+      "record": "27",
+      "repository": "Archivio Diocesano di Torino (fictional)",
+      "accessed": "2026-01-10"
+    },
+    {
+      "id": "S2",
+      "citation": "[Fictional] Stato Civile di Carignano, Matrimoni 1850, p. 8, record 12, Giovanni Rossi and Maria Bianchi.",
+      "short_citation": "Carignano Marriages 1850, rec. 12 (fictional)",
+      "kind": "original",
+      "page": 8,
+      "record": "12",
+      "repository": "Archivio di Stato di Torino (fictional)",
+      "accessed": "2026-01-11"
+    },
+    {
+      "id": "S3",
+      "citation": "[Fictional] Stato Civile di Carignano, Nati 1855, p. 31, record 64, Luigi Rossi.",
+      "short_citation": "Carignano Births 1855, rec. 64 (fictional)",
+      "kind": "original",
+      "page": 31,
+      "record": "64",
+      "repository": "Archivio di Stato di Torino (fictional)",
+      "accessed": "2026-01-12"
+    },
+    {
+      "id": "S4",
+      "citation": "[Fictional] Port of Buenos Aires, Passenger Arrival List, SS Umberto I, 1882-10-14, entry 412, Juan Rossi with wife and son.",
+      "short_citation": "Buenos Aires Arrivals 1882, entry 412 (fictional)",
+      "kind": "derivative",
+      "url": "https://example.invalid/cemla/fictional-412",
+      "record": "412",
+      "repository": "CEMLA Passenger Index (fictional)",
+      "accessed": "2026-01-14"
+    }
+  ]
+}

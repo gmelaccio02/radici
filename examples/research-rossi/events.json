@@ -1,0 +1,54 @@
+{
+  "schema": "radici/research/1",
+  "items": [
+    {
+      "id": "E1",
+      "type": "baptism",
+      "date": "1822-03-19",
+      "date_quality": "exact",
+      "place": "Carignano, Torino, Italy",
+      "persons": [
+        { "person": "P1", "role": "principal" }
+      ],
+      "assertions": ["A1"]
+    },
+    {
+      "id": "E2",
+      "type": "marriage",
+      "date": "1850-05-11",
+      "date_quality": "exact",
+      "place": "Carignano, Torino, Italy",
+      "persons": [
+        { "person": "P1", "role": "principal" },
+        { "person": "P2", "role": "spouse" }
+      ],
+      "assertions": ["A2"]
+    },
+    {
+      "id": "E3",
+      "type": "birth",
+      "date": "1855-08-04",
+      "date_quality": "exact",
+      "place": "Carignano, Torino, Italy",
+      "persons": [
+        { "person": "P3", "role": "principal" },
+        { "person": "P1", "role": "father" },
+        { "person": "P2", "role": "mother" }
+      ],
+      "assertions": ["A3"]
+    },
+    {
+      "id": "E4",
+      "type": "migration",
+      "date": "1882-10-14",
+      "date_quality": "exact",
+      "place": "Buenos Aires, Argentina",
+      "persons": [
+        { "person": "P1", "role": "principal" },
+        { "person": "P2", "role": "spouse" },
+        { "person": "P3", "role": "child" }
+      ],
+      "assertions": ["A4"]
+    }
+  ]
+}

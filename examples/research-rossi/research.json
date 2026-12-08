@@ -1,0 +1,15 @@
+{
+  "schema": "radici/research/1",
+  "title": "Rossi family migration (Italy to Argentina, 1820-1890) [Fictional example]",
+  "question": "Did Giovanni Rossi (born circa 1822 in Piedmont) emigrate to Buenos Aires with his wife Maria Bianchi and son Luigi Rossi?",
+  "scope": {
+    "places": ["Carignano, Torino, Italy", "Buenos Aires, Argentina"],
+    "years": "1820-1890",
+    "archives": ["Archivio di Stato di Torino (fictional)", "CEMLA Passenger Index (fictional)"]
+  },
+  "status": "concluded",
+  "conclusion": "Fictional example: passenger arrival and parish/civil records link Giovanni Rossi, Maria Bianchi, and son Luigi Rossi from Carignano to Buenos Aires in 1882.",
+  "created": "2026-01-10",
+  "updated": "2026-01-15",
+  "notes": "All persons, sources, citations, and events in this workspace are completely fictional and invented for testing and demonstration."
+}

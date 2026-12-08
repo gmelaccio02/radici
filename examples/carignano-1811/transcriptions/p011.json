@@ -1,0 +1,219 @@
+{
+  "schema": "radici/transcription/1",
+  "image": 11,
+  "reader": "claude (AI reading, not human-verified)",
+  "pages": [
+    {
+      "side": "left",
+      "kind": "records",
+      "blocks": [
+        {
+          "kind": "record",
+          "number": "33",
+          "margin": "Payetti[?] Laurent",
+          "continues_from_previous": true,
+          "continues_on_next": false,
+          "original": "… d'officier de l'état civil de la commune de Carignan, département du Pô, est comparu Étienne Payetti[?] âgé de vingt-six ans cultivateur domicilié sur ce territoire, lequel nous a présenté un enfant de sexe masculin né le treize de janvier courant à neuf heures du matin, de lui déclarant et de Thérèse Mejnardi[?] son épouse domiciliée sur ce territoire, et auquel enfant il a dit de vouloir donner les prénoms de Laurent. Ces présentations et déclarations faites en présence des sieurs Jean Augustin Testa secrétaire de la mairie âgé de soixante-trois ans, et Jean Baptiste Arduino huissier âgé de trente-trois ans, qui ont signé avec nous après lecture, le comparant ayant dit de ne pas savoir écrire.",
+          "original_lang": "fr",
+          "translation": "… ufficiale dello stato civile del comune di Carignano, dipartimento del Po, è comparso Stefano (Étienne) Payetti[?], di ventisei anni, coltivatore, domiciliato sul territorio di questo comune, il quale ci ha presentato un bambino di sesso maschile nato il tredici gennaio corrente alle nove del mattino, da lui dichiarante e da Teresa (Thérèse) Mejnardi[?] sua moglie, domiciliata sul territorio di questo comune, e al quale bambino ha detto di voler dare i nomi di Lorenzo (Laurent). Queste presentazioni e dichiarazioni sono state fatte in presenza dei signori Giovanni Agostino (Jean Augustin) Testa, segretario del municipio, di sessantatré anni, e Giovanni Battista (Jean Baptiste) Arduino, usciere, di trentatré anni, i quali hanno firmato con noi dopo lettura, avendo il comparente dichiarato di non saper scrivere.",
+          "translation_lang": "it",
+          "signatures": [
+            "Jean Augustin Testa",
+            "Jean Baptiste Arduino",
+            "[firma del sindaco]"
+          ],
+          "fields": {
+            "witnesses": [
+              "Jean Augustin Testa, segretario del municipio, 63 anni",
+              "Jean Baptiste Arduino, usciere, 33 anni"
+            ]
+          },
+          "uncertain": [
+            "cognome Payetti[?] (margine «Payretto»/«Peyretti»?)",
+            "cognome della madre Mejnardi[?]"
+          ]
+        },
+        {
+          "kind": "record",
+          "number": "34",
+          "margin": "N. N. Maurice",
+          "continues_from_previous": false,
+          "continues_on_next": false,
+          "original": "L'an mil huit cent onze ce jourd'hui seize de janvier à dix heures du matin, par devant nous maire soussigné faisant fonction d'officier de l'état civil de la commune de Carignan, département du Pô, est comparue la dame Ange Nicolisso[?] sage-femme âgée de quarante ans domiciliée en cette commune, laquelle nous a déclaré que le quinze de janvier courant à sept heures du soir, attirée par le son de la clochette, elle se porta sur la porte, où elle y trouva qu'un enfant couché dans une corbeille, et enveloppé dans des haillons très usés; après avoir visité l'enfant, avons reconnu qu'il était de sexe masculin, et ne lui avons trouvé aucune marque ou chiffre valable à le faire reconnaître; nous avons inscrit l'enfant sous le nom de Maurice, et l'avons remis à la Commission administrative des hospices de cette commune, pour être entretenu et soigné suivant la loi, et en avons dressé le présent procès-verbal, en présence de ladite dame Ange Nicolisso[?] qui a déclaré de ne pas savoir écrire.",
+          "original_lang": "fr",
+          "translation": "L'anno milleottocentoundici, oggi sedici gennaio, alle dieci del mattino, davanti a noi sindaco sottoscritto, facente funzione di ufficiale dello stato civile del comune di Carignano, dipartimento del Po, è comparsa la signora Angela (Ange) Nicolisso[?], levatrice, di quarant'anni, domiciliata in questo comune, la quale ci ha dichiarato che il quindici gennaio corrente, alle sette di sera, richiamata dal suono della campanella, si recò alla porta, dove non vi trovò che un bambino coricato in una cesta e avvolto in stracci molto logori; dopo aver visitato il bambino, abbiamo riconosciuto che era di sesso maschile, e non gli abbiamo trovato alcun segno o cifra valida a farlo riconoscere; abbiamo iscritto il bambino sotto il nome di Maurizio (Maurice) e l'abbiamo consegnato alla Commissione amministrativa degli ospizi di questo comune, per essere mantenuto e curato secondo la legge, e ne abbiamo redatto il presente verbale, in presenza della suddetta signora Angela Nicolisso[?], la quale ha dichiarato di non saper scrivere.",
+          "translation_lang": "it",
+          "signatures": [
+            "[firma del sindaco]"
+          ],
+          "fields": {
+            "event_type": "birth",
+            "record_date": "1811-01-16",
+            "record_time": "10 del mattino",
+            "surname": "N. N. (esposto)",
+            "given_name": "Maurice",
+            "given_name_normalized": "Maurizio",
+            "sex": "M",
+            "father": "ignoto",
+            "mother": "ignota",
+            "informant": "Ange Nicolisso[?], levatrice, 40 anni, domiciliata a Carignano",
+            "witnesses": [],
+            "notes": "foundling; found on 1811-01-15, birth date not stated in the record",
+            "event_place": "Carignano",
+            "event_date": "[not stated]"
+          },
+          "uncertain": [
+            "cognome della levatrice Nicolisso[?]"
+          ]
+        },
+        {
+          "kind": "record",
+          "number": "35",
+          "margin": "Becelis[?] Lucie Anne",
+          "continues_from_previous": false,
+          "continues_on_next": true,
+          "original": "L'an mil huit cent onze ce jourd'hui dix-sept de janvier à onze heures du matin[?], par devant nous maire soussigné faisant …",
+          "original_lang": "fr",
+          "translation": "L'anno milleottocentoundici, oggi diciassette gennaio, alle undici del mattino[?], davanti a noi sindaco sottoscritto, facente …",
+          "translation_lang": "it",
+          "signatures": [],
+          "fields": {
+            "event_type": "birth",
+            "record_date": "1811-01-17",
+            "record_time": "11 del mattino[?]",
+            "surname": "Becelis[?]",
+            "given_name": "Lucie Anne",
+            "given_name_normalized": "Lucia Anna"
+          },
+          "uncertain": [
+            "cognome Becelis[?]",
+            "'du matin' scritto sopra 'soir' (correzione)"
+          ]
+        }
+      ]
+    },
+    {
+      "side": "right",
+      "kind": "records",
+      "notes": "pagina con numero 10 in alto a destra",
+      "blocks": [
+        {
+          "kind": "record",
+          "number": "35",
+          "margin": "Becelis[?] Lucie Anne",
+          "continues_from_previous": true,
+          "continues_on_next": false,
+          "original": "… fonction d'officier de l'état civil de la commune de Carignan, département du Pô, est comparu Becelis[?] Jean Marie âgé de trente-cinq ans cultivateur domicilié sur ce territoire, lequel nous a présenté un enfant de sexe féminin né le quinze de janvier courant à sept heures du soir, de lui déclarant et de Anne Artero[?] son épouse domiciliée comme dessus, et auquel enfant il a dit de vouloir donner les prénoms de Lucie Anne. Ces présentations et déclarations faites en présence des sieurs Jean Augustin Testa secrétaire de la mairie âgé de soixante-trois ans, et Jean Baptiste Arduino huissier âgé de trente-trois ans, qui ont signé avec nous après lecture, le comparant ayant dit de ne pas savoir écrire.",
+          "original_lang": "fr",
+          "translation": "… funzione di ufficiale dello stato civile del comune di Carignano, dipartimento del Po, è comparso Giovanni Maria (Jean Marie) Becelis[?], di trentacinque anni, coltivatore, domiciliato sul territorio di questo comune, il quale ci ha presentato una bambina di sesso femminile nata il quindici gennaio corrente alle sette di sera, da lui dichiarante e da Anna (Anne) Artero[?] sua moglie, domiciliata come sopra, e alla quale bambina ha detto di voler dare i nomi di Lucia Anna (Lucie Anne). Queste presentazioni e dichiarazioni sono state fatte in presenza dei signori Giovanni Agostino (Jean Augustin) Testa, segretario del municipio, di sessantatré anni, e Giovanni Battista (Jean Baptiste) Arduino, usciere, di trentatré anni, i quali hanno firmato con noi dopo lettura, avendo il comparente dichiarato di non saper scrivere.",
+          "translation_lang": "it",
+          "signatures": [
+            "Jean Augustin Testa",
+            "Jean Baptiste Arduino",
+            "[firma del sindaco]"
+          ],
+          "fields": {
+            "event_date": "1811-01-15",
+            "event_time": "7 di sera",
+            "sex": "F",
+            "father": "Jean Marie Becelis[?]",
+            "father_age": "35",
+            "father_occupation": "cultivateur (coltivatore)",
+            "mother": "Anne Artero[?]",
+            "residence": "territorio di Carignano",
+            "informant": "il padre",
+            "witnesses": [
+              "Jean Augustin Testa, segretario del municipio, 63 anni",
+              "Jean Baptiste Arduino, usciere, 33 anni"
+            ],
+            "event_place": "Carignano"
+          },
+          "uncertain": [
+            "cognome Becelis[?]",
+            "cognome della madre Artero[?]"
+          ]
+        },
+        {
+          "kind": "record",
+          "number": "36",
+          "margin": "Artero Marie Madeleine",
+          "continues_from_previous": false,
+          "continues_on_next": false,
+          "original": "L'an mil huit cent onze ce jourd'hui dix-sept de janvier à trois heures après midi, par devant nous maire soussigné faisant fonction d'officier de l'état civil de la commune de Carignan, département du Pô, est comparu George Artero âgé de vingt-trois ans tisserand domicilié en cette commune, lequel nous a présenté un enfant de sexe féminin né le dix-sept de janvier courant à quatre heures après minuit, de lui déclarant et de Antoinette Curletto[?] son épouse domiciliée de même en cette commune, et auquel enfant il a dit de vouloir donner les prénoms de Marie Madeleine. Ces présentations et déclarations faites en présence des sieurs Jean Augustin Testa secrétaire de la mairie âgé de soixante-trois ans, et Jean Baptiste Arduino huissier âgé de trente-trois ans, qui ont signé avec nous après lecture, le comparant ayant dit de ne pas savoir écrire.",
+          "original_lang": "fr",
+          "translation": "L'anno milleottocentoundici, oggi diciassette gennaio, alle tre del pomeriggio, davanti a noi sindaco sottoscritto, facente funzione di ufficiale dello stato civile del comune di Carignano, dipartimento del Po, è comparso Giorgio (George) Artero, di ventitré anni, tessitore, domiciliato in questo comune, il quale ci ha presentato una bambina di sesso femminile nata il diciassette gennaio corrente alle quattro dopo mezzanotte, da lui dichiarante e da Antonietta (Antoinette) Curletto[?] sua moglie, domiciliata anch'ella in questo comune, e alla quale bambina ha detto di voler dare i nomi di Maria Maddalena (Marie Madeleine). Queste presentazioni e dichiarazioni sono state fatte in presenza dei signori Giovanni Agostino (Jean Augustin) Testa, segretario del municipio, di sessantatré anni, e Giovanni Battista (Jean Baptiste) Arduino, usciere, di trentatré anni, i quali hanno firmato con noi dopo lettura, avendo il comparente dichiarato di non saper scrivere.",
+          "translation_lang": "it",
+          "signatures": [
+            "Jean Augustin Testa",
+            "Jean Baptiste Arduino",
+            "[firma del sindaco]"
+          ],
+          "fields": {
+            "event_type": "birth",
+            "record_date": "1811-01-17",
+            "record_time": "3 del pomeriggio",
+            "event_date": "1811-01-17",
+            "event_time": "4 dopo mezzanotte",
+            "surname": "Artero",
+            "given_name": "Marie Madeleine",
+            "given_name_normalized": "Maria Maddalena",
+            "sex": "F",
+            "father": "George Artero",
+            "father_age": "23",
+            "father_occupation": "tisserand (tessitore)",
+            "mother": "Antoinette Curletto[?]",
+            "residence": "comune di Carignano",
+            "informant": "il padre",
+            "witnesses": [
+              "Jean Augustin Testa, segretario del municipio, 63 anni",
+              "Jean Baptiste Arduino, usciere, 33 anni"
+            ],
+            "event_place": "Carignano"
+          },
+          "uncertain": [
+            "cognome della madre Curletto[?]"
+          ]
+        },
+        {
+          "kind": "record",
+          "number": "37",
+          "margin": "Lanterno[?] Joseph Antoine",
+          "continues_from_previous": false,
+          "continues_on_next": true,
+          "original": "L'an mil huit cent onze ce jourd'hui dix-huit de janvier à dix heures du matin, par devant nous maire soussigné faisant fonction d'officier de l'état civil de la commune de Carignan, département du Pô, est comparu Lanterno[?] Jean François âgé …",
+          "original_lang": "fr",
+          "translation": "L'anno milleottocentoundici, oggi diciotto gennaio, alle dieci del mattino, davanti a noi sindaco sottoscritto, facente funzione di ufficiale dello stato civile del comune di Carignano, dipartimento del Po, è comparso Giovanni Francesco (Jean François) Lanterno[?], di …",
+          "translation_lang": "it",
+          "signatures": [],
+          "fields": {
+            "event_type": "birth",
+            "record_date": "1811-01-18",
+            "record_time": "10 del mattino",
+            "event_date": "1811-01-16",
+            "event_time": "11 di sera",
+            "surname": "Lanterno[?]",
+            "given_name": "Joseph Antoine",
+            "given_name_normalized": "Giuseppe Antonio",
+            "sex": "M",
+            "father": "Jean François Lanterno[?]",
+            "father_age": "38",
+            "father_occupation": "négociant de savon[?] (commerciante di sapone)",
+            "mother": "Marie Dominique Gamba[?]",
+            "residence": "comune di Carignano",
+            "informant": "il padre",
+            "witnesses": [
+              "Jean Augustin Testa, segretario del municipio, 63 anni",
+              "Jean Baptiste Arduino, usciere, 33 anni"
+            ],
+            "event_place": "Carignano"
+          },
+          "uncertain": [
+            "cognome Lanterno[?]",
+            "mestiere 'de savon'[?]",
+            "cognome della madre Gamba[?]"
+          ]
+        }
+      ]
+    }
+  ]
+}

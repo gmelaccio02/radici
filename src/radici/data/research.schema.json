@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gmelaccio02/radici/schemas/research-1.json",
+  "title": "radici research workspace (radici/research/1)",
+  "$defs": {
+    "schema_version": {
+      "const": "radici/research/1"
+    },
+    "research": {
+      "type": "object",
+      "required": ["schema", "title", "question", "scope", "status", "created", "updated"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": { "$ref": "#/$defs/schema_version" },
+        "title": { "type": "string", "minLength": 1 },
+        "question": { "type": "string", "minLength": 1 },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "places": { "type": "array", "items": { "type": "string" } },
+            "years": { "type": "string" },
+            "archives": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "status": { "enum": ["open", "paused", "concluded"] },
+        "conclusion": { "type": "string" },
+        "created": { "type": "string", "minLength": 4 },
+        "updated": { "type": "string", "minLength": 4 },
+        "notes": { "type": "string" }
+      }
+    },
+    "person_name": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "given": { "type": "string" },
+        "surname": { "type": "string" },
+        "lang": { "type": "string" },
+        "as_written": { "type": "string" },
+        "source": { "type": "string", "pattern": "^S[1-9][0-9]*$" }
+      }
+    },
+    "person": {
+      "type": "object",
+      "required": ["id", "names", "sex", "living"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^P[1-9][0-9]*$" },
+        "names": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/person_name" }
+        },
+        "sex": { "enum": ["M", "F", "U"] },
+        "living": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["id", "citation", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^S[1-9][0-9]*$" },
+        "citation": { "type": "string", "minLength": 1 },
+        "short_citation": { "type": "string" },
+        "kind": { "enum": ["original", "derivative", "authored"] },
+        "url": { "type": "string" },
+        "register": { "type": "string" },
+        "page": { "type": ["integer", "string"] },
+        "record": { "type": "string" },
+        "repository": { "type": "string" },
+        "accessed": { "type": "string" }
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "required": ["id", "source", "statement", "information", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^A[1-9][0-9]*$" },
+        "source": { "type": "string", "pattern": "^S[1-9][0-9]*$" },
+        "statement": { "type": "string", "minLength": 1 },
+        "person": { "type": ["string", "null"], "pattern": "^P[1-9][0-9]*$" },
+        "field": { "type": "string" },
+        "value": { "type": "string" },
+        "information": { "enum": ["primary", "secondary", "undetermined"] },
+        "evidence": { "enum": ["direct", "indirect", "negative"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "event_person": {
+      "type": "object",
+      "required": ["person", "role"],
+      "additionalProperties": false,
+      "properties": {
+        "person": { "type": "string", "pattern": "^P[1-9][0-9]*$" },
+        "role": { "enum": ["principal", "father", "mother", "spouse", "child", "witness", "informant"] }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["id", "type", "persons", "assertions"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^E[1-9][0-9]*$" },
+        "type": { "enum": ["birth", "baptism", "marriage", "death", "burial", "census", "migration", "residence", "other"] },
+        "date": { "type": "string" },
+        "date_quality": { "enum": ["exact", "about", "before", "after", "between", "calculated"] },
+        "place": { "type": "string" },
+        "persons": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/event_person" }
+        },
+        "assertions": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^A[1-9][0-9]*$" }
+        }
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "required": ["id", "statement", "status", "for", "against"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^H[1-9][0-9]*$" },
+        "statement": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["open", "supported", "proven", "rejected"] },
+        "for": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^A[1-9][0-9]*$" }
+        },
+        "against": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^A[1-9][0-9]*$" }
+        },
+        "decisive_document": { "type": "string" },
+        "reasoning": { "type": "string" }
+      }
+    },
+    "log_entry": {
+      "type": "object",
+      "required": ["id", "date", "repository", "query", "result"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^L[1-9][0-9]*$" },
+        "date": { "type": "string", "minLength": 4 },
+        "repository": { "type": "string", "minLength": 1 },
+        "collection": { "type": "string" },
+        "query": { "type": "string", "minLength": 1 },
+        "years": { "type": "string" },
+        "terms": { "type": "string" },
+        "result": { "enum": ["positive", "negative", "partial", "discarded"] },
+        "reason": { "type": "string" },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^S[1-9][0-9]*$" }
+        },
+        "next_step": { "type": "string" }
+      }
+    },
+    "people_file": {
+      "type": "object",
+      "required": ["schema", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": { "$ref": "#/$defs/schema_version" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/person" } }
+      }
+    },
+    "sources_file": {
+      "type": "object",
+      "required": ["schema", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": { "$ref": "#/$defs/schema_version" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/source" } }
+      }
+    },
+    "assertions_file": {
+      "type": "object",
+      "required": ["schema", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": { "$ref": "#/$defs/schema_version" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/assertion" } }
+      }
+    },
+    "events_file": {
+      "type": "object",
+      "required": ["schema", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": { "$ref": "#/$defs/schema_version" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/event" } }
+      }
+    },
+    "hypotheses_file": {
+      "type": "object",
+      "required": ["schema", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": { "$ref": "#/$defs/schema_version" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/hypothesis" } }
+      }
+    }
+  }
+}
