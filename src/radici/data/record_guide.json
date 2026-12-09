@@ -1,0 +1,814 @@
+{
+  "schema": "radici/record-guide/1",
+  "entries": [
+    {
+      "id": "it-napoleonic-civil",
+      "country": "Italy",
+      "country_aliases": ["italy", "italia", "italian", "piedmont", "piemonte", "carignano", "lombardy", "lombardia", "veneto", "tuscany", "toscana", "naples", "napoli", "lazio", "roma", "emilia", "liguria"],
+      "region_or_state": "Napoleonic Italy (French-annexed territories, Kingdom of Italy, Kingdom of Naples)",
+      "period": {
+        "from": 1802,
+        "to": 1815,
+        "notes": "Start dates vary by territory: Piedmont/Liguria ~1802-1804, Kingdom of Italy 1806, Tuscany 1808, Kingdom of Naples 1809, Lazio/Umbria 1809-1810; French Republican calendar used until 31 Dec 1805 in French-annexed areas."
+      },
+      "record_types": [
+        {
+          "kind": "civil_birth",
+          "label": "Stato civile napoleonico — Births (Nati)",
+          "reveals": ["exact birth date and place", "parents' names", "father's age and occupation", "mother's maiden surname", "informant and witnesses"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "civil_marriage",
+          "label": "Stato civile napoleonico — Marriages (Matrimoni)",
+          "reveals": ["spouses' names, ages, birthplaces, occupations", "both sets of parents (living or deceased)", "witnesses"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "civil_death",
+          "label": "Stato civile napoleonico — Deaths (Morti)",
+          "reveals": ["death date and place", "approximate age", "birthplace (secondary info)", "parents' names", "spouse name"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Archivio di Stato (provincial)", "Portale Antenati", "FamilySearch"],
+      "online_availability": "high",
+      "radici_commands": ["radici names", "radici fetch", "radici date"],
+      "notes": "General rule; verify local start/end dates and surviving registers per comune.",
+      "confidence": "general"
+    },
+    {
+      "id": "it-restoration-two-sicilies",
+      "country": "Italy",
+      "country_aliases": ["italy", "italia", "two sicilies", "due sicilie", "naples", "napoli", "sicily", "sicilia", "calabria", "puglia", "campania", "basilicata", "abruzzo", "molise"],
+      "region_or_state": "Kingdom of the Two Sicilies (Southern Italy & Sicily)",
+      "period": {
+        "from": 1815,
+        "to": 1865,
+        "notes": "Mainland South kept civil registration continuously from 1809; Sicily started Bourbon civil registration in 1820."
+      },
+      "record_types": [
+        {
+          "kind": "civil_marriage",
+          "label": "Stato civile borbonico — Marriages & Processetti",
+          "reveals": ["spouses' names, ages, birthplaces", "both sets of parents", "processetti/allegati often include birth extracts and parents' death acts"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "civil_birth",
+          "label": "Stato civile borbonico — Births (Nati)",
+          "reveals": ["exact birth date and place", "parents' names, ages, occupations", "often church baptism margin note"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "civil_death",
+          "label": "Stato civile borbonico — Deaths (Morti)",
+          "reveals": ["death date", "age", "parents' names", "spouse", "birthplace"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Archivio di Stato (provincial)", "Portale Antenati", "FamilySearch"],
+      "online_availability": "high",
+      "radici_commands": ["radici names", "radici fetch"],
+      "notes": "Southern Italy has one of the most continuous 19th-century civil registration series in Europe; check allegati/processetti when available.",
+      "confidence": "general"
+    },
+    {
+      "id": "it-restoration-parish",
+      "country": "Italy",
+      "country_aliases": ["italy", "italia", "piedmont", "piemonte", "carignano", "torino", "turin", "lombardy", "lombardia", "milano", "veneto", "venezia", "tuscany", "toscana", "firenze", "modena", "parma", "papal states", "stato pontificio", "lazio", "roma", "umbria", "marche", "liguria", "genova"],
+      "region_or_state": "Restoration Central & Northern Italian States (Sardinia-Piedmont, Lombardy-Venetia, Tuscany, Duchies, Papal States)",
+      "period": {
+        "from": 1815,
+        "to": 1865,
+        "notes": "Civil registration was largely suspended after 1814-1815 until 1866 (1871 in Veneto/Rome). Exceptions: Grand Duchy of Tuscany kept civil status registers from 1817-1865; Kingdom of Sardinia required duplicate parish registers from 1838."
+      },
+      "record_types": [
+        {
+          "kind": "parish_register",
+          "label": "Catholic Parish Registers (Battesimi, Matrimoni, Morti, Status Animarum)",
+          "reveals": ["baptism/marriage/burial dates", "parents' names and mother's maiden surname", "godparents (padrini) and witnesses", "parish of origin on marriage acts"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "notarial_deed",
+          "label": "Notarial Protocols (Atti notarili / Insinuazione)",
+          "reveals": ["dowry contracts, wills, land sales", "family relationships and residences"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Archivio Diocesano / Parrocchia (via BeWeB)", "Archivio di Stato (notarial & 1838+ Piedmont duplicates)", "FamilySearch"],
+      "online_availability": "medium",
+      "radici_commands": ["radici fs-links"],
+      "notes": "Verify historical parish boundaries on BeWeB before contacting a parish or diocese.",
+      "confidence": "general"
+    },
+    {
+      "id": "it-kingdom-civil",
+      "country": "Italy",
+      "country_aliases": ["italy", "italia", "italian", "torino", "milano", "roma", "napoli", "palermo", "venezia", "firenze", "genova", "bologna", "bari"],
+      "region_or_state": "Kingdom of Italy / Unified Italian Civil Registration",
+      "period": {
+        "from": 1866,
+        "to": 1950,
+        "notes": "Started 1866 in most of Italy; Veneto and Mantua started 1871; Rome and Lazio started 1871; Trentino-Alto Adige and Venezia Giulia started 1923-1924 (earlier records are Austro-Hungarian parish books)."
+      },
+      "record_types": [
+        {
+          "kind": "civil_marriage",
+          "label": "Stato civile italiano — Marriages (Matrimoni & Allegati)",
+          "reveals": ["spouses' names, ages, birthplaces, occupations", "both sets of parents", "annotations of later events", "allegati contain birth extracts"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "civil_birth",
+          "label": "Stato civile italiano — Births (Nati)",
+          "reveals": ["exact birth date and comune", "parents' names, ages, occupations", "margin annotations (marriage, death, emigration/citizenship)"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "civil_death",
+          "label": "Stato civile italiano — Deaths (Morti)",
+          "reveals": ["death date and place", "age", "birthplace", "parents' names", "spouse name"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Portale Antenati", "Archivio di Stato (tribunal copies)", "Comune (Ufficio di Stato Civile)", "FamilySearch"],
+      "online_availability": "high",
+      "radici_commands": ["radici names", "radici fetch", "radici fs-links"],
+      "notes": "Margin annotations on birth acts frequently point to the marriage year and place. Privacy limits apply to recent decades.",
+      "confidence": "general"
+    },
+    {
+      "id": "it-military-conscription",
+      "country": "Italy",
+      "country_aliases": ["italy", "italia", "italian"],
+      "region_or_state": "Italy (Provincial Conscription Districts)",
+      "period": {
+        "from": 1840,
+        "to": 1930,
+        "notes": "Exact starting class varies by pre-unification state and province; typically covers men born ~1840-1920s."
+      },
+      "record_types": [
+        {
+          "kind": "military_conscription",
+          "label": "Liste di leva & Fogli/Ruoli matricolari",
+          "reveals": ["exact birth date and comune", "both parents' names", "occupation, height, literacy", "emigration or renitenza (draft evasion) notes"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Archivio di Stato (provincial)", "Regional Archivio di Stato online portals"],
+      "online_availability": "medium",
+      "radici_commands": ["radici research log"],
+      "notes": "Prime decisive record for male emigrants when civil birth registers are missing or unindexed.",
+      "confidence": "general"
+    },
+    {
+      "id": "it-emigration-passports",
+      "country": "Italy",
+      "country_aliases": ["italy", "italia", "italian"],
+      "region_or_state": "Italy & Italian Consulates Abroad",
+      "period": {
+        "from": 1860,
+        "to": 1950,
+        "notes": "Passport and consular registration coverage varies by province and consular post."
+      },
+      "record_types": [
+        {
+          "kind": "passport_nulla_osta",
+          "label": "Passaporti, Nulla osta, & Stato Civile Parte II (Consular transcriptions)",
+          "reveals": ["home comune and province", "destination country and year", "family members traveling", "births/marriages/deaths abroad transcribed back to home comune"],
+          "reveals_parents": false,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Comune (Stato Civile Parte II)", "Archivio di Stato (Questura / Prefettura)", "Archivio Storico Diplomatico (MAE)"],
+      "online_availability": "low",
+      "radici_commands": ["radici research log"],
+      "notes": "Always check Parte II of the home comune's civil registers for births/marriages/deaths registered at consulates abroad.",
+      "confidence": "general"
+    },
+    {
+      "id": "fr-civil-registration",
+      "country": "France",
+      "country_aliases": ["france", "francia", "french"],
+      "region_or_state": "France (Metropolitan & Départements)",
+      "period": {
+        "from": 1792,
+        "to": 1950,
+        "notes": "Civil registration (état civil) began nationwide in Sept 1792; French Republican calendar used until 31 Dec 1805 (10 nivôse an XIV). Alsace-Moselle has German Standesamt periods 1871-1918."
+      },
+      "record_types": [
+        {
+          "kind": "tables_decennales",
+          "label": "Tables décennales (10-year alphabetical indexes)",
+          "reveals": ["exact event date within a 10-year window", "full name in commune register"],
+          "reveals_parents": false,
+          "reveals_origin": true
+        },
+        {
+          "kind": "civil_marriage",
+          "label": "État civil — Mariages",
+          "reveals": ["spouses' names, ages, birthplaces, occupations", "parents' names and residences", "witnesses"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "civil_birth",
+          "label": "État civil — Naissances",
+          "reveals": ["exact birth date and commune", "parents' names, ages, occupations", "margin annotations (mariage, décès)"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "civil_death",
+          "label": "État civil — Décès",
+          "reveals": ["death date and place", "age", "birthplace", "parents and spouse"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "census",
+          "label": "Recensements de population",
+          "reveals": ["household composition", "ages/birth years", "occupations", "nationality"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Archives départementales (online portals)", "FranceArchives", "FamilySearch"],
+      "online_availability": "high",
+      "radici_commands": ["radici date", "radici fetch"],
+      "notes": "Convert Republican calendar dates (an I–XIV) using `radici date`. Start with tables décennales to locate exact act dates.",
+      "confidence": "general"
+    },
+    {
+      "id": "fr-parish-pre1792",
+      "country": "France",
+      "country_aliases": ["france", "francia", "french"],
+      "region_or_state": "France (Ancien Régime)",
+      "period": {
+        "from": 1539,
+        "to": 1792,
+        "notes": "Ordinance of Villers-Cotterêts (1539) mandated parish baptism/burial registers; actual survival varies by parish."
+      },
+      "record_types": [
+        {
+          "kind": "parish_register",
+          "label": "Registres paroissiaux (BMS: Baptêmes, Mariages, Sépultures)",
+          "reveals": ["baptism/marriage/burial dates", "parents' names", "godparents and witnesses", "parish of origin"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Archives départementales", "Archives communales"],
+      "online_availability": "high",
+      "radici_commands": ["radici fetch"],
+      "notes": "Often digitized alongside post-1792 état civil on the same Archives départementales portal.",
+      "confidence": "general"
+    },
+    {
+      "id": "es-civil-parish",
+      "country": "Spain",
+      "country_aliases": ["spain", "espana", "españa", "spagna", "spanish"],
+      "region_or_state": "Spain",
+      "period": {
+        "from": 1600,
+        "to": 1950,
+        "notes": "Nationwide Registro Civil began in 1871 (earlier municipal trials exist in some cities from ~1841); pre-1871 rely on Catholic parish registers."
+      },
+      "record_types": [
+        {
+          "kind": "civil_marriage",
+          "label": "Registro Civil — Matrimonios (1871+)",
+          "reveals": ["spouses' names, ages, birthplaces", "parents and often grandparents (abuelos)"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "civil_birth",
+          "label": "Registro Civil — Nacimientos (1871+)",
+          "reveals": ["exact birth date and municipio", "parents and paternal/maternal grandparents"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "parish_register",
+          "label": "Registros parroquiales (Bautismos, Matrimonios, Defunciones)",
+          "reveals": ["sacramental dates", "parents and grandparents", "parish of origin"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "emigration_colonial",
+          "label": "PARES — Pasajeros a Indias & State Migration Files",
+          "reveals": ["travel licenses", "origin town", "destination and family"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Registro Civil / Juzgados", "Archivos Diocesanos / Parroquias", "PARES (pares.mcu.es)", "FamilySearch"],
+      "online_availability": "medium",
+      "radici_commands": ["radici fs-links"],
+      "notes": "Spanish naming uses two surnames (father's + mother's). Parish books are in diocesan/parish archives rather than PARES.",
+      "confidence": "general"
+    },
+    {
+      "id": "de-civil-parish",
+      "country": "Germany",
+      "country_aliases": ["germany", "germania", "deutschland", "german", "prussia", "bavaria", "baden", "wurttemberg"],
+      "region_or_state": "Germany (German Empire & Pre-Unification States)",
+      "period": {
+        "from": 1650,
+        "to": 1950,
+        "notes": "Standesamt civil registration began in Prussia Oct 1874 and across the German Empire Jan 1876 (earlier French civil registers 1792-1814 in Rhineland/Palatinate). Pre-1874/1876 relies on Kirchenbücher."
+      },
+      "record_types": [
+        {
+          "kind": "civil_marriage",
+          "label": "Standesamt — Heiratsregister (1874/1876+)",
+          "reveals": ["spouses' names, ages, birthplaces, religions", "both sets of parents"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "civil_birth",
+          "label": "Standesamt — Geburtsregister (1874/1876+)",
+          "reveals": ["exact birth date and place", "parents' names, father's occupation"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "parish_register",
+          "label": "Kirchenbücher (Taufen, Trauungen, Begräbnisse)",
+          "reveals": ["baptism/marriage/burial dates", "parents' names", "godparents (Taufpaten)", "confession (Catholic vs. Evangelical)"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "passenger_list",
+          "label": "Hamburg & Bremen Passenger Lists (Auswandererlisten)",
+          "reveals": ["emigrant name, age, occupation", "last residence / birthplace", "ship and destination port"],
+          "reveals_parents": false,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Standesamt / Landesarchive", "Matricula Online (Catholic)", "Archion (Protestant)", "FamilySearch"],
+      "online_availability": "medium",
+      "radici_commands": ["radici fs-links"],
+      "notes": "Know the religious confession (Catholic vs. Protestant) before choosing Matricula vs. Archion; many Hamburg lists survive while most early Bremen lists were destroyed.",
+      "confidence": "general"
+    },
+    {
+      "id": "uk-ireland-civil-census",
+      "country": "United Kingdom & Ireland",
+      "country_aliases": ["uk", "united kingdom", "england", "wales", "scotland", "ireland", "regno unito", "irlanda", "british", "irish"],
+      "region_or_state": "England, Wales, Scotland, and Ireland",
+      "period": {
+        "from": 1750,
+        "to": 1950,
+        "notes": "Civil registration began: England & Wales July 1837, Scotland 1855, Ireland 1864 (non-Catholic marriages 1845). Decennial censuses: GB 1841-1921 (100-year rule); Ireland 1901 & 1911 survive mostly complete (1821-1851 largely lost, 1861-1891 destroyed)."
+      },
+      "record_types": [
+        {
+          "kind": "civil_birth",
+          "label": "Civil Birth / Marriage / Death Certificates (GRO / NRS / GRONI)",
+          "reveals": ["exact dates and places", "parents' names and mother's maiden surname", "father's name and occupation on marriage certificates"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "census",
+          "label": "Decennial Censuses (1841–1921)",
+          "reveals": ["household members, relationships, ages", "occupations", "parish/county/country of birth"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "parish_register",
+          "label": "Parish Registers (Church of England, Church of Scotland, Catholic)",
+          "reveals": ["baptisms, marriages, burials", "parents' names", "residence"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["GRO (England & Wales)", "ScotlandsPeople", "IrishGenealogy.ie / NLI", "The National Archives (UK)", "FamilySearch"],
+      "online_availability": "high",
+      "radici_commands": ["radici fs-links"],
+      "notes": "Scottish 1855+ civil records are unusually detailed (often listing parents' marriage date/place and mother's maiden name on death acts).",
+      "confidence": "general"
+    },
+    {
+      "id": "us-immigration-census-nat",
+      "country": "United States",
+      "country_aliases": ["united states", "usa", "us", "america", "stati uniti", "new york", "boston", "chicago", "philadelphia", "california"],
+      "region_or_state": "United States",
+      "period": {
+        "from": 1820,
+        "to": 1950,
+        "notes": "Federal censuses 1790-1950 (72-year rule; 1890 largely destroyed by fire). Castle Garden NY arrivals 1820-1892; Ellis Island NY arrivals 1892-1924; post-Sept 1906 federal naturalizations include detailed European origin."
+      },
+      "record_types": [
+        {
+          "kind": "naturalization",
+          "label": "Naturalization Records (Declaration of Intention & Petition)",
+          "reveals": ["exact European birthplace/town (especially post-1906)", "arrival ship and date", "spouse and children"],
+          "reveals_parents": false,
+          "reveals_origin": true
+        },
+        {
+          "kind": "passenger_list",
+          "label": "Passenger Arrival Manifests (Ellis Island / Castle Garden / NARA)",
+          "reveals": ["age, occupation, literacy, nationality", "last residence and birthplace (on 1906+ two-page manifests)", "US destination contact and traveling companions"],
+          "reveals_parents": false,
+          "reveals_origin": true
+        },
+        {
+          "kind": "census",
+          "label": "US Federal & State Censuses (1850–1950)",
+          "reveals": ["household members, ages, birthplaces", "immigration year and naturalization status (1900-1930)", "occupation"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "civil_death",
+          "label": "State/County Vital Records & WWI/WWII Draft Cards",
+          "reveals": ["exact birth date and birthplace (draft cards)", "parents' names (death certificates, secondary info)"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["NARA (archives.gov)", "Statue of Liberty-Ellis Island Foundation", "FamilySearch", "State/County Vital Offices"],
+      "online_availability": "high",
+      "radici_commands": ["radici fs-links"],
+      "notes": "Always inspect both pages of 1906+ Ellis Island manifests; post-1906 naturalization petitions are prime bridge documents to Europe.",
+      "confidence": "general"
+    },
+    {
+      "id": "ar-migration-civil",
+      "country": "Argentina",
+      "country_aliases": ["argentina", "buenos aires", "cordoba", "santa fe", "rosario", "mendoza", "tucuman"],
+      "region_or_state": "Argentina",
+      "period": {
+        "from": 1850,
+        "to": 1950,
+        "notes": "CEMLA passenger index covers ~1882-1960s with gaps; National Censuses in 1869 and 1895; Registro Civil began in Buenos Aires City in 1886 and in provinces across the late 1880s-1890s."
+      },
+      "record_types": [
+        {
+          "kind": "passenger_list",
+          "label": "Port of Buenos Aires Arrival Lists (CEMLA / Dirección General de Inmigración)",
+          "reveals": ["arrival date and ship", "age, marital status, occupation", "nationality (exact town often omitted in early books)"],
+          "reveals_parents": false,
+          "reveals_origin": true
+        },
+        {
+          "kind": "civil_marriage",
+          "label": "Registro Civil / Parish Marriages",
+          "reveals": ["spouses' names, ages, nationalities/birthplaces", "both sets of parents", "often legitimizes prior children"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "census",
+          "label": "National Censuses (1869, 1895)",
+          "reveals": ["household members, ages, occupations", "birth province or country", "years of marriage / children born"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "parish_register",
+          "label": "Catholic Parish Registers (Bautismos, Matrimonios, Defunciones)",
+          "reveals": ["parents' names and origins", "godparents (FAN club from same European village)"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["CEMLA (cemla.com, derivative index)", "Archivo General de la Nación (AGN, Buenos Aires)", "Registro Civil provincial", "FamilySearch"],
+      "online_availability": "medium",
+      "radici_commands": ["radici fs-links"],
+      "notes": "CEMLA has known coverage gaps and Hispanicizes European surnames; verify against original AGN books and check church marriages for European town of origin.",
+      "confidence": "general"
+    },
+    {
+      "id": "br-migration-civil",
+      "country": "Brazil",
+      "country_aliases": ["brazil", "brasil", "brasile", "sao paulo", "são paulo", "rio de janeiro", "santos", "rio grande do sul", "parana", "minas gerais"],
+      "region_or_state": "Brazil",
+      "period": {
+        "from": 1850,
+        "to": 1950,
+        "notes": "Nationwide Registro Civil began in 1889 (Republic); earlier vital events are in Catholic parish books. Late registrations (registro tardio) are common."
+      },
+      "record_types": [
+        {
+          "kind": "passenger_list",
+          "label": "Hospedaria dos Imigrantes (Santos/SP) & Arquivo Nacional (Rio) Arrival Books",
+          "reveals": ["full family group", "ship and arrival date", "nationality/province", "destination fazenda or town"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "civil_marriage",
+          "label": "Registro Civil (1889+) & Parish Registers",
+          "reveals": ["spouses' names, ages, birthplaces", "parents' names"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "naturalization",
+          "label": "Processos de Naturalização (Arquivo Nacional SIAN)",
+          "reveals": ["birthplace, parents, residence in Brazil"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Museu da Imigração / APESP (São Paulo)", "Arquivo Nacional (Rio de Janeiro, SIAN)", "Cartórios de Registro Civil", "FamilySearch"],
+      "online_availability": "medium",
+      "radici_commands": ["radici fs-links"],
+      "notes": "Brazilian double surnames follow Mother's surname + Father's surname (reverse of Spanish). Check Lusified spellings (gn->nh, zz->ç/z).",
+      "confidence": "general"
+    },
+    {
+      "id": "uy-civil-parish",
+      "country": "Uruguay",
+      "country_aliases": ["uruguay", "montevideo"],
+      "region_or_state": "Uruguay",
+      "period": {
+        "from": 1830,
+        "to": 1950,
+        "notes": "Nationwide Registro Civil began in 1879; earlier records are in Catholic parish books and padrones."
+      },
+      "record_types": [
+        {
+          "kind": "civil_marriage",
+          "label": "Registro Civil (1879+) & Parish Registers",
+          "reveals": ["spouses' names, ages, birthplaces", "parents' names"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "census",
+          "label": "Padrones, Immigration & Notarial Records (AGN Montevideo)",
+          "reveals": ["household members, nationalities, property"],
+          "reveals_parents": false,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Dirección General del Registro de Estado Civil", "Archivo General de la Nación (Montevideo)", "FamilySearch"],
+      "online_availability": "medium",
+      "radici_commands": ["radici fs-links"],
+      "notes": "Check both Montevideo port entries and River Plate crossings from Buenos Aires.",
+      "confidence": "general"
+    },
+    {
+      "id": "cl-civil-parish",
+      "country": "Chile",
+      "country_aliases": ["chile", "cile", "santiago", "valparaiso"],
+      "region_or_state": "Chile",
+      "period": {
+        "from": 1800,
+        "to": 1950,
+        "notes": "Nationwide Registro Civil began in 1885; pre-1885 vital events are in Catholic parish registers."
+      },
+      "record_types": [
+        {
+          "kind": "civil_marriage",
+          "label": "Registro Civil (1885+) & Parish Registers",
+          "reveals": ["spouses' names, ages, birthplaces", "parents' names"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Servicio de Registro Civil e Identificación", "Archivos Parroquiales / Diocesanos", "FamilySearch"],
+      "online_availability": "high",
+      "radici_commands": ["radici fs-links"],
+      "notes": "Extensive Chilean civil and parish collections are browsable via FamilySearch.",
+      "confidence": "general"
+    },
+    {
+      "id": "pe-civil-parish",
+      "country": "Peru",
+      "country_aliases": ["peru", "perù", "lima", "callao"],
+      "region_or_state": "Peru",
+      "period": {
+        "from": 1800,
+        "to": 1950,
+        "notes": "Municipal civil registers began in major cities like Lima in the 1850s, expanding nationwide in the late 19th-20th centuries; parish registers cover earlier periods."
+      },
+      "record_types": [
+        {
+          "kind": "parish_register",
+          "label": "Catholic Parish Registers & Municipal Registro Civil",
+          "reveals": ["birth/baptism/marriage/death dates", "parents' names", "birthplaces"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "notarial_deed",
+          "label": "Protocolos Notariales (AGN Lima)",
+          "reveals": ["wills, powers of attorney, property, family ties"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["RENIEC / Municipalidades", "Archivo General de la Nación (Lima)", "Archivos Arzobispales", "FamilySearch"],
+      "online_availability": "medium",
+      "radici_commands": ["radici fs-links"],
+      "notes": "Coverage of municipal civil registers outside Lima varies widely before the 1930s; always pair with parish books.",
+      "confidence": "general"
+    },
+    {
+      "id": "ec-civil-parish",
+      "country": "Ecuador",
+      "country_aliases": ["ecuador", "quito", "guayaquil"],
+      "region_or_state": "Ecuador",
+      "period": {
+        "from": 1800,
+        "to": 1950,
+        "notes": "National Registro Civil began in 1900-1901; pre-1901 events rely on Catholic parish registers."
+      },
+      "record_types": [
+        {
+          "kind": "civil_marriage",
+          "label": "Registro Civil (1900/1901+) & Parish Registers",
+          "reveals": ["names, ages, birthplaces", "parents' names"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Dirección General de Registro Civil", "Archivos Diocesanos / Parroquias", "FamilySearch"],
+      "online_availability": "medium",
+      "radici_commands": ["radici fs-links"],
+      "notes": "Check parish registers alongside early civil entries for rural cantons.",
+      "confidence": "general"
+    },
+    {
+      "id": "mx-civil-parish",
+      "country": "Mexico",
+      "country_aliases": ["mexico", "messico", "méxico", "ciudad de mexico", "jalisco", "veracruz"],
+      "region_or_state": "Mexico",
+      "period": {
+        "from": 1600,
+        "to": 1950,
+        "notes": "Nationwide Registro Civil established in 1859 (Ley Orgánica); effective local implementation varied into the 1860s-1870s. Catholic parish registers extend back to the 16th century."
+      },
+      "record_types": [
+        {
+          "kind": "civil_marriage",
+          "label": "Registro Civil (1859+) & Información Matrimonial",
+          "reveals": ["spouses' names, ages, birthplaces", "parents and often grandparents"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "parish_register",
+          "label": "Catholic Parish Registers (Bautismos, Matrimonios, Defunciones)",
+          "reveals": ["sacramental dates", "parents and grandparents", "origin"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Registro Civil Estatal", "Archivos Parroquiales / Diocesanos", "FamilySearch"],
+      "online_availability": "high",
+      "radici_commands": ["radici fs-links"],
+      "notes": "Mexican parish marriage investigations (información matrimonial) are exceptionally rich in grandparent and origin details.",
+      "confidence": "general"
+    },
+    {
+      "id": "ca-census-immigration-civil",
+      "country": "Canada",
+      "country_aliases": ["canada", "quebec", "ontario", "montreal", "toronto", "halifax"],
+      "region_or_state": "Canada",
+      "period": {
+        "from": 1820,
+        "to": 1950,
+        "notes": "Federal censuses 1851-1931 (92-year privacy rule). Provincial civil registration started at different dates (e.g., Ontario 1869, BC 1872, Quebec civil/parish 1621+ / Drouin)."
+      },
+      "record_types": [
+        {
+          "kind": "census",
+          "label": "Canadian Censuses (1851–1931)",
+          "reveals": ["household members, ages, birthplaces", "immigration year, religion, ethnic origin"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "passenger_list",
+          "label": "Passenger Lists & US-Canada Border Crossings (LAC)",
+          "reveals": ["port and ship of arrival (Halifax, Quebec, Montreal)", "last residence and destination"],
+          "reveals_parents": false,
+          "reveals_origin": true
+        },
+        {
+          "kind": "civil_marriage",
+          "label": "Provincial Civil Vital Records & Parish Registers",
+          "reveals": ["spouses' names, birthplaces", "parents' names"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["Library and Archives Canada (LAC)", "Provincial Archives", "FamilySearch"],
+      "online_availability": "high",
+      "radici_commands": ["radici fs-links"],
+      "notes": "Quebec Catholic parish registers served as civil registration until late 20th century.",
+      "confidence": "general"
+    },
+    {
+      "id": "au-civil-immigration",
+      "country": "Australia",
+      "country_aliases": ["australia", "sydney", "melbourne", "nsw", "victoria", "queensland", "tasmania"],
+      "region_or_state": "Australia (Colonies & States)",
+      "period": {
+        "from": 1830,
+        "to": 1950,
+        "notes": "Civil registration began by colony/state: Tasmania 1838, South Australia 1842, Victoria 1853, NSW 1856, Queensland 1856, Western Australia 1841."
+      },
+      "record_types": [
+        {
+          "kind": "civil_marriage",
+          "label": "State Civil Registration (BDM)",
+          "reveals": ["exact dates and places", "parents' names and mother's maiden name", "birthplace and years in colony"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        },
+        {
+          "kind": "passenger_list",
+          "label": "Assisted & Unassisted Passenger Lists / Naturalizations",
+          "reveals": ["arrival ship and date", "native place / county / town", "calling and age"],
+          "reveals_parents": true,
+          "reveals_origin": true
+        }
+      ],
+      "repositories": ["State BDM Registries", "National Archives of Australia (NAA)", "State Archives", "Trove (newspapers)"],
+      "online_availability": "high",
+      "radici_commands": ["radici fs-links"],
+      "notes": "Australian BDM certificates (especially Victoria and NSW) are among the most detailed in the English-speaking world.",
+      "confidence": "general"
+    }
+  ],
+  "fallback": {
+    "id": "generic-fallback",
+    "country": "Generic / Other",
+    "country_aliases": [],
+    "region_or_state": "General international jurisdiction",
+    "period": {
+      "from": 1500,
+      "to": 1950,
+      "notes": "Exact start dates for civil registration and surviving parish/census series vary by country and locality; verify locally."
+    },
+    "record_types": [
+      {
+        "kind": "civil_marriage",
+        "label": "Civil or Parish Marriage Record",
+        "reveals": ["spouses' names, ages, and often birthplaces", "both sets of parents"],
+        "reveals_parents": true,
+        "reveals_origin": true
+      },
+      {
+        "kind": "civil_birth",
+        "label": "Civil Birth or Parish Baptism Record",
+        "reveals": ["exact birth/baptism date and place", "parents' names"],
+        "reveals_parents": true,
+        "reveals_origin": true
+      },
+      {
+        "kind": "civil_death",
+        "label": "Civil Death or Parish Burial Record",
+        "reveals": ["death date", "approximate age", "spouse and sometimes parents (secondary info)"],
+        "reveals_parents": true,
+        "reveals_origin": true
+      },
+      {
+        "kind": "census",
+        "label": "Population Census / Household Register",
+        "reveals": ["household composition", "approximate ages", "birthplaces"],
+        "reveals_parents": true,
+        "reveals_origin": true
+      },
+      {
+        "kind": "passenger_list",
+        "label": "Passenger Arrival / Migration / Naturalization Record",
+        "reveals": ["migration year, ship, port", "origin town or country"],
+        "reveals_parents": false,
+        "reveals_origin": true
+      }
+    ],
+    "repositories": ["National or Provincial Archives", "Local Civil Registry / Diocese", "FamilySearch"],
+    "online_availability": "medium",
+    "radici_commands": ["radici fs-links", "radici research log"],
+    "notes": "General fallback rule; confirm local archive jurisdiction and starting dates before searching.",
+    "confidence": "general"
+  }
+}

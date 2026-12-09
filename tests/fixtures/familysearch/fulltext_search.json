@@ -1,0 +1,20 @@
+{
+  "results": 1,
+  "entries": [
+    {
+      "id": "ft-1",
+      "links": {
+        "image": {
+          "href": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-0000-0001"
+        }
+      },
+      "content": {
+        "recordDate": "1811",
+        "recordPlace": "Carignano, Torino, Italy",
+        "title": "Notarial Register 1811",
+        "imageArk": "3:1:3Q9M-0000-0001",
+        "textDocument": "In the year 1811, Giovanni Rossi son of Marco Rossi appeared before the notary in Carignano regarding the lease of a mill."
+      }
+    }
+  ]
+}

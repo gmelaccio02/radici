@@ -1,0 +1,36 @@
+{
+  "persons": [
+    {
+      "id": "TEST-100",
+      "living": false,
+      "gender": { "type": "http://gedcomx.org/Male" },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Giovanni Rossi",
+              "parts": [
+                { "type": "http://gedcomx.org/Given", "value": "Giovanni" },
+                { "type": "http://gedcomx.org/Surname", "value": "Rossi" }
+              ]
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": { "original": "12 March 1811" },
+          "place": { "original": "Carignano, Torino, Italy" }
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "SD-1",
+      "titles": [{ "value": "Italy, Torino, Civil Registration, Birth 1811" }],
+      "about": "https://www.familysearch.org/ark:/61903/1:1:XXXX-0001"
+    }
+  ]
+}

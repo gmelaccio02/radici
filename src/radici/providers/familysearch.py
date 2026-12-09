@@ -1,4 +1,4 @@
-"""Build FamilySearch search links only; never make network requests or automate the site, respecting its Terms of Use."""
+"""Build FamilySearch search links to open in a browser (alternative to ``radici fs``); never makes network requests."""
 from __future__ import annotations
 
 import argparse
@@ -86,7 +86,7 @@ def _command(args: argparse.Namespace) -> int:
 
 
 def register(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
-    parser = subparsers.add_parser("fs-links", help="print FamilySearch search links without accessing the site")
+    parser = subparsers.add_parser("fs-links", help="print FamilySearch search links to open in a browser (alternative to `radici fs`)")
     parser.add_argument("--surname", required=True)
     parser.add_argument("--given")
     parser.add_argument("--place", help="any place in the record (event, residence, arrival)")

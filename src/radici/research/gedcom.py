@@ -132,6 +132,25 @@ def _format_name(person: Person) -> list[str]:
     return names or [person.id]
 
 
+def _assign_spouses(
+    partners: list[str],
+    people_by_id: dict[str, Person],
+) -> tuple[str | None, str | None]:
+    husb: str | None = None
+    wife: str | None = None
+    for pid in partners:
+        sex = people_by_id[pid].sex
+        if sex == "M" and husb is None:
+            husb = pid
+        elif sex == "F" and wife is None:
+            wife = pid
+        elif husb is None:
+            husb = pid
+        elif wife is None:
+            wife = pid
+    return husb, wife
+
+
 def _build_families(
     ws: Workspace,
     included_ids: set[str],
@@ -142,7 +161,13 @@ def _build_families(
     def get_family(husb: str | None, wife: str | None) -> dict[str, Any]:
         key = (husb, wife)
         if key not in families:
-            families[key] = {"husb": husb, "wife": wife, "children": [], "marriages": []}
+            families[key] = {
+                "husb": husb,
+                "wife": wife,
+                "children": [],
+                "marriages": [],
+                "relationships": [],
+            }
         return families[key]
 
     for event in ws.events:
@@ -150,35 +175,71 @@ def _build_families(
             partners = [ep.person for ep in event.persons if ep.role in {"principal", "spouse"} and ep.person in included_ids]
             if not partners:
                 continue
-            husb: str | None = None
-            wife: str | None = None
-            for pid in partners:
-                sex = people_by_id[pid].sex
-                if sex == "M" and husb is None:
-                    husb = pid
-                elif sex == "F" and wife is None:
-                    wife = pid
-                elif husb is None:
-                    husb = pid
-                elif wife is None:
-                    wife = pid
+            husb, wife = _assign_spouses(partners, people_by_id)
             fam = get_family(husb, wife)
             fam["marriages"].append(event)
+
+    for rel in ws.relationships:
+        if rel.status == "rejected":
+            continue
+        if rel.type == "spouse" and rel.person1 in included_ids and rel.person2 in included_ids:
+            husb, wife = _assign_spouses([rel.person1, rel.person2], people_by_id)
+            fam = get_family(husb, wife)
+            if rel not in fam["relationships"]:
+                fam["relationships"].append(rel)
+
+    for event in ws.events:
+        if event.type == "marriage":
+            continue
+        fathers = [ep.person for ep in event.persons if ep.role == "father" and ep.person in included_ids]
+        mothers = [ep.person for ep in event.persons if ep.role == "mother" and ep.person in included_ids]
+        children = [ep.person for ep in event.persons if ep.role == "child" and ep.person in included_ids]
+        if event.type in {"birth", "baptism"}:
+            children.extend(
+                ep.person for ep in event.persons if ep.role == "principal" and ep.person in included_ids
+            )
+        if (fathers or mothers) and children:
+            husb = fathers[0] if fathers else None
+            wife = mothers[0] if mothers else None
+            fam = get_family(husb, wife)
+            for cid in children:
+                if cid not in fam["children"]:
+                    fam["children"].append(cid)
+
+    parents_by_child: dict[str, list[Any]] = {}
+    for rel in ws.relationships:
+        if rel.status == "rejected":
+            continue
+        if rel.type == "parent" and rel.person1 in included_ids and rel.person2 in included_ids:
+            parents_by_child.setdefault(rel.person2, []).append(rel)
+
+    for cid, rels in parents_by_child.items():
+        parent_ids = [r.person1 for r in rels]
+        if len(parent_ids) >= 2:
+            husb, wife = _assign_spouses(parent_ids[:2], people_by_id)
+            fam = get_family(husb, wife)
         else:
-            fathers = [ep.person for ep in event.persons if ep.role == "father" and ep.person in included_ids]
-            mothers = [ep.person for ep in event.persons if ep.role == "mother" and ep.person in included_ids]
-            children = [ep.person for ep in event.persons if ep.role == "child" and ep.person in included_ids]
-            if event.type in {"birth", "baptism"}:
-                children.extend(
-                    ep.person for ep in event.persons if ep.role == "principal" and ep.person in included_ids
-                )
-            if (fathers or mothers) and children:
-                husb = fathers[0] if fathers else None
-                wife = mothers[0] if mothers else None
-                fam = get_family(husb, wife)
-                for cid in children:
-                    if cid not in fam["children"]:
-                        fam["children"].append(cid)
+            pid = parent_ids[0]
+            # Reuse an existing family for this single parent if one already exists
+            existing = next(
+                (
+                    f
+                    for f in families.values()
+                    if (f["husb"] == pid or f["wife"] == pid)
+                ),
+                None,
+            )
+            if existing is not None:
+                fam = existing
+            elif people_by_id[pid].sex == "F":
+                fam = get_family(None, pid)
+            else:
+                fam = get_family(pid, None)
+        if cid not in fam["children"]:
+            fam["children"].append(cid)
+        for r in rels:
+            if r not in fam["relationships"]:
+                fam["relationships"].append(r)
 
     result: list[dict[str, Any]] = []
     for idx, fam in enumerate(families.values(), start=1):
@@ -273,6 +334,8 @@ def export_gedcom(ws: Workspace, *, include_living_placeholder: bool = False) ->
             if event.place:
                 lines.append(f"2 PLAC {event.place}")
             _emit_event_sources(lines, 2, event, assertions_by_id, sources_by_id)
+        for rel in fam.get("relationships", []):
+            _emit_multiline(lines, 1, "NOTE", f"Relationship {rel.id} ({rel.type}): {rel.status}")
 
     for src in ws.sources:
         lines.append(f"0 @{src.id}@ SOUR")

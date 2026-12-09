@@ -1,0 +1,91 @@
+{
+  "persons": [
+    {
+      "id": "TEST-200",
+      "living": true,
+      "gender": { "type": "http://gedcomx.org/Female" },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Elena Moretti",
+              "parts": [
+                { "type": "http://gedcomx.org/Given", "value": "Elena" },
+                { "type": "http://gedcomx.org/Surname", "value": "Moretti" }
+              ]
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": { "original": "1985" },
+          "place": { "original": "Torino, Italy" }
+        }
+      ]
+    },
+    {
+      "id": "TEST-100",
+      "living": false,
+      "gender": { "type": "http://gedcomx.org/Male" },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Marco Rossi",
+              "parts": [
+                { "type": "http://gedcomx.org/Given", "value": "Marco" },
+                { "type": "http://gedcomx.org/Surname", "value": "Rossi" }
+              ]
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": { "original": "1910" },
+          "place": { "original": "Carignano, Italy" }
+        },
+        {
+          "type": "http://gedcomx.org/Death",
+          "date": { "original": "1975" },
+          "place": { "original": "Torino, Italy" }
+        }
+      ]
+    },
+    {
+      "id": "TEST-101",
+      "living": false,
+      "gender": { "type": "http://gedcomx.org/Female" },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Lucia Bianchi",
+              "parts": [
+                { "type": "http://gedcomx.org/Given", "value": "Lucia" },
+                { "type": "http://gedcomx.org/Surname", "value": "Bianchi" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "http://gedcomx.org/Couple",
+      "person1": { "resourceId": "TEST-100" },
+      "person2": { "resourceId": "TEST-101" }
+    }
+  ],
+  "childAndParentsRelationships": [
+    {
+      "parent1": { "resourceId": "TEST-100" },
+      "parent2": { "resourceId": "TEST-101" },
+      "child": { "resourceId": "TEST-200" }
+    }
+  ]
+}

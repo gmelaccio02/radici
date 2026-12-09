@@ -10,6 +10,7 @@ from radici.research.model import (
     EventPerson,
     Person,
     PersonName,
+    Relationship,
     Source,
     load_workspace,
 )
@@ -95,6 +96,34 @@ def test_living_person_excluded_and_no_dates_leaked(tmp_path: Path) -> None:
     assert "1 NAME Living\n" in ged_ph
     assert "1990" not in ged_ph
     assert "Secret City" not in ged_ph
+
+
+def test_export_uses_relationships_and_emits_status_note(tmp_path: Path) -> None:
+    ws_dir = tmp_path / "rel_ged"
+    assert main(["research", "init", str(ws_dir), "--title", "T", "--question", "Q"]) == 0
+    ws = load_workspace(ws_dir)
+    ws.people.append(Person(id="P1", names=[PersonName(given="Pietro", surname="Rossi")], sex="M", living=False))
+    ws.people.append(Person(id="P2", names=[PersonName(given="Anna", surname="Ferrero")], sex="F", living=False))
+    ws.people.append(Person(id="P3", names=[PersonName(given="Giovanni", surname="Rossi")], sex="M", living=False))
+    ws.relationships.append(
+        Relationship(id="R1", type="spouse", person1="P1", person2="P2", status="from_tree", provenance="tree")
+    )
+    ws.relationships.append(
+        Relationship(id="R2", type="parent", person1="P1", person2="P3", status="conflict", provenance="mixed")
+    )
+    ws.relationships.append(
+        Relationship(id="R3", type="parent", person1="P2", person2="P3", status="from_tree", provenance="tree")
+    )
+    ws.save()
+
+    ged, _ = export_gedcom(load_workspace(ws_dir))
+    assert validate_gedcom(ged) == []
+    assert "0 @F1@ FAM\n" in ged
+    assert "1 HUSB @P1@\n" in ged
+    assert "1 WIFE @P2@\n" in ged
+    assert "1 CHIL @P3@\n" in ged
+    assert "1 NOTE Relationship R1 (spouse): from_tree\n" in ged
+    assert "1 NOTE Relationship R2 (parent): conflict\n" in ged
 
 
 def test_validate_gedcom_detects_errors() -> None:

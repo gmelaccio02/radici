@@ -6,6 +6,18 @@
     "schema_version": {
       "const": "radici/research/1"
     },
+    "provenance": {
+      "enum": ["document", "tree", "user", "mixed"]
+    },
+    "origin": {
+      "type": "object",
+      "required": ["system", "ref"],
+      "additionalProperties": false,
+      "properties": {
+        "system": { "type": "string", "minLength": 1 },
+        "ref": { "type": "string", "minLength": 1 }
+      }
+    },
     "research": {
       "type": "object",
       "required": ["schema", "title", "question", "scope", "status", "created", "updated"],
@@ -54,6 +66,8 @@
         },
         "sex": { "enum": ["M", "F", "U"] },
         "living": { "type": "boolean" },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "origin": { "$ref": "#/$defs/origin" },
         "notes": { "type": "string" }
       }
     },
@@ -71,7 +85,9 @@
         "page": { "type": ["integer", "string"] },
         "record": { "type": "string" },
         "repository": { "type": "string" },
-        "accessed": { "type": "string" }
+        "accessed": { "type": "string" },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "origin": { "$ref": "#/$defs/origin" }
       }
     },
     "assertion": {
@@ -116,7 +132,9 @@
         "assertions": {
           "type": "array",
           "items": { "type": "string", "pattern": "^A[1-9][0-9]*$" }
-        }
+        },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "origin": { "$ref": "#/$defs/origin" }
       }
     },
     "hypothesis": {
@@ -194,6 +212,34 @@
       "properties": {
         "schema": { "$ref": "#/$defs/schema_version" },
         "items": { "type": "array", "items": { "$ref": "#/$defs/event" } }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "required": ["id", "type", "person1", "person2", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^R[1-9][0-9]*$" },
+        "type": { "enum": ["parent", "spouse"] },
+        "person1": { "type": "string", "pattern": "^P[1-9][0-9]*$" },
+        "person2": { "type": "string", "pattern": "^P[1-9][0-9]*$" },
+        "status": { "enum": ["proven", "from_tree", "from_user", "conflict", "rejected"] },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "assertions": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^A[1-9][0-9]*$" }
+        },
+        "origin": { "$ref": "#/$defs/origin" },
+        "notes": { "type": "string" }
+      }
+    },
+    "relationships_file": {
+      "type": "object",
+      "required": ["schema", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": { "$ref": "#/$defs/schema_version" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/relationship" } }
       }
     },
     "hypotheses_file": {

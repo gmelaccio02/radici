@@ -17,6 +17,7 @@ from .model import (
     date_sort_key,
     living_warnings,
     load_workspace,
+    relationship_warnings,
     save_workspace,
     validate_workspace,
 )
@@ -76,8 +77,9 @@ def _cmd_init(args: argparse.Namespace) -> int:
 def _cmd_check(args: argparse.Namespace) -> int:
     ws = load_workspace(args.dir)
     errors = validate_workspace(ws)
-    for warn in living_warnings(ws):
+    for warn in [*living_warnings(ws), *relationship_warnings(ws)]:
         print(warn, file=sys.stderr)
+    _warn_plan(args.dir)
     if errors:
         for err in errors:
             print(f"ERROR: {err}", file=sys.stderr)
@@ -89,7 +91,17 @@ def _cmd_check(args: argparse.Namespace) -> int:
     return 0
 
 
+def _warn_plan(directory: str) -> None:
+    """Remind the agent that searches should follow an approved intake plan."""
+    from .intake import plan_status
+
+    message = plan_status(directory)
+    if message:
+        print(message, file=sys.stderr)
+
+
 def _cmd_log(args: argparse.Namespace) -> int:
+    _warn_plan(args.dir)
     ws = load_workspace(args.dir)
     if args.result == "discarded" and not (args.reason or "").strip():
         print("ERROR: --reason is required when --result is 'discarded'", file=sys.stderr)

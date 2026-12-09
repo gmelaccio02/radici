@@ -1,0 +1,115 @@
+0 HEAD
+1 SOUR FictionalTree
+2 VERS 1.0
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Pietro /Rossi/
+2 GIVN Pietro
+2 SURN Rossi
+1 SEX M
+1 BIRT
+2 DATE ABT 1795
+2 PLAC Carignano, Torino, Italy
+1 DEAT
+2 DATE 1861
+2 PLAC Carignano, Torino, Italy
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Anna /Ferrero/
+2 GIVN Anna
+2 SURN Ferrero
+1 SEX F
+1 BIRT
+2 DATE ABT 1798
+2 PLAC Carignano, Torino, Italy
+1 DEAT
+2 DATE 1868
+2 PLAC Carignano, Torino, Italy
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Giovanni /Rossi/
+2 GIVN Giovanni
+2 SURN Rossi
+1 SEX M
+1 CHR
+2 DATE 19 MAR 1822
+2 PLAC Carignano, Torino, Italy
+1 DEAT
+2 DATE ABT 1898
+2 PLAC Buenos Aires, Argentina
+1 OCCU Blacksmith
+1 FAMC @F1@
+1 FAMS @F2@
+1 FAMS @F3@
+0 @I4@ INDI
+1 NAME Maria /Bianchi/
+2 GIVN Maria
+2 SURN Bianchi
+1 SEX F
+1 BIRT
+2 DATE ABT 1828
+2 PLAC Carignano, Torino, Italy
+1 DEAT
+2 DATE 1895
+2 PLAC Buenos Aires, Argentina
+1 FAMS @F2@
+0 @I5@ INDI
+1 NAME Teresa /Conti/
+2 GIVN Teresa
+2 SURN Conti
+1 SEX F
+1 BIRT
+2 DATE ABT 1830
+2 PLAC Carmagnola, Torino, Italy
+1 DEAT
+2 DATE 1880
+2 PLAC Carignano, Torino, Italy
+1 FAMS @F3@
+1 NOTE Fictional online tree entry conflicting with Carignano birth record S3.
+0 @I6@ INDI
+1 NAME Luigi /Rossi/
+2 GIVN Luigi
+2 SURN Rossi
+1 SEX M
+1 BIRT
+2 DATE 4 AUG 1855
+2 PLAC Carignano, Torino, Italy
+1 DEAT
+2 DATE 1920
+2 PLAC Buenos Aires, Argentina
+1 FAMC @F3@
+0 @I7@ INDI
+1 NAME Giulia /Rossi/
+2 GIVN Giulia
+2 SURN Rossi
+1 SEX F
+1 BIRT
+2 DATE 1858
+2 PLAC Carignano, Torino, Italy
+1 DEAT
+2 DATE 1925
+2 PLAC Buenos Aires, Argentina
+1 FAMC @F2@
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 MARR
+2 DATE 1820
+2 PLAC Carignano, Torino, Italy
+0 @F2@ FAM
+1 HUSB @I3@
+1 WIFE @I4@
+1 CHIL @I7@
+1 MARR
+2 DATE 11 MAY 1850
+2 PLAC Carignano, Torino, Italy
+0 @F3@ FAM
+1 HUSB @I3@
+1 WIFE @I5@
+1 CHIL @I6@
+1 NOTE Unsourced online tree links Luigi Rossi to Teresa Conti instead of Maria Bianchi (conflicts with S3).
+0 TRLR

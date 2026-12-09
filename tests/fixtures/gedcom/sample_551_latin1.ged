@@ -1,0 +1,63 @@
+0 HEAD
+1 SOUR Test551
+1 GEDC
+2 VERS 5.5.1
+1 CHAR ANSI
+0 @S1@ SOUR
+1 TITL Parish Register of Carignano
+2 CONC  (Fictional)
+1 PUBL Archivio Diocesano
+1 PAGE p. 12
+0 @N1@ NOTE Multi-line note
+1 CONT Second line of note
+0 @I1@ INDI
+1 NAME Giovanni /Rossi/
+2 GIVN Giovanni
+2 SURN Rossi
+1 SEX M
+1 BIRT
+2 DATE ABT 1820
+2 PLAC Carignano, Torino, Italy
+1 DEAT
+2 DATE BEF 1890
+2 PLAC Torino, Italy
+1 OCCU Carpenter
+1 NOTE @N1@
+0 @I2@ INDI
+1 NAME Maria /Bianchi/
+1 SEX F
+1 CHR
+2 DATE EST 1825
+1 BURI
+2 DATE AFT 1892
+0 @I3@ INDI
+1 NAME Marco /Rossi/
+1 SEX M
+1 BIRT
+2 DATE BET 1850 AND 1852
+1 IMMI
+2 DATE CAL 1880
+2 PLAC Buenos Aires
+1 RESI
+2 DATE 1885
+1 CENS
+2 DATE 1895
+1 DEAT
+2 DATE 1920
+0 @I4@ INDI
+1 NAME Elena /Rossi/
+1 SEX F
+1 BIRT
+2 DATE 15 JUN 1935
+0 @I5@ INDI
+1 NAME Unknown /Rossi/
+1 SEX U
+1 LIVING Y
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 MARR
+2 DATE 10 MAY 1848
+2 PLAC Carignano
+0 TRLR

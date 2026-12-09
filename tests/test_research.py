@@ -11,11 +11,14 @@ from radici.research.model import (
     EventPerson,
     Hypothesis,
     LogEntry,
+    Origin,
     Person,
     PersonName,
+    Relationship,
     Source,
     is_valid_date,
     load_workspace,
+    relationship_warnings,
     validate_workspace,
 )
 from radici.research.report import render_research_report
@@ -196,3 +199,68 @@ def test_report_redacts_living_person_and_escapes_html(tmp_path: Path) -> None:
     assert "Private Town" not in html_text
     assert "<script>alert(1)</script>" not in html_text
     assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html_text
+
+
+def test_relationships_provenance_origin_and_compat(tmp_path: Path) -> None:
+    ws_dir = tmp_path / "rel_ws"
+    assert main(["research", "init", str(ws_dir), "--title", "T", "--question", "Q"]) == 0
+    # Backward compatibility: workspace without relationships.json loads cleanly
+    rel_file = ws_dir / "relationships.json"
+    if rel_file.is_file():
+        rel_file.unlink()
+    ws = load_workspace(ws_dir)
+    assert ws.relationships == []
+    assert validate_workspace(ws) == []
+
+    ws.people.append(
+        Person(
+            id="P1",
+            names=[PersonName(given="Marco", surname="Rossi")],
+            sex="M",
+            living=False,
+            provenance="tree",
+            origin=Origin(system="gedcom", ref="@I1@"),
+        )
+    )
+    ws.people.append(
+        Person(
+            id="P2",
+            names=[PersonName(given="Luca", surname="Rossi")],
+            sex="M",
+            living=False,
+            provenance="document",
+        )
+    )
+    ws.relationships.append(
+        Relationship(
+            id="R1",
+            type="parent",
+            person1="P1",
+            person2="P2",
+            status="proven",
+            provenance="document",
+            assertions=[],
+        )
+    )
+    ws.save()
+    loaded = load_workspace(ws_dir)
+    assert validate_workspace(loaded) == []
+    assert loaded.people[0].origin == Origin(system="gedcom", ref="@I1@")
+    warns = relationship_warnings(loaded)
+    assert any("R1" in w and "no assertions" in w for w in warns)
+
+    # Self-loop & unknown person/assertion errors
+    loaded.relationships.append(
+        Relationship(
+            id="R2",
+            type="spouse",
+            person1="P1",
+            person2="P1",
+            status="from_tree",
+            assertions=["A99"],
+        )
+    )
+    errs = validate_workspace(loaded)
+    joined = "\n".join(errs)
+    assert "cannot be the same" in joined
+    assert "unknown assertion A99" in joined

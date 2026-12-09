@@ -23,6 +23,19 @@ _ID_NUM_RE = re.compile(r"^([A-Z]+)(\d+)$")
 
 
 @dataclass
+class Origin:
+    system: str
+    ref: str
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> Origin:
+        return cls(system=str(data.get("system", "")), ref=str(data.get("ref", "")))
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"system": self.system, "ref": self.ref}
+
+
+@dataclass
 class Scope:
     places: list[str] = field(default_factory=list)
     years: str = ""
@@ -117,15 +130,20 @@ class Person:
     names: list[PersonName]
     sex: str = "U"
     living: bool = True
+    provenance: str = ""
+    origin: Origin | None = None
     notes: str = ""
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Person:
+        raw_origin = data.get("origin")
         return cls(
             id=str(data["id"]),
             names=[PersonName.from_dict(n) for n in data.get("names", [])],
             sex=str(data.get("sex", "U")),
             living=bool(data.get("living", True)),
+            provenance=str(data.get("provenance", "")),
+            origin=Origin.from_dict(raw_origin) if isinstance(raw_origin, dict) else None,
             notes=str(data.get("notes", "")),
         )
 
@@ -136,6 +154,10 @@ class Person:
             "sex": self.sex,
             "living": self.living,
         }
+        if self.provenance:
+            out["provenance"] = self.provenance
+        if self.origin is not None:
+            out["origin"] = self.origin.to_dict()
         if self.notes:
             out["notes"] = self.notes
         return out
@@ -162,9 +184,12 @@ class Source:
     record: str = ""
     repository: str = ""
     accessed: str = ""
+    provenance: str = ""
+    origin: Origin | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Source:
+        raw_origin = data.get("origin")
         return cls(
             id=str(data["id"]),
             citation=str(data.get("citation", "")),
@@ -176,6 +201,8 @@ class Source:
             record=str(data.get("record", "")),
             repository=str(data.get("repository", "")),
             accessed=str(data.get("accessed", "")),
+            provenance=str(data.get("provenance", "")),
+            origin=Origin.from_dict(raw_origin) if isinstance(raw_origin, dict) else None,
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -198,6 +225,10 @@ class Source:
             out["repository"] = self.repository
         if self.accessed:
             out["accessed"] = self.accessed
+        if self.provenance:
+            out["provenance"] = self.provenance
+        if self.origin is not None:
+            out["origin"] = self.origin.to_dict()
         return out
 
 
@@ -268,9 +299,12 @@ class Event:
     date: str = ""
     date_quality: str = "exact"
     place: str = ""
+    provenance: str = ""
+    origin: Origin | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Event:
+        raw_origin = data.get("origin")
         return cls(
             id=str(data["id"]),
             type=str(data["type"]),
@@ -279,6 +313,8 @@ class Event:
             place=str(data.get("place", "")),
             persons=[EventPerson.from_dict(p) for p in data.get("persons", [])],
             assertions=list(data.get("assertions", [])),
+            provenance=str(data.get("provenance", "")),
+            origin=Origin.from_dict(raw_origin) if isinstance(raw_origin, dict) else None,
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -293,6 +329,60 @@ class Event:
             out["date_quality"] = self.date_quality
         if self.place:
             out["place"] = self.place
+        if self.provenance:
+            out["provenance"] = self.provenance
+        if self.origin is not None:
+            out["origin"] = self.origin.to_dict()
+        return out
+
+
+@dataclass
+class Relationship:
+    """Directed or undirected genealogical link between two persons.
+
+    For ``type == "parent"``, ``person1`` is the parent and ``person2`` is the child.
+    """
+
+    id: str
+    type: str
+    person1: str
+    person2: str
+    status: str = "from_tree"
+    provenance: str = ""
+    assertions: list[str] = field(default_factory=list)
+    origin: Origin | None = None
+    notes: str = ""
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> Relationship:
+        raw_origin = data.get("origin")
+        return cls(
+            id=str(data["id"]),
+            type=str(data["type"]),
+            person1=str(data["person1"]),
+            person2=str(data["person2"]),
+            status=str(data.get("status", "from_tree")),
+            provenance=str(data.get("provenance", "")),
+            assertions=list(data.get("assertions", [])),
+            origin=Origin.from_dict(raw_origin) if isinstance(raw_origin, dict) else None,
+            notes=str(data.get("notes", "")),
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {
+            "id": self.id,
+            "type": self.type,
+            "person1": self.person1,
+            "person2": self.person2,
+            "status": self.status,
+            "assertions": list(self.assertions),
+        }
+        if self.provenance:
+            out["provenance"] = self.provenance
+        if self.origin is not None:
+            out["origin"] = self.origin.to_dict()
+        if self.notes:
+            out["notes"] = self.notes
         return out
 
 
@@ -394,6 +484,7 @@ class Workspace:
     sources: list[Source] = field(default_factory=list)
     assertions: list[Assertion] = field(default_factory=list)
     events: list[Event] = field(default_factory=list)
+    relationships: list[Relationship] = field(default_factory=list)
     hypotheses: list[Hypothesis] = field(default_factory=list)
     log: list[LogEntry] = field(default_factory=list)
 
@@ -411,6 +502,9 @@ class Workspace:
 
     def assertion_by_id(self) -> dict[str, Assertion]:
         return {a.id: a for a in self.assertions}
+
+    def relationship_by_id(self) -> dict[str, Relationship]:
+        return {r.id: r for r in self.relationships}
 
 
 def _load_schema() -> dict[str, Any]:
@@ -445,13 +539,14 @@ def date_sort_key(value: str | None) -> tuple[int, int, int, str]:
 
 
 def next_id(ws: Workspace, prefix: str) -> str:
-    """Return the next sequential ID for a given prefix (P, S, A, E, H, L)."""
+    """Return the next sequential ID for a given prefix (P, S, A, E, R, H, L)."""
     p = prefix.upper()
     collections: dict[str, list[Any]] = {
         "P": ws.people,
         "S": ws.sources,
         "A": ws.assertions,
         "E": ws.events,
+        "R": ws.relationships,
         "H": ws.hypotheses,
         "L": ws.log,
     }
@@ -481,6 +576,12 @@ def load_workspace(directory: str | Path) -> Workspace:
     sources = [Source.from_dict(x) for x in _read_json(root / "sources.json").get("items", [])]
     assertions = [Assertion.from_dict(x) for x in _read_json(root / "assertions.json").get("items", [])]
     events = [Event.from_dict(x) for x in _read_json(root / "events.json").get("items", [])]
+    rel_path = root / "relationships.json"
+    relationships = (
+        [Relationship.from_dict(x) for x in _read_json(rel_path).get("items", [])]
+        if rel_path.is_file()
+        else []
+    )
     hypotheses = [Hypothesis.from_dict(x) for x in _read_json(root / "hypotheses.json").get("items", [])]
 
     log: list[LogEntry] = []
@@ -498,6 +599,7 @@ def load_workspace(directory: str | Path) -> Workspace:
         sources=sources,
         assertions=assertions,
         events=events,
+        relationships=relationships,
         hypotheses=hypotheses,
         log=log,
     )
@@ -512,6 +614,10 @@ def save_workspace(ws: Workspace, directory: str | Path | None = None) -> None:
     _write_json(root / "sources.json", {"schema": SCHEMA, "items": [s.to_dict() for s in ws.sources]})
     _write_json(root / "assertions.json", {"schema": SCHEMA, "items": [a.to_dict() for a in ws.assertions]})
     _write_json(root / "events.json", {"schema": SCHEMA, "items": [e.to_dict() for e in ws.events]})
+    _write_json(
+        root / "relationships.json",
+        {"schema": SCHEMA, "items": [r.to_dict() for r in ws.relationships]},
+    )
     _write_json(root / "hypotheses.json", {"schema": SCHEMA, "items": [h.to_dict() for h in ws.hypotheses]})
     log_lines = [json.dumps(entry.to_dict(), ensure_ascii=False) for entry in ws.log]
     (root / "log.jsonl").write_text("\n".join(log_lines) + ("\n" if log_lines else ""), encoding="utf-8")
@@ -526,6 +632,15 @@ def living_warnings(ws: Workspace) -> list[str]:
     return warnings
 
 
+def relationship_warnings(ws: Workspace) -> list[str]:
+    """Return warnings for relationships marked 'proven' without supporting assertions."""
+    warnings: list[str] = []
+    for rel in ws.relationships:
+        if rel.status == "proven" and not rel.assertions:
+            warnings.append(f"WARNING: relationship {rel.id} is marked 'proven' but has no assertions")
+    return warnings
+
+
 def validate_workspace(ws: Workspace) -> list[str]:
     """Validate schema compliance, dates, and cross-references. Returns a list of errors."""
     errors: list[str] = []
@@ -536,6 +651,11 @@ def validate_workspace(ws: Workspace) -> list[str]:
         ("sources.json", "sources_file", {"schema": SCHEMA, "items": [s.to_dict() for s in ws.sources]}),
         ("assertions.json", "assertions_file", {"schema": SCHEMA, "items": [a.to_dict() for a in ws.assertions]}),
         ("events.json", "events_file", {"schema": SCHEMA, "items": [e.to_dict() for e in ws.events]}),
+        (
+            "relationships.json",
+            "relationships_file",
+            {"schema": SCHEMA, "items": [r.to_dict() for r in ws.relationships]},
+        ),
         ("hypotheses.json", "hypotheses_file", {"schema": SCHEMA, "items": [h.to_dict() for h in ws.hypotheses]}),
     ]
     for filename, def_name, payload in file_checks:
@@ -558,6 +678,7 @@ def validate_workspace(ws: Workspace) -> list[str]:
         ("source", ws.sources),
         ("assertion", ws.assertions),
         ("event", ws.events),
+        ("relationship", ws.relationships),
         ("hypothesis", ws.hypotheses),
         ("log_entry", ws.log),
     ):
@@ -594,6 +715,18 @@ def validate_workspace(ws: Workspace) -> list[str]:
         for aid in event.assertions:
             if aid not in assertion_ids:
                 errors.append(f"event {event.id}: unknown assertion {aid}")
+
+    # Relationship cross-references
+    for rel in ws.relationships:
+        if rel.person1 not in person_ids:
+            errors.append(f"relationship {rel.id}: unknown person1 {rel.person1}")
+        if rel.person2 not in person_ids:
+            errors.append(f"relationship {rel.id}: unknown person2 {rel.person2}")
+        if rel.person1 == rel.person2:
+            errors.append(f"relationship {rel.id}: person1 and person2 cannot be the same ({rel.person1})")
+        for aid in rel.assertions:
+            if aid not in assertion_ids:
+                errors.append(f"relationship {rel.id}: unknown assertion {aid}")
 
     # Hypothesis cross-references
     for hyp in ws.hypotheses:

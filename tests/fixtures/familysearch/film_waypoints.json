@@ -1,0 +1,20 @@
+{
+  "sourceDescriptions": [
+    {
+      "id": "wp-1",
+      "titles": [{ "value": "Carignano > Nati 1811" }],
+      "about": "https://www.familysearch.org/platform/records/waypoints/WP-001",
+      "identifiers": {
+        "http://gedcomx.org/Primary": ["https://www.familysearch.org/ark:/61903/3:1:3Q9M-0000-0001"]
+      }
+    },
+    {
+      "id": "wp-2",
+      "titles": [{ "value": "Carignano > Matrimoni 1811" }],
+      "about": "https://www.familysearch.org/platform/records/waypoints/WP-002",
+      "identifiers": {
+        "http://gedcomx.org/Primary": ["https://www.familysearch.org/ark:/61903/3:1:3Q9M-0000-0002"]
+      }
+    }
+  ]
+}

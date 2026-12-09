@@ -1,0 +1,67 @@
+{
+  "results": 1,
+  "entries": [
+    {
+      "id": "entry-1",
+      "content": {
+        "gedcomx": {
+          "persons": [
+            {
+              "id": "P_PRINCIPAL",
+              "principal": true,
+              "names": [
+                {
+                  "nameForms": [
+                    {
+                      "fullText": "Giovanni Rossi"
+                    }
+                  ]
+                }
+              ],
+              "facts": [
+                {
+                  "type": "http://gedcomx.org/Birth",
+                  "date": { "original": "12 Mar 1811" },
+                  "place": { "original": "Carignano, Torino, Italy" }
+                }
+              ],
+              "identifiers": {
+                "http://gedcomx.org/Persistent": [
+                  "https://www.familysearch.org/ark:/61903/1:1:XXXX-0001"
+                ]
+              }
+            },
+            {
+              "id": "P_FATHER",
+              "names": [
+                {
+                  "nameForms": [
+                    {
+                      "fullText": "Marco Rossi"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "relationships": [
+            {
+              "type": "http://gedcomx.org/ParentChild",
+              "person1": { "resourceId": "P_FATHER" },
+              "person2": { "resourceId": "P_PRINCIPAL" }
+            }
+          ],
+          "sourceDescriptions": [
+            {
+              "id": "collection-999",
+              "resourceType": "http://gedcomx.org/Collection",
+              "titles": [
+                { "value": "Italy, Torino, Civil Registration (State Archive)" }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

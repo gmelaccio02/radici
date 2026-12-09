@@ -1,0 +1,35 @@
+{
+  "schema": "radici/research/1",
+  "items": [
+    {
+      "id": "R1",
+      "type": "spouse",
+      "person1": "P1",
+      "person2": "P2",
+      "status": "proven",
+      "provenance": "document",
+      "assertions": ["A2"],
+      "notes": "Marriage documented in Carignano civil marriage register 1850, record 12."
+    },
+    {
+      "id": "R2",
+      "type": "parent",
+      "person1": "P1",
+      "person2": "P3",
+      "status": "proven",
+      "provenance": "document",
+      "assertions": ["A3"],
+      "notes": "Father documented in Luigi Rossi's 1855 Carignano birth record."
+    },
+    {
+      "id": "R3",
+      "type": "parent",
+      "person1": "P2",
+      "person2": "P3",
+      "status": "proven",
+      "provenance": "document",
+      "assertions": ["A3"],
+      "notes": "Mother documented in Luigi Rossi's 1855 Carignano birth record."
+    }
+  ]
+}
