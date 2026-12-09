@@ -4,6 +4,25 @@ All notable changes to `radici` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-09
+
+### Added
+- `radici research intake` — adaptive pre-search "grill me" interview (`--next`, `--answer`, `--fact`, `--document`, `--goal`, `--plan`, `--approve`, `--show`, `--json`) backed by `intake.json` and `src/radici/data/record_guide.json`.
+- `radici research import-gedcom` — import GEDCOM 5.5.1 and 7.0 files into a research workspace as leads (`provenance: tree` or `user`, never proof) with `origin` references and living-person flags.
+- `radici research tree` — rebuild ancestor/descendant trees on request (`--root`, `--ancestors`, `--descendants`, `--line paternal|maternal`, `--proven-only`) as ASCII text (`--text`), self-contained HTML (`--html`), GEDCOM 7.0 (`--gedcom`), or a new workspace (`-o`).
+- `radici research duplicates` and `radici research merge` — detect and merge likely duplicate persons introduced by tree imports.
+- `provenance` (`document|tree|user|mixed`), `origin` references, and `relationships.json` in `radici/research/1` workspaces.
+- `radici fs` (`login`, `status`, `search`, `fulltext`, `film`, `image`, `person`, `tree --import`) — query FamilySearch through the user's own logged-in dedicated Chrome profile session.
+- `radici fs film` browses a whole digital film from its DGS number or from any image of it, and `--download DIR` saves a range of pages at full resolution (resumable); `radici fs person` lists the sources attached in the Family Tree; `radici fs tree` rebuilds parent and spouse links from pedigree numbers and imports standardized dates.
+- `python -m radici` entry point.
+- `skills/radici/references/intake.md` guide for conducting pre-search interviews.
+
+### Changed
+- Removed mandatory download delays across Portale Antenati, IIIF, and FamilySearch: `--delay` is now optional with default `0`. Safety caps (200 MB per HTTP response, 250 million pixels per image) remain enforced.
+- `radici research` commands warn when `intake.json` does not have an approved research plan.
+- `radici fs-links` remains available as a URL-only alternative to `radici fs`.
+- Updated documentation, skill, and CLI help strings to refer consistently to **Portale Antenati** and added a "Responsible use and disclaimer" section.
+
 ## [0.2.0] - 2026-12-08
 
 ### Added

@@ -271,7 +271,7 @@ def fetch_register(
 ) -> dict:
     """Download a register and return the content written to ``register.json``.
 
-    ``source`` is an Antenati page link, a IIIF manifest URL or a local manifest file.
+    ``source`` is a Portale Antenati page link, a IIIF manifest URL or a local manifest file.
     ``first``/``last`` select an inclusive 1-based page range. ``out_dir`` None means a new
     folder named after the register in the current directory.
     """
@@ -366,7 +366,7 @@ def _client_for(source: str, delay: float) -> Client:
 def _cmd_fetch(args: argparse.Namespace) -> int:
     client = _client_for(args.source, args.delay)
     if not _is_url(args.source) and Path(args.source).is_file():
-        # a local manifest may still point to Antenati image servers
+        # a local manifest may still point to Portale Antenati image servers
         try:
             if antenati.is_antenati_url(load_manifest(args.source).manifest_url):
                 client = antenati.make_client(args.delay)
@@ -403,7 +403,7 @@ def register(subparsers) -> None:
         "or a Portale Antenati page link) into DIR/images and write DIR/register.json. "
         "Pages already downloaded are skipped, so an interrupted run can be repeated.",
     )
-    parser.add_argument("source", help="Antenati page link, IIIF manifest URL, or manifest JSON file")
+    parser.add_argument("source", help="Portale Antenati page link, IIIF manifest URL, or manifest JSON file")
     parser.add_argument("-o", "--output", required=True, metavar="DIR", help="register folder to create/update")
     parser.add_argument("--pdf", action="store_true", help="also build a PDF from the images (img2pdf)")
     parser.add_argument("--first", type=int, metavar="N", help="first page to download (1-based)")

@@ -126,3 +126,20 @@ def test_import_records_api(tmp_path: Path) -> None:
     assert validate_workspace(ws) == []
     assert ws.people[0].origin.system == "familysearch"
     assert ws.people[0].origin.ref == "FS-1"
+
+
+def test_cli_import_gedcom_auto_merge(tmp_path: Path, capsys) -> None:
+    import shutil
+
+    example_dir = Path(__file__).resolve().parent.parent / "examples" / "research-rossi"
+    ws_dir = tmp_path / "ws_auto"
+    shutil.copytree(example_dir, ws_dir)
+
+    rc = main(["research", "import-gedcom", str(ws_dir), str(EXAMPLE_GED), "--auto-merge"])
+    assert rc == 0
+    out = capsys.readouterr().out
+    assert "Auto-merged" in out
+    ws = load_workspace(ws_dir)
+    assert validate_workspace(ws) == []
+    p1 = ws.person_by_id()["P1"]
+    assert p1.provenance == "mixed"

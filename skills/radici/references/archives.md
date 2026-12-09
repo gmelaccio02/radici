@@ -8,7 +8,7 @@ Overview of key archival institutions and digital portals used in genealogy work
 - **Holdings:** Digitized civil registration held by Italian State Archives (*Stato civile napoleonico*, *Stato civile della restaurazione*, *Stato civile italiano*), broadly covering ~1802/1806–1940s depending on the province, plus partial alphabetical name indexes and some *allegati* (marriage supporting dossiers).
 - **Access & `radici` integration:**
   - `radici names <surname> [--place P] -o out.json` queries the public name index.
-  - `radici fetch <ark-url> -o DIR` resolves the public IIIF manifest and downloads register images politely.
+  - `radici fetch <ark-url> -o DIR` resolves the public IIIF manifest and downloads register images (`--delay` optional, default `0`).
 - **Caveats:** Name-index coverage is uneven and contains frequent clerical/transcription typos. Many registers are unindexed—browse by *Archivio di Stato* -> *Comune* -> year and use chronological binary search inside a volume. Expect tight bindings, microfilm targets, and occasional out-of-order scans.
 
 ## Italy — Archivi di Stato & Archivio Centrale dello Stato (ACS)
@@ -32,11 +32,18 @@ Overview of key archival institutions and digital portals used in genealogy work
 ## Global — FamilySearch
 
 - **URL:** `https://www.familysearch.org`
-- **Holdings:** One of the largest global collections of microfilmed and digitized civil registers, Catholic and Protestant parish books, national censuses, immigration lists, notarial protocols, and AI-assisted **Full-Text Search** over unindexed manuscripts.
-- **Access & `radici` integration:** **Manual browser access only.** Use `radici fs-links` to generate targeted search URLs (name variants, collection filters, full-text queries) for the user to open while logged into their own account. **Never automate, scrape, or fetch FamilySearch pages programmatically**—its Terms of Use forbid automated access.
+- **Holdings:** One of the largest global collections of microfilmed and digitized civil registers, Catholic and Protestant parish books, national censuses, immigration lists, notarial protocols, AI-assisted **Full-Text Search** over unindexed manuscripts, and the collaborative **Family Tree**.
+- **Access & `radici` integration:**
+  - `radici fs` queries FamilySearch through the user's own logged-in dedicated Chrome profile (`radici fs login`, `radici fs status`):
+    - Indexed records: `radici fs search --surname ... [--given ...] [--birth-place ...] [--any-place ...] [--from Y --to Y]`
+    - Unindexed full-text search: `radici fs fulltext "<text>" [--place ...] [--from Y --to Y]`
+    - Film browsing and image download: `radici fs film <DGS number | image ARK> [--from-image N --to-image M] [--download DIR]` lists every image of a digital film (and where a given image sits), `--collection` browses a collection's waypoints instead; `radici fs image <ark_or_url> -o page.jpg` saves one page at full resolution. When a full-text hit is on a film, read the neighbouring pages too: entries continue across pages and indexes sit at the start or end of each volume.
+    - Family Tree inspection and import as leads: `radici fs person <PID>`, `radici fs tree <PID> [--generations N] [--descendants N] [--import DIR]`
+  - `radici fs-links` remains available as a URL-only alternative when not using a browser session.
 - **Caveats:**
+  - **Family Tree entries are leads (`provenance: tree`), never proof.** Always verify relationships and dates against original record images before upgrading an assertion to `document`.
   - Many collections are **Catalog-only** (unindexed images browsable by locality and film/DGS number—never stop at indexed search!).
-  - Some films are locked to FamilySearch Centers or affiliate libraries due to archive contracts.
+  - Some films are restricted to FamilySearch Centers or affiliate libraries due to archive contracts.
   - Full-Text Search is invaluable for unindexed notarial deeds and arrival books, but handwritten OCR misses distorted spellings and collections often have multi-year gaps—always log which films and years were actually covered.
 
 ## France — Archives départementales

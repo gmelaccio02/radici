@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from .merge import find_candidates, merge_people
 from .model import (
     Event,
     EventPerson,
@@ -479,14 +480,17 @@ def import_records(
     sources: Sequence[dict[str, Any]] = (),
     system: str = "gedcom",
     provenance: str = "tree",
-) -> dict[str, int]:
+    auto_merge: bool = False,
+) -> dict[str, Any]:
     """Import normalized people, relationships, events, and sources idempotently.
 
     Existing items with matching ``origin = {system, ref}`` are updated in place
-    rather than duplicated. Returns counts of created and updated items.
+    rather than duplicated. Returns counts of created and updated items, plus
+    ``candidates`` (and ``merged`` when ``auto_merge`` is enabled).
     """
     ws = load_workspace(directory)
-    counts = {
+    pre_existing_ids = {p.id for p in ws.people}
+    counts: dict[str, Any] = {
         "people_created": 0,
         "people_updated": 0,
         "relationships_created": 0,
@@ -495,6 +499,8 @@ def import_records(
         "events_updated": 0,
         "sources_created": 0,
         "sources_updated": 0,
+        "candidates": [],
+        "merged": [],
     }
 
     src_by_origin = {
@@ -534,12 +540,16 @@ def import_records(
             src_by_origin[(system, ref)] = new_src
             counts["sources_created"] += 1
 
-    person_by_origin = {
-        (p.origin.system, p.origin.ref): p for p in ws.people if p.origin is not None
-    }
-    event_by_origin = {
-        (e.origin.system, e.origin.ref): e for e in ws.events if e.origin is not None
-    }
+    person_by_origin: dict[tuple[str, str], Person] = {}
+    for p in ws.people:
+        for o in [p.origin, *p.origins]:
+            if o is not None:
+                person_by_origin.setdefault((o.system, o.ref), p)
+    event_by_origin: dict[tuple[str, str], Event] = {}
+    for e in ws.events:
+        for o in [e.origin, *e.origins]:
+            if o is not None:
+                event_by_origin.setdefault((o.system, o.ref), e)
 
     def _upsert_event(
         ev_ref: str,
@@ -574,9 +584,11 @@ def import_records(
             event_by_origin[(system, ev_ref)] = new_ev
             counts["events_created"] += 1
 
-    ref_to_person_id: dict[str, str] = {
-        p.origin.ref: p.id for p in ws.people if p.origin is not None and p.origin.system == system
-    }
+    ref_to_person_id: dict[str, str] = {}
+    for p in ws.people:
+        for o in [p.origin, *p.origins]:
+            if o is not None and o.system == system:
+                ref_to_person_id.setdefault(o.ref, p.id)
 
     for p_rec in people:
         ref = str(p_rec["ref"])
@@ -682,9 +694,11 @@ def import_records(
                 ev_persons,
             )
 
-    rel_by_origin = {
-        (r.origin.system, r.origin.ref): r for r in ws.relationships if r.origin is not None
-    }
+    rel_by_origin: dict[tuple[str, str], Relationship] = {}
+    for r in ws.relationships:
+        for o in [r.origin, *r.origins]:
+            if o is not None:
+                rel_by_origin.setdefault((o.system, o.ref), r)
     rel_status = "from_user" if provenance == "user" else "from_tree"
     for r_rec in relationships:
         rel_type = str(r_rec["type"])
@@ -720,6 +734,34 @@ def import_records(
             rel_by_origin[(system, rel_ref)] = new_rel
             counts["relationships_created"] += 1
 
+    new_person_ids = [p.id for p in ws.people if p.id not in pre_existing_ids]
+    candidates = (
+        find_candidates(ws, people_ids=new_person_ids)
+        if pre_existing_ids and new_person_ids
+        else []
+    )
+    merged: list[dict[str, Any]] = []
+    if auto_merge and candidates:
+        dropped_ids: set[str] = set()
+        for cand in candidates:
+            if cand["score"] < 0.9:
+                continue
+            keep_id = cand["person1"]
+            drop_id = cand["person2"]
+            if keep_id in dropped_ids or drop_id in dropped_ids:
+                continue
+            merge_people(ws, keep_id, drop_id)
+            dropped_ids.add(drop_id)
+            merged.append({"keep": keep_id, "drop": drop_id, "score": cand["score"]})
+        candidates = [
+            c
+            for c in candidates
+            if c["person1"] not in dropped_ids and c["person2"] not in dropped_ids
+        ]
+
+    counts["candidates"] = candidates
+    counts["merged"] = merged
+
     save_workspace(ws)
     return counts
 
@@ -729,7 +771,8 @@ def import_gedcom_file(
     gedcom_path: str | Path,
     *,
     provenance: str = "tree",
-) -> dict[str, int]:
+    auto_merge: bool = False,
+) -> dict[str, Any]:
     """Read a GEDCOM 5.5.1 or 7.0 file and import its records into a workspace."""
     raw = Path(gedcom_path).read_bytes()
     text = decode_gedcom_bytes(raw)
@@ -742,6 +785,7 @@ def import_gedcom_file(
         sources=parsed["sources"],
         system="gedcom",
         provenance=provenance,
+        auto_merge=auto_merge,
     )
 
 
@@ -750,7 +794,12 @@ def _cmd_import_gedcom(args: argparse.Namespace) -> int:
     if not ged_path.is_file():
         print(f"ERROR: GEDCOM file not found: {ged_path}", file=sys.stderr)
         return 1
-    counts = import_gedcom_file(args.dir, ged_path, provenance=args.provenance)
+    counts = import_gedcom_file(
+        args.dir,
+        ged_path,
+        provenance=args.provenance,
+        auto_merge=args.auto_merge,
+    )
     print(
         f"Imported GEDCOM into {args.dir} as {args.provenance}: "
         f"{counts['people_created']} people created ({counts['people_updated']} updated), "
@@ -758,6 +807,13 @@ def _cmd_import_gedcom(args: argparse.Namespace) -> int:
         f"{counts['events_created']} events created ({counts['events_updated']} updated), "
         f"{counts['sources_created']} sources created ({counts['sources_updated']} updated)"
     )
+    for m in counts["merged"]:
+        print(f"Auto-merged {m['drop']} into {m['keep']} (score={m['score']:.2f})")
+    if counts["candidates"]:
+        print(
+            f"{len(counts['candidates'])} possible duplicates: "
+            "use radici research duplicates/merge"
+        )
     return 0
 
 
@@ -772,5 +828,10 @@ def register_research(sub: argparse._SubParsersAction[argparse.ArgumentParser]) 
         choices=["tree", "user"],
         default="tree",
         help="provenance label for imported leads (default: tree)",
+    )
+    p.add_argument(
+        "--auto-merge",
+        action="store_true",
+        help="automatically merge high-confidence duplicates (score >= 0.9)",
     )
     p.set_defaults(func=_cmd_import_gedcom)

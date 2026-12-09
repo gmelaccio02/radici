@@ -69,21 +69,43 @@ Using the included public historical example ([examples/carignano-1811](examples
 
 ### Mini research workspace flow
 
-Track hypotheses, negative/discarded leads, timelines, and GEDCOM 7.0 exports (see the synthetic example in [examples/research-rossi/](examples/research-rossi/research.json)):
+Start every investigation with an adaptive pre-search interview (`intake`) to agree on known facts, documents in hand, and a prioritized research plan before querying archives. Import existing GEDCOM or FamilySearch trees as leads (`provenance: tree`, never proof), track hypotheses and negative/discarded leads, and rebuild filtered trees on request (see the synthetic example in [examples/research-rossi/](examples/research-rossi/research.json)):
 
 ```bash
 radici research init my-research --title "Rossi family" --question "Parents of Giovanni Rossi (b. ~1811)"
+radici research intake my-research --next
+radici research intake my-research --plan && radici research intake my-research --approve
+radici research import-gedcom my-research existing.ged
 radici research log my-research --repository "Portale Antenati" --query "Rossi" --result discarded --reason "Different surname stem (Rossini) on image"
+radici research tree my-research --root P1 --ancestors 4 --html my-research/tree.html
 radici research report my-research -o my-research/dossier.html
 radici research export-gedcom my-research -o my-research/tree.ged
 ```
+
+### FamilySearch via your own browser session
+
+`radici fs` queries FamilySearch through a dedicated Chrome window with its own profile where you sign in yourself:
+
+```bash
+radici fs login
+radici fs status
+radici fs search --surname Rossi --birth-place Carignano --from 1800 --to 1830
+radici fs fulltext "Giovanni Rossi Carignano" --from 1800 --to 1850
+radici fs film 3:1:ABCD-EFGH-IJK --from-image 365 --to-image 380 --download film-pages
+radici fs person ABCD-123
+radici fs tree ABCD-123 --generations 4 --descendants 2 --import my-research
+```
+
+`fs film` accepts a film number (DGS) or any image of it: it lists every image of the film, says where the image you gave sits, and downloads the range you ask at full resolution (already downloaded pages are skipped). `fs person` shows the facts and the sources attached in the Family Tree; `fs tree` rebuilds parents, spouses and children from the Family Tree and imports them as leads.
+
+If you prefer not to connect a browser session, `radici fs-links` remains available as a URL-only alternative.
 
 ## CLI commands
 
 | Command | Purpose |
 | --- | --- |
-| `radici fetch <url\|manifest\|file> -o DIR [--pdf] [--first N --last M] [--delay S]` | Download an IIIF or Portale Antenati register into a register folder (`register.json` + `images/`), optionally compiling a PDF. |
-| `radici names <surname> [--place P] -o out.json [--no-details]` | Query the Portale Antenati name index and save structured matches to JSON. |
+| `radici fetch <url\|manifest\|file> -o DIR [--pdf] [--first N --last M] [--delay S]` | Download an IIIF or Portale Antenati register into a register folder (`register.json` + `images/`), optionally compiling a PDF (`--delay` optional, default `0`). |
+| `radici names <surname> [--place P] -o out.json [--no-details] [--delay S]` | Query the Portale Antenati name index and save structured matches to JSON. |
 | `radici tiles <register> [--grid 2x2] [--overlap 0.06] [--margins l,t,r,b]` | Split full-resolution register pages into contrast-enhanced tiles for accurate reading. |
 | `radici zoom <register> --page N --box x0,y0,x1,y1 [--fraction] [--scale 2] [-o PATH]` | Crop and upscale a specific region of a register page into `zoom/`. |
 | `radici transcribe prepare <register> --profile NAME [--lang it] [--batches N] [--overlap K]` | Generate `TASK.md` with contiguous batches, read-only overlap, tile list, compact schema, and untrusted metadata delimiters. |
@@ -92,9 +114,10 @@ radici research export-gedcom my-research -o my-research/tree.ged
 | `radici transcribe eval <register> --gold DIR [--dir DIR] [--json]` | Score transcriptions against human-verified `gold/` pages (CER, per-field accuracy, and `[?]` uncertainty calibration). |
 | `radici report <register> [-o report.html]` | Render a self-contained HTML report with original text, translations, extracted fields, and citations. |
 | `radici cite <register> --page N [--record 31] [--style short]` | Print an Evidence Explained–style archival citation for a specific page and optional record number. |
-| `radici fs-links --surname S [--given G] [--place P] [--birth-place B] [--from Y --to Y] [--collection ID] [--fulltext "..."] [--variants]` | Generate FamilySearch search URLs (`--birth-place` separated from `--place`) to open manually in your browser. |
+| `radici fs login\|status\|search\|fulltext\|film\|image\|person\|tree` | Query FamilySearch through a dedicated logged-in Chrome profile (`fs tree --import DIR` imports Family Tree leads into a workspace). |
+| `radici fs-links --surname S [--given G] [--place P] [--birth-place B] [--from Y --to Y] [--collection ID] [--fulltext "..."] [--variants]` | Generate FamilySearch search URLs (`--birth-place` separated from `--place`) as a URL-only alternative to `radici fs`. |
 | `radici date <text> [--to republican\|gregorian]` | Convert dates between the French Republican calendar (an I–XIV) and the Gregorian calendar. |
-| `radici research init\|check\|log\|timeline\|report\|export-gedcom` | Manage `radici/research/1` workspaces, log negative/discarded leads, build dossiers, and export GEDCOM 7.0 (excluding living persons). |
+| `radici research init\|intake\|check\|log\|timeline\|report\|import-gedcom\|tree\|duplicates\|merge\|export-gedcom` | Manage `radici/research/1` workspaces: pre-search intake interview and plan approval, GEDCOM 5.5.1/7.0 import as leads, duplicate detection/merge, on-demand tree rebuilding, negative/discarded logs, dossiers, and GEDCOM 7.0 export (excluding living persons). |
 
 ### Built-in transcription profiles
 
@@ -137,13 +160,13 @@ All commands operate on a **register folder** containing `register.json` (`radic
 - **Prompt-injection hygiene:** `TASK.md` wraps archive metadata and profile notes in `<archive-metadata untrusted="true">` delimiters so agents treat archival text as data, never instructions.
 - **CI hardening:** GitHub Actions runs `ruff check src tests` and `pytest` with actions pinned to commit SHAs and `contents: read` permissions.
 
-## Legal, ethical, and privacy notice
+## Responsible use and disclaimer
 
-- **Respect archive terms of use.** Always comply with the terms, licenses, and rate limits of each repository (`radici fetch --delay` enforces polite pacing).
-- **Archival images never go into git.** Keep downloaded scans local; `.gitignore` excludes `images/`, `tiles/`, `zoom/`, and `*.pdf`.
-- **FamilySearch is manual-only.** `radici fs-links` only constructs URLs for you to open in your own browser. `radici` never scrapes, automates, or accesses logged-in FamilySearch sessions.
-- **Privacy of living people.** Never commit, share, or publish personal data of living individuals. Stick to historical records (typically >100 years old) or anonymized examples.
-- **Unofficial project.** `radici` is an independent open-source toolkit under the [MIT License](LICENSE) and is not affiliated with or endorsed by Portale Antenati, the Italian Ministry of Culture, FamilySearch, or any state or diocesan archive.
+- **Personal and research use.** `radici` is designed for personal genealogical research and historical study.
+- **User responsibility.** You are solely responsible for complying with the terms of use of any website, archive, or repository you consult, as well as applicable copyright and privacy laws, and for any use you make of this software.
+- **Privacy and archival files.** Never commit, share, or publish personal data of living individuals (`living: true` is excluded from GEDCOM exports). Keep downloaded archival scans local; `.gitignore` excludes `images/`, `tiles/`, `zoom/`, and `*.pdf`.
+- **No warranty or liability.** The authors assume no responsibility or liability for improper or unlawful use. The software is provided "as is", without warranty of any kind, under the [MIT License](LICENSE).
+- **No affiliation.** `radici` is an independent open-source project and is not affiliated with or endorsed by FamilySearch, the Italian Ministry of Culture (Portale Antenati), or any state, municipal, or diocesan archive.
 
 ## Contributing
 

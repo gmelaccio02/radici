@@ -71,14 +71,19 @@ def test_url_builders() -> None:
     assert "q.givenName=Giovanni" in idx
     assert "q.birthLikePlace=Carignano" in idx
     assert "q.anyPlace=Torino" in idx
-    assert "q.recordYear.from=1810" in idx
-    assert "q.recordYear.to=1812" in idx
+    assert "q.anyDate.from=1810" in idx
+    assert "q.anyDate.to=1812" in idx
     assert "f.collectionId=999" in idx
     assert "count=25" in idx
 
     ft = build_fulltext_search_endpoint("Giovanni Rossi", place="Carignano", year_from=1811, year_to=1811, collection="999")
     assert ft.startswith("/service/search/fulltext/search?")
     assert "q.text=Giovanni+Rossi" in ft
+    assert ft.count("f.recordYear=1811") == 1
+    span = build_fulltext_search_endpoint("Rossi", year_from=1850, year_to=1852)
+    assert [p for p in span.split("&") if p.startswith("f.recordYear=")] == [
+        "f.recordYear=1850", "f.recordYear=1851", "f.recordYear=1852"
+    ]
     assert "q.recordPlace=Carignano" in ft
     assert "f.collectionId=999" in ft
 
@@ -87,7 +92,7 @@ def test_parse_search_and_fulltext_and_film_fixtures() -> None:
     idx_rows = parse_indexed_results(json.loads(_fixture("indexed_search.json")))
     assert len(idx_rows) == 1
     assert idx_rows[0]["name"] == "Giovanni Rossi"
-    assert any("Birth:12 Mar 1811@Carignano" in f for f in idx_rows[0]["facts"])
+    assert any("Birth: 12 Mar 1811, Carignano" in f for f in idx_rows[0]["facts"])
     assert "ParentChild:Marco Rossi" in idx_rows[0]["relationships"]
     assert "XXXX-0001" in idx_rows[0]["ark"]
 
@@ -138,8 +143,8 @@ def test_convert_tree_to_import_preserves_living_and_parent_direction() -> None:
     assert by_ref["TEST-200"]["surname"] == "Moretti"
     assert by_ref["TEST-200"]["sex"] == "F"
     assert by_ref["TEST-100"]["living"] is False
-    assert by_ref["TEST-100"]["birth"] == {"date": "1910", "place": "Carignano, Italy"}
-    assert by_ref["TEST-100"]["death"] == {"date": "1975", "place": "Torino, Italy"}
+    assert by_ref["TEST-100"]["birth"] == {"date": "1910", "date_quality": "exact", "place": "Carignano, Italy"}
+    assert by_ref["TEST-100"]["death"] == {"date": "1975", "date_quality": "exact", "place": "Torino, Italy"}
 
     assert {"type": "parent", "from_ref": "TEST-100", "to_ref": "TEST-200"} in rels
     assert {"type": "parent", "from_ref": "TEST-101", "to_ref": "TEST-200"} in rels
@@ -194,3 +199,61 @@ def test_cli_tree_import_image_and_search(tmp_path: Path, monkeypatch: pytest.Mo
     assert imported["kwargs"]["system"] == "familysearch"
     assert imported["kwargs"]["provenance"] == "tree"
     assert len(imported["people"]) == 3
+
+
+def test_film_data_and_dgs_numbers() -> None:
+    from radici.providers.fs_session import film_title, is_dgs_number, parse_film_data
+
+    assert is_dgs_number("004567890") and is_dgs_number("123456789")
+    assert not is_dgs_number("2043436")  # a collection ID, not a film
+    data = {
+        "images": [
+            "https://familysearch.org/ark:/61903/3:1:TEST-AAA1/image.xml",
+            "https://familysearch.org/ark:/61903/3:1:TEST-AAA2/image.xml",
+        ],
+        "catalogs": [{"data": {"title": [{"text": "Registri parrocchiali (Esempio)"}]}}],
+    }
+    items = parse_film_data(data)
+    assert [it["n"] for it in items] == [1, 2]
+    assert items[1]["ark"] == "3:1:TEST-AAA2"
+    assert items[1]["url"].endswith("/ark:/61903/3:1:TEST-AAA2")
+    assert film_title(data) == "Registri parrocchiali (Esempio)"
+
+
+def test_formal_dates_become_radici_dates() -> None:
+    from radici.providers.fs_session import _importable_date, formal_to_gedcom
+
+    assert formal_to_gedcom("+1807-07-04") == "4 JUL 1807"
+    assert formal_to_gedcom("A+1807") == "ABT 1807"
+    assert formal_to_gedcom("+1800/+1810") == "BET 1800 AND 1810"
+    assert formal_to_gedcom("/+1810") == "BEF 1810"
+    assert _importable_date("+1821-08-30", "30 de agosto de 1821") == {"date": "1821-08-30", "date_quality": "exact"}
+    # a localized date without a standard form is left empty, never guessed
+    assert _importable_date("", "30 de agosto de 1821")["date"] == ""
+
+
+def test_pedigree_numbers_rebuild_links() -> None:
+    from radici.providers.fs_session import convert_tree_to_import
+
+    def person(pid: str, asc: str = "", desc: str = "") -> dict:
+        display = {"name": pid}
+        if asc:
+            display["ascendancyNumber"] = asc
+        if desc:
+            display["descendancyNumber"] = desc
+        return {"id": pid, "living": False, "display": display, "names": []}
+
+    ancestry = {"persons": [person("ROOT", "1"), person("WIFE", "1-S"), person("DAD", "2"), person("MUM", "3"),
+                            person("GDAD", "4")]}
+    _, links = convert_tree_to_import(ancestry, "ancestry")
+    pairs = {(lk["type"], lk["from_ref"], lk["to_ref"]) for lk in links}
+    assert ("parent", "DAD", "ROOT") in pairs and ("parent", "MUM", "ROOT") in pairs
+    assert ("parent", "GDAD", "DAD") in pairs
+    assert ("spouse", "DAD", "MUM") in pairs
+
+    descendancy = {"persons": [person("ROOT", desc="1"), person("WIFE", desc="1-S1"), person("KID", desc="1.1"),
+                               person("KIDWIFE", desc="1.1-S1"), person("GRANDKID", desc="1.1.1")]}
+    _, links = convert_tree_to_import(descendancy, "descendancy")
+    pairs = {(lk["type"], lk["from_ref"], lk["to_ref"]) for lk in links}
+    assert {("parent", "ROOT", "KID"), ("parent", "WIFE", "KID"), ("parent", "KID", "GRANDKID")} <= pairs
+    assert ("spouse", "ROOT", "WIFE") in pairs

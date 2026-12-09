@@ -53,27 +53,32 @@ Partendo dall'esempio pubblico incluso in [examples/carignano-1811](examples/car
    radici cite examples/carignano-1811 --page 10 --record 31
    ```
 
-**Mini flusso di ricerca** (vedi l'esempio sintetico [examples/research-rossi/](examples/research-rossi/research.json)):
+**Mini flusso di ricerca** (vedi l'esempio sintetico [examples/research-rossi/](examples/research-rossi/research.json)): ogni ricerca inizia con il colloquio `intake` e un piano approvato; gli alberi importati (GEDCOM o FamilySearch) entrano sempre come indizi (`tree`), mai come prove.
 
 ```bash
 radici research init mia-ricerca --title "Famiglia Rossi" --question "Genitori di Giovanni Rossi (n. ~1811)"
+radici research intake mia-ricerca --next
+radici research intake mia-ricerca --plan && radici research intake mia-ricerca --approve
+radici research import-gedcom mia-ricerca albero.ged
 radici research log mia-ricerca --repository "Portale Antenati" --query "Rossi" --result discarded --reason "Sull'immagine il cognome è Rossini"
+radici research tree mia-ricerca --root P1 --ancestors 4 --html mia-ricerca/albero.html
 radici research report mia-ricerca -o mia-ricerca/dossier.html
 radici research export-gedcom mia-ricerca -o mia-ricerca/albero.ged
 ```
 
 ## Comandi principali
 
-- `radici fetch <url|manifest|file> -o DIR [--pdf] [--first N --last M] [--delay S]` — Scarica registri IIIF / Portale Antenati.
-- `radici names <surname> [--place P] -o out.json [--no-details]` — Interroga l'indice nomi del Portale Antenati.
+- `radici fetch <url|manifest|file> -o DIR [--pdf] [--first N --last M] [--delay S]` — Scarica registri IIIF / Portale Antenati (`--delay` facoltativo, default `0`).
+- `radici names <surname> [--place P] -o out.json [--no-details] [--delay S]` — Interroga l'indice nomi del Portale Antenati.
 - `radici tiles <register> [--grid 2x2] [--overlap 0.06] [--margins l,t,r,b]` — Ritaglia le pagine in riquadri leggibili.
 - `radici zoom <register> --page N --box x0,y0,x1,y1 [--fraction] [--scale 2] [-o PATH]` — Ritaglia e ingrandisce un dettaglio in `zoom/`.
 - `radici transcribe prepare|check|reconcile|eval` — Prepara `TASK.md`, valida lo schema (unendo i campi degli atti spezzati), confronta doppie letture e valuta contro un `gold/` (CER, accuratezza per campo, calibrazione `[?]`).
 - `radici report <register> [-o report.html]` — Crea il report HTML con testo originale, traduzione e citazioni.
 - `radici cite <register> --page N [--record 31] [--style short]` — Stampa la citazione archivistica.
-- `radici fs-links --surname S [--given G] [--place P] [--birth-place B] [--from Y --to Y] [--collection ID] [--fulltext "..."] [--variants]` — Genera **solo URL** di ricerca FamilySearch (`--birth-place` separato da `--place`).
+- `radici fs login|status|search|fulltext|film|image|person|tree` — Interroga FamilySearch tramite una finestra Chrome dedicata con profilo separato in cui accedi personalmente (`fs film` scorre un intero film partendo dal numero DGS o da una sua immagine e scarica l'intervallo richiesto; `fs person` mostra fatti e fonti collegate; `fs tree --import DIR` importa l'albero come indizi).
+- `radici fs-links --surname S [--given G] [--place P] [--birth-place B] [--from Y --to Y] [--collection ID] [--fulltext "..."] [--variants]` — Alternativa con soli URL di ricerca FamilySearch (`--birth-place` separato da `--place`).
 - `radici date <testo> [--to republican|gregorian]` — Converte date tra calendario repubblicano francese (an I–XIV) e gregoriano.
-- `radici research init|check|log|timeline|report|export-gedcom` — Gestisce workspace `radici/research/1`, piste scartate, dossier HTML ed export GEDCOM 7.0 (persone viventi escluse).
+- `radici research init|intake|check|log|timeline|report|import-gedcom|tree|duplicates|merge|export-gedcom` — Gestisce workspace `radici/research/1`: colloquio iniziale e piano approvato, import GEDCOM 5.5.1/7.0 come indizi, rilevamento/unione duplicati, ricostruzione alberi su richiesta, piste scartate, dossier HTML ed export GEDCOM 7.0 (persone viventi escluse).
 
 **Profili inclusi (9):** `civil-birth-fr-napoleonic`, `civil-death-fr-napoleonic`, `civil-death-generic`, `civil-marriage-fr-napoleonic`, `generic`, `military-conscription-it`, `parish-baptism-es`, `parish-latin-catholic`, `passenger-list`.
 
@@ -81,11 +86,14 @@ radici research export-gedcom mia-ricerca -o mia-ricerca/albero.ged
 
 La cartella [`skills/radici/`](skills/radici/SKILL.md) contiene la skill e i riferimenti di metodo (Genealogical Proof Standard, citazioni, trascrizione, archivi, varianti di nomi). Collegala nella cartella delle skill di Claude Code, Codex o Gemini CLI.
 
-## Modello di sicurezza e privacy
+## Modello di sicurezza
 
-- Client HTTP solo `http`/`https` (anche dopo redirect), limite 200 MB per risposta e cache atomica; limite di pixel sulle immagini ([src/radici/imaging.py](src/radici/imaging.py)) e contenimento dei percorsi nella cartella del registro ([src/radici/paths.py](src/radici/paths.py)).
+- Client HTTP solo `http`/`https` (anche dopo redirect), limite 200 MB per risposta e cache atomica; limite di 250 milioni di pixel sulle immagini ([src/radici/imaging.py](src/radici/imaging.py)) e contenimento dei percorsi nella cartella del registro ([src/radici/paths.py](src/radici/paths.py)).
 - Report HTML con miniature solo da immagini valide e link solo relativi; metadati d'archivio in `TASK.md` delimitati come dati non fidati; CI con `ruff`, azioni fissate a SHA e permessi di sola lettura.
-- Rispetta sempre i termini d'uso degli archivi; non caricare mai immagini d'archivio su Git.
-- Su FamilySearch `radici` non esegue alcun accesso automatico: `fs-links` produce solo link da aprire manualmente.
-- Non inserire mai dati di persone viventi (escluse anche dall'export GEDCOM 7.0).
-- Progetto open source indipendente (licenza [MIT](LICENSE)), non ufficiale e non affiliato a Portale Antenati, MiC, FamilySearch o ad alcun archivio. Per dettagli vedi [README.md](README.md), [CHANGELOG.md](CHANGELOG.md) e [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Uso responsabile ed esclusione di responsabilità
+
+- `radici` è pensato per uso personale e di ricerca genealogica.
+- Chi lo usa è l'unico responsabile del rispetto dei termini d'uso dei siti e degli archivi consultati, delle leggi sul diritto d'autore e sulla privacy e di ogni uso che ne fa. Non caricare mai immagini d'archivio su Git e non inserire dati di persone viventi (escluse anche dall'export GEDCOM 7.0).
+- Gli autori non si assumono alcuna responsabilità per usi impropri o illeciti. Il software è fornito «così com'è», senza garanzie di alcun tipo, secondo la licenza [MIT](LICENSE).
+- `radici` è un progetto open source indipendente e non è affiliato né approvato da FamilySearch, dal Ministero della Cultura (Portale Antenati) o da alcun archivio. Per dettagli vedi [README.md](README.md), [CHANGELOG.md](CHANGELOG.md) e [CONTRIBUTING.md](CONTRIBUTING.md).

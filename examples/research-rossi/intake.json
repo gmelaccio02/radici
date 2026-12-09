@@ -1,0 +1,210 @@
+{
+  "schema": "radici/research/1",
+  "status": "complete",
+  "goal": "Verify whether Giovanni Rossi (born circa 1822 in Carignano, Torino, Italy) emigrated to Buenos Aires with his wife Maria Bianchi and son Luigi Rossi around 1882.",
+  "constraints": [],
+  "answers": [],
+  "known_facts": [
+    {
+      "statement": "Giovanni Rossi was baptized in Carignano on 19 March 1822",
+      "provenance": "document"
+    },
+    {
+      "statement": "Giovanni Rossi married Maria Bianchi in Carignano on 11 May 1850",
+      "provenance": "document"
+    },
+    {
+      "statement": "Luigi Rossi was born in Carignano on 4 August 1855 to Giovanni Rossi and Maria Bianchi",
+      "provenance": "document"
+    },
+    {
+      "statement": "Giovanni Rossi, Maria Bianchi, and Luigi Rossi arrived in Buenos Aires on 14 October 1882",
+      "provenance": "document"
+    }
+  ],
+  "documents_in_hand": [],
+  "plan": {
+    "approved": true,
+    "gaps": [],
+    "privacy_warnings": [],
+    "steps": [
+      {
+        "id": "T1",
+        "priority": 1,
+        "lead": "Search Stato civile napoleonico — Marriages (Matrimoni) in Italy",
+        "documents_needed": [
+          "Stato civile napoleonico — Marriages (Matrimoni)"
+        ],
+        "why": "Reveals: spouses' names, ages, birthplaces, occupations, both sets of parents (living or deceased), witnesses. (Start dates vary by territory: Piedmont/Liguria ~1802-1804, Kingdom of Italy 1806, Tuscany 1808, Kingdom of Naples 1809, Lazio/Umbria 1809-1810; French Republican calendar used until 31 Dec 1805 in French-annexed areas. Confidence: general.)",
+        "where": [
+          "Archivio di Stato (provincial)",
+          "Portale Antenati",
+          "FamilySearch",
+          "Command: radici names",
+          "Command: radici fetch",
+          "Command: radici date"
+        ],
+        "years": "1815-1815",
+        "places": [
+          "Carignano, Torino, Italy",
+          "Buenos Aires, Argentina"
+        ],
+        "status": "todo"
+      },
+      {
+        "id": "T2",
+        "priority": 2,
+        "lead": "Search Liste di leva & Fogli/Ruoli matricolari in Italy",
+        "documents_needed": [
+          "Liste di leva & Fogli/Ruoli matricolari"
+        ],
+        "why": "Reveals: exact birth date and comune, both parents' names, occupation, height, literacy, emigration or renitenza (draft evasion) notes. (Exact starting class varies by pre-unification state and province; typically covers men born ~1840-1920s. Confidence: general.)",
+        "where": [
+          "Archivio di Stato (provincial)",
+          "Regional Archivio di Stato online portals",
+          "Command: radici research log"
+        ],
+        "years": "1840-1895",
+        "places": [
+          "Carignano, Torino, Italy",
+          "Buenos Aires, Argentina"
+        ],
+        "status": "todo"
+      },
+      {
+        "id": "T3",
+        "priority": 3,
+        "lead": "Search Port of Buenos Aires Arrival Lists (CEMLA / Dirección General de Inmigración) in Argentina",
+        "documents_needed": [
+          "Port of Buenos Aires Arrival Lists (CEMLA / Dirección General de Inmigración)"
+        ],
+        "why": "Reveals: arrival date and ship, age, marital status, occupation, nationality (exact town often omitted in early books). (CEMLA passenger index covers ~1882-1960s with gaps; National Censuses in 1869 and 1895; Registro Civil began in Buenos Aires City in 1886 and in provinces across the late 1880s-1890s. Confidence: general.)",
+        "where": [
+          "CEMLA (cemla.com, derivative index)",
+          "Archivo General de la Nación (AGN, Buenos Aires)",
+          "Registro Civil provincial",
+          "FamilySearch",
+          "Command: radici fs-links"
+        ],
+        "years": "1850-1895",
+        "places": [
+          "Carignano, Torino, Italy",
+          "Buenos Aires, Argentina"
+        ],
+        "status": "todo",
+        "hypothesis": "H1"
+      },
+      {
+        "id": "T4",
+        "priority": 4,
+        "lead": "Search Registro Civil / Parish Marriages in Argentina",
+        "documents_needed": [
+          "Registro Civil / Parish Marriages"
+        ],
+        "why": "Reveals: spouses' names, ages, nationalities/birthplaces, both sets of parents, often legitimizes prior children. (CEMLA passenger index covers ~1882-1960s with gaps; National Censuses in 1869 and 1895; Registro Civil began in Buenos Aires City in 1886 and in provinces across the late 1880s-1890s. Confidence: general.)",
+        "where": [
+          "CEMLA (cemla.com, derivative index)",
+          "Archivo General de la Nación (AGN, Buenos Aires)",
+          "Registro Civil provincial",
+          "FamilySearch",
+          "Command: radici fs-links"
+        ],
+        "years": "1850-1895",
+        "places": [
+          "Carignano, Torino, Italy",
+          "Buenos Aires, Argentina"
+        ],
+        "status": "todo"
+      },
+      {
+        "id": "T5",
+        "priority": 5,
+        "lead": "Search Stato civile italiano — Marriages (Matrimoni & Allegati) in Italy",
+        "documents_needed": [
+          "Stato civile italiano — Marriages (Matrimoni & Allegati)"
+        ],
+        "why": "Reveals: spouses' names, ages, birthplaces, occupations, both sets of parents, annotations of later events, allegati contain birth extracts. (Started 1866 in most of Italy; Veneto and Mantua started 1871; Rome and Lazio started 1871; Trentino-Alto Adige and Venezia Giulia started 1923-1924 (earlier records are Austro-Hungarian parish books). Confidence: general.)",
+        "where": [
+          "Portale Antenati",
+          "Archivio di Stato (tribunal copies)",
+          "Comune (Ufficio di Stato Civile)",
+          "FamilySearch",
+          "Command: radici names",
+          "Command: radici fetch",
+          "Command: radici fs-links"
+        ],
+        "years": "1866-1895",
+        "places": [
+          "Carignano, Torino, Italy",
+          "Buenos Aires, Argentina"
+        ],
+        "status": "todo"
+      },
+      {
+        "id": "T6",
+        "priority": 6,
+        "lead": "Search Catholic Parish Registers (Battesimi, Matrimoni, Morti, Status Animarum) in Italy",
+        "documents_needed": [
+          "Catholic Parish Registers (Battesimi, Matrimoni, Morti, Status Animarum)"
+        ],
+        "why": "Reveals: baptism/marriage/burial dates, parents' names and mother's maiden surname, godparents (padrini) and witnesses, parish of origin on marriage acts. (Civil registration was largely suspended after 1814-1815 until 1866 (1871 in Veneto/Rome). Exceptions: Grand Duchy of Tuscany kept civil status registers from 1817-1865; Kingdom of Sardinia required duplicate parish registers from 1838. Confidence: general.)",
+        "where": [
+          "Archivio Diocesano / Parrocchia (via BeWeB)",
+          "Archivio di Stato (notarial & 1838+ Piedmont duplicates)",
+          "FamilySearch",
+          "Command: radici fs-links"
+        ],
+        "years": "1815-1865",
+        "places": [
+          "Carignano, Torino, Italy",
+          "Buenos Aires, Argentina"
+        ],
+        "status": "todo"
+      },
+      {
+        "id": "T7",
+        "priority": 7,
+        "lead": "Search Notarial Protocols (Atti notarili / Insinuazione) in Italy",
+        "documents_needed": [
+          "Notarial Protocols (Atti notarili / Insinuazione)"
+        ],
+        "why": "Reveals: dowry contracts, wills, land sales, family relationships and residences. (Civil registration was largely suspended after 1814-1815 until 1866 (1871 in Veneto/Rome). Exceptions: Grand Duchy of Tuscany kept civil status registers from 1817-1865; Kingdom of Sardinia required duplicate parish registers from 1838. Confidence: general.)",
+        "where": [
+          "Archivio Diocesano / Parrocchia (via BeWeB)",
+          "Archivio di Stato (notarial & 1838+ Piedmont duplicates)",
+          "FamilySearch",
+          "Command: radici fs-links"
+        ],
+        "years": "1815-1865",
+        "places": [
+          "Carignano, Torino, Italy",
+          "Buenos Aires, Argentina"
+        ],
+        "status": "todo"
+      },
+      {
+        "id": "T8",
+        "priority": 8,
+        "lead": "Search Stato civile napoleonico — Births (Nati) in Italy",
+        "documents_needed": [
+          "Stato civile napoleonico — Births (Nati)"
+        ],
+        "why": "Reveals: exact birth date and place, parents' names, father's age and occupation, mother's maiden surname, informant and witnesses. (Start dates vary by territory: Piedmont/Liguria ~1802-1804, Kingdom of Italy 1806, Tuscany 1808, Kingdom of Naples 1809, Lazio/Umbria 1809-1810; French Republican calendar used until 31 Dec 1805 in French-annexed areas. Confidence: general.)",
+        "where": [
+          "Archivio di Stato (provincial)",
+          "Portale Antenati",
+          "FamilySearch",
+          "Command: radici names",
+          "Command: radici fetch",
+          "Command: radici date"
+        ],
+        "years": "1815-1815",
+        "places": [
+          "Carignano, Torino, Italy",
+          "Buenos Aires, Argentina"
+        ],
+        "status": "todo"
+      }
+    ]
+  }
+}

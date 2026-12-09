@@ -15,13 +15,13 @@ uv run --extra dev pytest
 
 - **Language:** English for all code, docstrings, comments, CLI messages, and tests.
 - **Style:** Python 3.10+, 4-space indentation, `snake_case`, type hints (`from __future__ import annotations`).
-- **Dependencies:** Standard library plus the runtime dependencies declared in `pyproject.toml` (`pillow`, `img2pdf`, `jsonschema`). Avoid adding new dependencies unless strictly necessary.
-- **Networking:** All HTTP requests must go through `radici.http.Client` so polite rate-limiting, retries, user-agent headers, and optional local caching are applied consistently.
+- **Dependencies:** Standard library plus the runtime dependencies declared in `pyproject.toml` (`pillow`, `img2pdf`, `jsonschema`, `websocket-client`). Avoid adding new dependencies unless strictly necessary.
+- **Networking:** All HTTP requests must go through `radici.http.Client` so scheme validation, response size caps (200 MB), retries, and optional local caching are applied consistently.
 - **CLI registration:** Every feature module exposes `register(subparsers)` and sets `func(args) -> int` (see [src/radici/cli.py](src/radici/cli.py) and [docs/formats.md](docs/formats.md)).
 
 ## Adding an archive provider
 
-1. **Check the archive's Terms of Use first.** Only implement automated downloads for public, unauthenticated endpoints (such as public IIIF Presentation/Image APIs or open archival indexes). Never implement scraping of login-walled portals or sites whose terms forbid automated access—for those, build a manual URL helper like `radici fs-links`.
+1. **Check the archive's access model and documentation.** Prefer standard public APIs (such as IIIF Presentation/Image APIs or open archival indexes) or user-authenticated browser sessions where appropriate, and document any prerequisites clearly.
 2. **Create a module** under `src/radici/providers/<name>.py`.
 3. **Follow the shared contracts** documented in [docs/formats.md](docs/formats.md):
    - Produce `register.json` conforming to `radici/register/1` with 1-based `pages[].n`, `provider`, `source_url`, `manifest_url`, and archival `metadata`.

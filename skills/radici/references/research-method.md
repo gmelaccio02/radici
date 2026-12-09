@@ -116,12 +116,15 @@ Track the entire investigation in a structured, git-friendly `radici/research/1`
 
 ### Mapping GPS Workflow to `radici research` Commands
 
-1. **Initialize the project:**
+1. **Initialize the project and complete the intake interview** (see [intake.md](intake.md) — gather known facts, documents in hand, and approve the research plan before searching archives):
    ```bash
    radici research init ./my-research \
      --title "Origin of Bautista Moretti" \
      --question "Where in Italy was Bautista Moretti (m. Rosario 1892) born, and who were his parents?"
+   radici research intake ./my-research --next
+   radici research intake ./my-research --plan && radici research intake ./my-research --approve
    ```
+   If the user has an existing GEDCOM or FamilySearch tree, import it as leads (`provenance: tree`, never proof) with `radici research import-gedcom ./my-research file.ged` or `radici fs tree <PID> --import ./my-research`, then check for likely duplicates with `radici research duplicates` / `radici research merge`.
 2. **Log every search (positive, negative, partial, or discarded homonym):**
    ```bash
    radici research log ./my-research \
@@ -146,8 +149,9 @@ Track the entire investigation in a structured, git-friendly `radici/research/1`
    ```bash
    radici research report ./my-research -o ./my-research/dossier.html
    ```
-7. **Export a privacy-safe GEDCOM 7.0 tree** (living persons excluded or redacted to `"Living"`):
+7. **Rebuild a filtered tree on request** (text, HTML, GEDCOM, or a new workspace) or **export a privacy-safe GEDCOM 7.0 tree** (living persons excluded or redacted to `"Living"`):
    ```bash
+   radici research tree ./my-research --root P1 --ancestors 4 --html ./my-research/tree.html
    radici research export-gedcom ./my-research -o ./my-research/tree.ged
    ```
 

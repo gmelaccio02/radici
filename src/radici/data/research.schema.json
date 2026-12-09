@@ -68,6 +68,7 @@
         "living": { "type": "boolean" },
         "provenance": { "$ref": "#/$defs/provenance" },
         "origin": { "$ref": "#/$defs/origin" },
+        "origins": { "type": "array", "items": { "$ref": "#/$defs/origin" } },
         "notes": { "type": "string" }
       }
     },
@@ -134,7 +135,8 @@
           "items": { "type": "string", "pattern": "^A[1-9][0-9]*$" }
         },
         "provenance": { "$ref": "#/$defs/provenance" },
-        "origin": { "$ref": "#/$defs/origin" }
+        "origin": { "$ref": "#/$defs/origin" },
+        "origins": { "type": "array", "items": { "$ref": "#/$defs/origin" } }
       }
     },
     "hypothesis": {
@@ -230,6 +232,7 @@
           "items": { "type": "string", "pattern": "^A[1-9][0-9]*$" }
         },
         "origin": { "$ref": "#/$defs/origin" },
+        "origins": { "type": "array", "items": { "$ref": "#/$defs/origin" } },
         "notes": { "type": "string" }
       }
     },

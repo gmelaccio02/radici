@@ -132,11 +132,13 @@ class Person:
     living: bool = True
     provenance: str = ""
     origin: Origin | None = None
+    origins: list[Origin] = field(default_factory=list)
     notes: str = ""
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Person:
         raw_origin = data.get("origin")
+        raw_origins = data.get("origins")
         return cls(
             id=str(data["id"]),
             names=[PersonName.from_dict(n) for n in data.get("names", [])],
@@ -144,6 +146,9 @@ class Person:
             living=bool(data.get("living", True)),
             provenance=str(data.get("provenance", "")),
             origin=Origin.from_dict(raw_origin) if isinstance(raw_origin, dict) else None,
+            origins=[Origin.from_dict(o) for o in raw_origins if isinstance(o, dict)]
+            if isinstance(raw_origins, list)
+            else [],
             notes=str(data.get("notes", "")),
         )
 
@@ -158,6 +163,8 @@ class Person:
             out["provenance"] = self.provenance
         if self.origin is not None:
             out["origin"] = self.origin.to_dict()
+        if self.origins:
+            out["origins"] = [o.to_dict() for o in self.origins]
         if self.notes:
             out["notes"] = self.notes
         return out
@@ -301,10 +308,12 @@ class Event:
     place: str = ""
     provenance: str = ""
     origin: Origin | None = None
+    origins: list[Origin] = field(default_factory=list)
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Event:
         raw_origin = data.get("origin")
+        raw_origins = data.get("origins")
         return cls(
             id=str(data["id"]),
             type=str(data["type"]),
@@ -315,6 +324,9 @@ class Event:
             assertions=list(data.get("assertions", [])),
             provenance=str(data.get("provenance", "")),
             origin=Origin.from_dict(raw_origin) if isinstance(raw_origin, dict) else None,
+            origins=[Origin.from_dict(o) for o in raw_origins if isinstance(o, dict)]
+            if isinstance(raw_origins, list)
+            else [],
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -333,6 +345,8 @@ class Event:
             out["provenance"] = self.provenance
         if self.origin is not None:
             out["origin"] = self.origin.to_dict()
+        if self.origins:
+            out["origins"] = [o.to_dict() for o in self.origins]
         return out
 
 
@@ -351,11 +365,13 @@ class Relationship:
     provenance: str = ""
     assertions: list[str] = field(default_factory=list)
     origin: Origin | None = None
+    origins: list[Origin] = field(default_factory=list)
     notes: str = ""
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Relationship:
         raw_origin = data.get("origin")
+        raw_origins = data.get("origins")
         return cls(
             id=str(data["id"]),
             type=str(data["type"]),
@@ -365,6 +381,9 @@ class Relationship:
             provenance=str(data.get("provenance", "")),
             assertions=list(data.get("assertions", [])),
             origin=Origin.from_dict(raw_origin) if isinstance(raw_origin, dict) else None,
+            origins=[Origin.from_dict(o) for o in raw_origins if isinstance(o, dict)]
+            if isinstance(raw_origins, list)
+            else [],
             notes=str(data.get("notes", "")),
         )
 
@@ -381,6 +400,8 @@ class Relationship:
             out["provenance"] = self.provenance
         if self.origin is not None:
             out["origin"] = self.origin.to_dict()
+        if self.origins:
+            out["origins"] = [o.to_dict() for o in self.origins]
         if self.notes:
             out["notes"] = self.notes
         return out

@@ -68,7 +68,9 @@ directly. `radici research check` validates schemas and cross-references.
 ```
 <research>/
 ├─ research.json      project: question, scope, status, conclusion
+├─ intake.json        pre-search interview, known facts, documents in hand, and approved plan
 ├─ people.json        persons (living persons are flagged and never exported)
+├─ relationships.json parent/spouse links with provenance and status
 ├─ sources.json       every source consulted, with its citation
 ├─ assertions.json    what a source says (one claim each), classified as evidence
 ├─ events.json        dated events built from assertions
@@ -127,16 +129,8 @@ updates instead of duplicating.
 "years": "1879-1881", "places": ["..."], "hypothesis?": "H1", "status": "todo|doing|done|dropped"}]}}`
 
 ### Commands (v0.3)
-- `radici research intake DIR` — interactive or `--json` driven interview; `intake DIR --next` prints the next
-  best question given what is already known (for agents); `intake DIR --answer TOPIC "text"` stores an answer;
-  `intake DIR --plan` proposes the plan from `src/radici/data/record_guide.json` (which records exist for a
-  place and period, what each reveals, where they are) and writes it into `intake.json`;
-  `intake DIR --approve` marks the plan approved. Research commands warn when the plan is not approved.
-- `radici research import-gedcom DIR file.ged [--as tree|user]` — GEDCOM 5.5.1 and 7.0; people, events,
-  sources, relationships with `origin` refs; living persons flagged.
-- `radici research tree DIR --root P1 [--ancestors N] [--descendants N] [--line paternal|maternal]
-  [--proven-only] [-o OUTDIR | --gedcom out.ged | --html out.html]` — rebuild a tree on request, every person
-  and link labelled proven / from tree / conflict.
-- `radici fs ...` — FamilySearch through the user's own logged-in browser session (see README):
-  `fs login`, `fs search`, `fs fulltext`, `fs film`, `fs image`, `fs person`, `fs tree PID [--generations N]
-  [--import DIR]`.
+- `radici research intake DIR [--next | --answer TOPIC TEXT | --fact FACT [--provenance user|tree|document] | --document KIND DESCRIPTION | --goal GOAL | --plan | --approve | --show] [--json]` — interactive or agent-driven interview before any search; `--plan` proposes prioritized steps from `src/radici/data/record_guide.json` and saves them to `intake.json`; `--approve` marks the plan approved. Other `research` commands warn when the plan is not approved.
+- `radici research import-gedcom DIR FILE [--as tree|user]` — import GEDCOM 5.5.1 or 7.0 people, events, sources, and relationships as leads (`provenance: tree` by default, never proof), with `origin` refs and living-person flags.
+- `radici research tree DIR --root P1 [--ancestors N] [--descendants N] [--line paternal|maternal] [--proven-only] [-o OUTDIR | --gedcom FILE | --html FILE | --text]` — rebuild a tree on request (ASCII text, self-contained HTML, GEDCOM 7.0, or new workspace), with every person and link labelled proven / from tree / conflict.
+- `radici research duplicates DIR` / `radici research merge DIR KEEP_ID DROP_ID` — list likely duplicate persons after an import and merge confirmed duplicates while preserving assertions, events, and relationships.
+- `radici fs [--port PORT] [--delay S] <subcommand>` — query FamilySearch through the user's own logged-in dedicated Chrome profile session: `fs login`, `fs status`, `fs search`, `fs fulltext`, `fs film`, `fs image`, `fs person`, `fs tree PID [--generations N] [--descendants N] [--import DIR]`. `radici fs-links` remains available as a URL-only alternative.

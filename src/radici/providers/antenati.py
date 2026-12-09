@@ -7,8 +7,7 @@ Two features live here:
 * ``search_names``: query the public *name index* (``search-nominative``) and,
   optionally, read each ``detail-nominative`` record.
 
-Everything goes through :class:`radici.http.Client` with a polite pace
-(at least ``MIN_INTERVAL`` seconds between requests). No login, no private data.
+Everything goes through :class:`radici.http.Client`. No login, no private data.
 """
 from __future__ import annotations
 
@@ -27,11 +26,7 @@ SEARCH_URL = BASE_URL + "/search-nominative/"
 DETAIL_URL = BASE_URL + "/detail-nominative/"
 ANTENATI_HOSTS = ("antenati.cultura.gov.it", "dam-antenati.cultura.gov.it", "iiif-antenati.cultura.gov.it")
 
-# The portal answers "403 Forbidden" to requests that do not look like they come from
-# a normal web browser (generic or missing User-Agent, no Referer/Origin). We therefore
-# send the same headers a browser sends when a person browses the site. This does not
-# bypass any login or access control: the pages and images are public; the pace of the
-# requests stays polite (see MIN_INTERVAL).
+# Standard browser request headers expected by Portale Antenati endpoints.
 BROWSER_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -55,17 +50,17 @@ Progress = Callable[[str], None]
 
 
 class AntenatiError(RuntimeError):
-    """Raised when an Antenati page does not have the expected content."""
+    """Raised when a Portale Antenati page does not have the expected content."""
 
 
 def is_antenati_url(url: str) -> bool:
-    """True when ``url`` points to one of the Antenati hosts."""
+    """True when ``url`` points to one of the Portale Antenati hosts."""
     host = urllib.parse.urlsplit(url).netloc.lower()
     return host in ANTENATI_HOSTS
 
 
 def make_client(min_interval: float = 0.0, **kwargs) -> Client:
-    """Build a Client with the browser-like headers the portal requires."""
+    """Build a Client configured for Portale Antenati."""
     headers = {**BROWSER_HEADERS, **kwargs.pop("headers", {})}
     return Client(headers=headers, min_interval=max(min_interval, MIN_INTERVAL), **kwargs)
 
@@ -77,7 +72,7 @@ def _ensure_pace(client) -> None:
 
 
 def resolve_manifest_url(page_url: str, client: Client) -> str:
-    """Return the IIIF manifest URL for an Antenati page link.
+    """Return the IIIF manifest URL for a Portale Antenati page link.
 
     A URL that already contains ``/manifest`` is returned unchanged; otherwise the
     page is downloaded and the manifest URL is searched inside its HTML.
@@ -136,7 +131,7 @@ def search_names(
     max_pages: int = 200,
     progress: Progress | None = None,
 ) -> list[dict]:
-    """Search the Antenati name index for ``surname`` (optionally limited to ``place``).
+    """Search the Portale Antenati name index for ``surname`` (optionally limited to ``place``).
 
     Returns one dict per record: ``id``, ``name``, ``detail_url`` and, when
     ``fetch_details`` is true, ``fields`` (visible fields of the detail page, e.g. record
@@ -204,8 +199,8 @@ def _cmd_names(args: argparse.Namespace) -> int:
 def register(subparsers) -> None:
     parser = subparsers.add_parser(
         "names",
-        help="search the Antenati name index (search-nominative)",
-        description="Search the public Antenati name index for a surname, optionally in one place, "
+        help="search the Portale Antenati name index (search-nominative)",
+        description="Search the public Portale Antenati name index for a surname, optionally in one place, "
         "and save the matching records (with details) as JSON.",
     )
     parser.add_argument("surname", help="surname to search")

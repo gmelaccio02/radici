@@ -248,9 +248,9 @@ def register(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) ->
     p_report.set_defaults(func=_cmd_report)
 
     # v0.3 extensions: each module adds its own research sub-commands
-    from . import gedcom_import, intake, tree
+    from . import gedcom_import, intake, merge, tree
 
-    for module in (intake, gedcom_import, tree):
+    for module in (intake, gedcom_import, merge, tree):
         module.register_research(sub)
 
     p_ged = sub.add_parser("export-gedcom", help="export workspace to GEDCOM 7.0")
