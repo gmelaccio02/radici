@@ -135,3 +135,21 @@ def test_interactive_session_skip_and_fine(tmp_path: Path, monkeypatch) -> None:
     saved = load_intake(ws_dir)
     assert saved["goal"] == "Find Luigi Rossi"
     assert len(saved["plan"]["steps"]) >= 1
+
+
+def test_next_question_skips_known_topics_and_stops_after_approval(tmp_path) -> None:
+    from radici.research.intake import load_intake, next_question, save_intake
+
+    ws = tmp_path / "ws"
+    ws.mkdir()
+    data = load_intake(ws)
+    data["goal"] = "Find the parents of a man born in 1862 in Mondovi, Cuneo, Italy"
+    data["answers"].append(
+        {"topic": "places", "question": "Where?", "answer": "Mondovi, Cuneo, Italy", "asked_at": "2026-12-09"}
+    )
+    save_intake(ws, data)
+    asked = next_question(ws)
+    assert asked is not None and asked["topic"] not in {"goal", "places", "approximate_dates"}
+    data["plan"]["approved"] = True
+    save_intake(ws, data)
+    assert next_question(ws) is None

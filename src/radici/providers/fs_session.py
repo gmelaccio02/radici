@@ -61,7 +61,8 @@ class WebSocketCDPTransport:
     def list_targets(self, port: int) -> list[dict[str, Any]]:
         url = f"http://127.0.0.1:{port}/json"
         try:
-            with urllib.request.urlopen(url, timeout=5) as resp:  # noqa: S310
+            # fixed http://127.0.0.1 URL of the local debugging endpoint
+            with urllib.request.urlopen(url, timeout=5) as resp:  # noqa: S310  # nosec B310
                 return json.loads(resp.read().decode("utf-8"))
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             raise BrowserNotRunningError(
@@ -72,7 +73,7 @@ class WebSocketCDPTransport:
         endpoint = f"http://127.0.0.1:{port}/json/new?{urllib.parse.quote(url, safe=':/?=&')}"
         req = urllib.request.Request(endpoint, method="PUT")
         try:
-            with urllib.request.urlopen(req, timeout=10) as resp:  # noqa: S310
+            with urllib.request.urlopen(req, timeout=10) as resp:  # noqa: S310  # nosec B310
                 return json.loads(resp.read().decode("utf-8"))
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             raise BrowserNotRunningError(f"Could not open tab on port {port}: {exc}") from exc
@@ -187,7 +188,10 @@ def _build_fetch_js(
         f"  const headers = {json.dumps(headers)};"
         + (
             "  let m = null; try { m = document.cookie.match(/fssessionid=([^;]+)/); } catch (e) {}"
-            "  if (m) headers['Authorization'] = 'Bearer ' + m[1];"
+            # the session token only ever goes to FamilySearch's own hosts
+            "  const host = new URL(url, location.origin).hostname;"
+            "  const ours = host === 'familysearch.org' || host.endsWith('.familysearch.org');"
+            "  if (m && ours) headers['Authorization'] = 'Bearer ' + m[1];"
             if use_bearer
             else ""
         )

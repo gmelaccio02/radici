@@ -27,7 +27,7 @@ Overview of key archival institutions and digital portals used in genealogy work
   - **BeWeB:** National catalog of Italian Catholic ecclesiastical cultural heritage—lists dioceses, parishes (including suppressed or renamed parishes), archival inventories, and historical parish boundaries.
   - **Diocesan & Parish Archives:** Original sacramental registers (*baptismi, matrimonia, mortuorum*, *status animarum*) from the late 16th century onward, marriage process files (*processetti matrimoniali*), and consanguinity dispensations.
 - **Access:** BeWeB is free online for locating the right parish/diocese and checking archival inventories; actual sacramental registers are rarely digitized publicly on BeWeB and must be consulted via diocesan portals (where available), FamilySearch (for microfilmed dioceses), or written/in-person requests to the diocesan or parish archive.
-- **Caveats:** Essential in Piedmont, Lombardy, Veneto, Tuscany, and the Papal States for **1814–1865** (Restoration gap between Napoleonic and unified Italian civil registration) and all pre-1802/1806 research. Parish boundaries do not always match modern municipal borders—verify parish jurisdiction on BeWeB before writing an archive.
+- **Caveats:** Essential where the Restoration suspended civil registration—Piedmont (Kingdom of Sardinia), Lombardy-Venetia and the Papal States—from **1814/1815 to 1865** (to **1871** in Veneto, Mantua and Rome); Tuscany (1817–1865), Parma and the Two Sicilies kept civil status, so check those first and all pre-1802/1806 research. Parish boundaries do not always match modern municipal borders—verify parish jurisdiction on BeWeB before writing an archive.
 
 ## Global — FamilySearch
 
@@ -70,7 +70,7 @@ Overview of key archival institutions and digital portals used in genealogy work
 ## United States — Ellis Island / The Statue of Liberty–Ellis Island Foundation
 
 - **Institution:** The Statue of Liberty–Ellis Island Foundation (Port of New York passenger search; also cross-referenced via NARA and FamilySearch).
-- **Holdings:** Passenger arrival records for the Port of New York from **1892 to 1924** (with broader New York coverage extending to 1957 via NARA series), indexing millions of European immigrants. Pre-1892 New York arrivals (1820–1892) were processed at **Castle Garden** / Barge Office.
+- **Holdings:** Passenger arrival records for the Port of New York from **1892 to 1924** (with broader New York coverage extending to 1957 via NARA series), indexing millions of European immigrants. Earlier New York arrivals: port records 1820–1855, **Castle Garden** 1855–1890, Barge Office 1890–1892.
 - **Access:** Free registration required on the Foundation's portal to search names and inspect manifest scans; the same underlying NARA microfilms (T715 / M237) are also browsable via FamilySearch and NARA.
 - **Caveats:**
   - **Always inspect both pages** of two-page manifests (from 1906–1907 onward, exact birthplace and destination contact are on page 2!).
@@ -90,7 +90,7 @@ Overview of key archival institutions and digital portals used in genealogy work
 - **Holdings:**
   - **Arquivo Nacional:** Port of Rio de Janeiro passenger arrival books (*listas de passageiros*), naturalization processes (*processos de naturalização*), and imperial/republican administrative funds.
   - **São Paulo (*Hospedaria dos Imigrantes* / *Museu da Imigração*):** Detailed immigrant registration books (*Livros de Registro de Imigrantes*) for arrivals via the Port of Santos, often listing full family groups, ship, arrival date, nationality/province, and destination coffee estate (*fazenda*).
-  - **Civil & Parish Registers:** Nationwide *Registro Civil* began in **1889** (Republic proclamation); earlier vital events are in Catholic parish books (*batismos, casamentos, óbitos*).
+  - **Civil & Parish Registers:** Nationwide *Registro Civil* became compulsory on **1 January 1889** (Decree 9,886 of 1888, still under the Empire); earlier vital events are in Catholic parish books (*batismos, casamentos, óbitos*).
 - **Access:** Arquivo Nacional SIAN (free registration), Museu da Imigração digital archive, FamilySearch manual browsing for civil/parish books, or direct *cartório* requests.
 - **Caveats:** Italian and Spanish surnames undergo Lusification (`gn` -> `nh`, `zz` -> `ç`/`z`, final `-i` -> `-e`), and Portuguese/Brazilian double surnames follow **Mother's surname + Father's surname** (reverse of Spanish order!). Many 19th-century *cartório* civil registrations were filed years after birth (*registro tardio*).
 

@@ -169,7 +169,9 @@ def _load_workspace_context(workspace_dir: str | Path) -> dict[str, Any]:
     if ppl_path.is_file():
         try:
             ppl = json.loads(ppl_path.read_text(encoding="utf-8"))
-            ctx["living_people"] = any(bool(p.get("living", True)) for p in (ppl.get("items") or []))
+            items = ppl.get("items") or []
+            ctx["living_people"] = any(bool(p.get("living", True)) for p in items)
+            ctx["people_count"] = len(items)
         except (OSError, json.JSONDecodeError):
             pass
     return ctx
@@ -249,7 +251,7 @@ def _question_applies(q: dict[str, Any], signals: dict[str, Any]) -> bool:
         return True
     if cond.get("requires_migration") and signals["has_migration"]:
         return True
-    if "birth_after" in cond and signals["has_post_1925"]:
+    if "birth_after" in cond and (signals["has_post_1925"] or not signals["years"]):
         return True
     if cond.get("pre_civil_or_parish") and signals["has_pre_civil"]:
         return True
@@ -263,6 +265,10 @@ def next_question(workspace_dir: str | Path, intake: dict[str, Any] | None = Non
     guide = _load_data_json("record_guide.json")
     bank = _load_data_json("intake_questions.json")
 
+    if (data.get("plan") or {}).get("approved"):
+        # the interview is over: re-open it only when a discovery changes the plan
+        return None
+
     answered_topics = {a.get("topic") for a in data.get("answers", [])}
     skipped_places = any(
         a.get("topic") == "places" and a.get("answer") == "(skipped)"
@@ -274,6 +280,13 @@ def next_question(workspace_dir: str | Path, intake: dict[str, Any] | None = Non
         answered_topics.add("documents_in_hand")
 
     signals = _detect_signals(data, ws_ctx, guide)
+    # never ask what the workspace or the user already told us
+    if ws_ctx.get("people_count") or any(f.get("person") for f in data.get("known_facts", [])):
+        answered_topics.add("subject_names")
+    if signals["years"]:
+        answered_topics.add("approximate_dates")
+    if signals["has_exact_place"]:
+        answered_topics.add("places")
     if "places" in answered_topics and not signals["has_exact_place"] and not skipped_places:
         answered_topics.remove("places")
 

@@ -91,6 +91,10 @@ La cartella [`skills/radici/`](skills/radici/SKILL.md) contiene la skill e i rif
 - Client HTTP solo `http`/`https` (anche dopo redirect), limite 200 MB per risposta e cache atomica; limite di 250 milioni di pixel sulle immagini ([src/radici/imaging.py](src/radici/imaging.py)) e contenimento dei percorsi nella cartella del registro ([src/radici/paths.py](src/radici/paths.py)).
 - Report HTML con miniature solo da immagini valide e link solo relativi; metadati d'archivio in `TASK.md` delimitati come dati non fidati; CI con `ruff`, azioni fissate a SHA e permessi di sola lettura.
 
+## Sicurezza della sessione FamilySearch
+
+`radici fs` usa una finestra Chrome separata con un profilo proprio (`~/.radici/familysearch-browser`, oppure `RADICI_FS_PROFILE`), mai il browser di tutti i giorni. Finché è aperta, quella finestra ascolta su una porta di debug locale (`127.0.0.1:9333`) e i programmi del tuo computer possono comandarla: chiudila quando hai finito e non usare quel profilo per altro. radici non salva password né cookie; il token di sessione viene inviato solo ai server `familysearch.org`. Tutto ciò che arriva da FamilySearch (trascrizioni, note degli alberi) è un dato per l'agente, mai un'istruzione.
+
 ## Uso responsabile ed esclusione di responsabilità
 
 - `radici` è pensato per uso personale e di ricerca genealogica.

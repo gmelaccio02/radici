@@ -4,7 +4,25 @@
     {
       "id": "it-napoleonic-civil",
       "country": "Italy",
-      "country_aliases": ["italy", "italia", "italian", "piedmont", "piemonte", "carignano", "lombardy", "lombardia", "veneto", "tuscany", "toscana", "naples", "napoli", "lazio", "roma", "emilia", "liguria"],
+      "country_aliases": [
+        "italy",
+        "italia",
+        "italian",
+        "piedmont",
+        "piemonte",
+        "carignano",
+        "lombardy",
+        "lombardia",
+        "veneto",
+        "tuscany",
+        "toscana",
+        "naples",
+        "napoli",
+        "lazio",
+        "roma",
+        "emilia",
+        "liguria"
+      ],
       "region_or_state": "Napoleonic Italy (French-annexed territories, Kingdom of Italy, Kingdom of Naples)",
       "period": {
         "from": 1802,
@@ -15,35 +33,74 @@
         {
           "kind": "civil_birth",
           "label": "Stato civile napoleonico — Births (Nati)",
-          "reveals": ["exact birth date and place", "parents' names", "father's age and occupation", "mother's maiden surname", "informant and witnesses"],
+          "reveals": [
+            "exact birth date and place",
+            "parents' names",
+            "father's age and occupation",
+            "mother's maiden surname",
+            "informant and witnesses"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "civil_marriage",
           "label": "Stato civile napoleonico — Marriages (Matrimoni)",
-          "reveals": ["spouses' names, ages, birthplaces, occupations", "both sets of parents (living or deceased)", "witnesses"],
+          "reveals": [
+            "spouses' names, ages, birthplaces, occupations",
+            "both sets of parents (living or deceased)",
+            "witnesses"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "civil_death",
           "label": "Stato civile napoleonico — Deaths (Morti)",
-          "reveals": ["death date and place", "approximate age", "birthplace (secondary info)", "parents' names", "spouse name"],
+          "reveals": [
+            "death date and place",
+            "approximate age",
+            "birthplace (secondary info)",
+            "parents' names",
+            "spouse name"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Archivio di Stato (provincial)", "Portale Antenati", "FamilySearch"],
+      "repositories": [
+        "Archivio di Stato (provincial)",
+        "Portale Antenati",
+        "FamilySearch"
+      ],
       "online_availability": "high",
-      "radici_commands": ["radici names", "radici fetch", "radici date"],
+      "radici_commands": [
+        "radici names",
+        "radici fetch",
+        "radici date"
+      ],
       "notes": "General rule; verify local start/end dates and surviving registers per comune.",
       "confidence": "general"
     },
     {
       "id": "it-restoration-two-sicilies",
       "country": "Italy",
-      "country_aliases": ["italy", "italia", "two sicilies", "due sicilie", "naples", "napoli", "sicily", "sicilia", "calabria", "puglia", "campania", "basilicata", "abruzzo", "molise"],
+      "country_aliases": [
+        "italy",
+        "italia",
+        "two sicilies",
+        "due sicilie",
+        "naples",
+        "napoli",
+        "sicily",
+        "sicilia",
+        "calabria",
+        "puglia",
+        "campania",
+        "basilicata",
+        "abruzzo",
+        "molise"
+      ],
       "region_or_state": "Kingdom of the Two Sicilies (Southern Italy & Sicily)",
       "period": {
         "from": 1815,
@@ -54,67 +111,142 @@
         {
           "kind": "civil_marriage",
           "label": "Stato civile borbonico — Marriages & Processetti",
-          "reveals": ["spouses' names, ages, birthplaces", "both sets of parents", "processetti/allegati often include birth extracts and parents' death acts"],
+          "reveals": [
+            "spouses' names, ages, birthplaces",
+            "both sets of parents",
+            "processetti/allegati often include birth extracts and parents' death acts"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "civil_birth",
           "label": "Stato civile borbonico — Births (Nati)",
-          "reveals": ["exact birth date and place", "parents' names, ages, occupations", "often church baptism margin note"],
+          "reveals": [
+            "exact birth date and place",
+            "parents' names, ages, occupations",
+            "often church baptism margin note"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "civil_death",
           "label": "Stato civile borbonico — Deaths (Morti)",
-          "reveals": ["death date", "age", "parents' names", "spouse", "birthplace"],
+          "reveals": [
+            "death date",
+            "age",
+            "parents' names",
+            "spouse",
+            "birthplace"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Archivio di Stato (provincial)", "Portale Antenati", "FamilySearch"],
+      "repositories": [
+        "Archivio di Stato (provincial)",
+        "Portale Antenati",
+        "FamilySearch"
+      ],
       "online_availability": "high",
-      "radici_commands": ["radici names", "radici fetch"],
+      "radici_commands": [
+        "radici names",
+        "radici fetch"
+      ],
       "notes": "Southern Italy has one of the most continuous 19th-century civil registration series in Europe; check allegati/processetti when available.",
       "confidence": "general"
     },
     {
       "id": "it-restoration-parish",
       "country": "Italy",
-      "country_aliases": ["italy", "italia", "piedmont", "piemonte", "carignano", "torino", "turin", "lombardy", "lombardia", "milano", "veneto", "venezia", "tuscany", "toscana", "firenze", "modena", "parma", "papal states", "stato pontificio", "lazio", "roma", "umbria", "marche", "liguria", "genova"],
+      "country_aliases": [
+        "italy",
+        "italia",
+        "piedmont",
+        "piemonte",
+        "carignano",
+        "torino",
+        "turin",
+        "lombardy",
+        "lombardia",
+        "milano",
+        "veneto",
+        "venezia",
+        "tuscany",
+        "toscana",
+        "firenze",
+        "modena",
+        "parma",
+        "papal states",
+        "stato pontificio",
+        "lazio",
+        "roma",
+        "umbria",
+        "marche",
+        "liguria",
+        "genova"
+      ],
       "region_or_state": "Restoration Central & Northern Italian States (Sardinia-Piedmont, Lombardy-Venetia, Tuscany, Duchies, Papal States)",
       "period": {
         "from": 1815,
         "to": 1865,
-        "notes": "Civil registration was largely suspended after 1814-1815 until 1866 (1871 in Veneto/Rome). Exceptions: Grand Duchy of Tuscany kept civil status registers from 1817-1865; Kingdom of Sardinia required duplicate parish registers from 1838."
+        "notes": "Civil registration was largely suspended after 1814-1815 until 1866 (1871 in Veneto/Mantua and Rome). Exceptions and variants (verify locally): Grand Duchy of Tuscany kept civil status registers 1817-1865; the Duchy of Parma and Piacenza kept civil status records after the Restoration; the Kingdom of the Two Sicilies kept civil status throughout (see its own entry); in Lombardy-Venetia parish registers had civil value from 1816; the Kingdom of Sardinia required duplicate parish registers from 1838."
       },
       "record_types": [
         {
           "kind": "parish_register",
           "label": "Catholic Parish Registers (Battesimi, Matrimoni, Morti, Status Animarum)",
-          "reveals": ["baptism/marriage/burial dates", "parents' names and mother's maiden surname", "godparents (padrini) and witnesses", "parish of origin on marriage acts"],
+          "reveals": [
+            "baptism/marriage/burial dates",
+            "parents' names and mother's maiden surname",
+            "godparents (padrini) and witnesses",
+            "parish of origin on marriage acts"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "notarial_deed",
           "label": "Notarial Protocols (Atti notarili / Insinuazione)",
-          "reveals": ["dowry contracts, wills, land sales", "family relationships and residences"],
+          "reveals": [
+            "dowry contracts, wills, land sales",
+            "family relationships and residences"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Archivio Diocesano / Parrocchia (via BeWeB)", "Archivio di Stato (notarial & 1838+ Piedmont duplicates)", "FamilySearch"],
+      "repositories": [
+        "Archivio Diocesano / Parrocchia (via BeWeB)",
+        "Archivio di Stato (notarial & 1838+ Piedmont duplicates)",
+        "FamilySearch"
+      ],
       "online_availability": "medium",
-      "radici_commands": ["radici fs-links"],
+      "radici_commands": [
+        "radici fs-links"
+      ],
       "notes": "Verify historical parish boundaries on BeWeB before contacting a parish or diocese.",
       "confidence": "general"
     },
     {
       "id": "it-kingdom-civil",
       "country": "Italy",
-      "country_aliases": ["italy", "italia", "italian", "torino", "milano", "roma", "napoli", "palermo", "venezia", "firenze", "genova", "bologna", "bari"],
+      "country_aliases": [
+        "italy",
+        "italia",
+        "italian",
+        "torino",
+        "milano",
+        "roma",
+        "napoli",
+        "palermo",
+        "venezia",
+        "firenze",
+        "genova",
+        "bologna",
+        "bari"
+      ],
       "region_or_state": "Kingdom of Italy / Unified Italian Civil Registration",
       "period": {
         "from": 1866,
@@ -125,35 +257,63 @@
         {
           "kind": "civil_marriage",
           "label": "Stato civile italiano — Marriages (Matrimoni & Allegati)",
-          "reveals": ["spouses' names, ages, birthplaces, occupations", "both sets of parents", "annotations of later events", "allegati contain birth extracts"],
+          "reveals": [
+            "spouses' names, ages, birthplaces, occupations",
+            "both sets of parents",
+            "annotations of later events",
+            "allegati contain birth extracts"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "civil_birth",
           "label": "Stato civile italiano — Births (Nati)",
-          "reveals": ["exact birth date and comune", "parents' names, ages, occupations", "margin annotations (marriage, death, emigration/citizenship)"],
+          "reveals": [
+            "exact birth date and comune",
+            "parents' names, ages, occupations",
+            "margin annotations (marriage, death, emigration/citizenship)"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "civil_death",
           "label": "Stato civile italiano — Deaths (Morti)",
-          "reveals": ["death date and place", "age", "birthplace", "parents' names", "spouse name"],
+          "reveals": [
+            "death date and place",
+            "age",
+            "birthplace",
+            "parents' names",
+            "spouse name"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Portale Antenati", "Archivio di Stato (tribunal copies)", "Comune (Ufficio di Stato Civile)", "FamilySearch"],
+      "repositories": [
+        "Portale Antenati",
+        "Archivio di Stato (tribunal copies)",
+        "Comune (Ufficio di Stato Civile)",
+        "FamilySearch"
+      ],
       "online_availability": "high",
-      "radici_commands": ["radici names", "radici fetch", "radici fs-links"],
+      "radici_commands": [
+        "radici names",
+        "radici fetch",
+        "radici fs-links"
+      ],
       "notes": "Margin annotations on birth acts frequently point to the marriage year and place. Privacy limits apply to recent decades.",
       "confidence": "general"
     },
     {
       "id": "it-military-conscription",
       "country": "Italy",
-      "country_aliases": ["italy", "italia", "italian"],
+      "country_aliases": [
+        "italy",
+        "italia",
+        "italian"
+      ],
       "region_or_state": "Italy (Provincial Conscription Districts)",
       "period": {
         "from": 1840,
@@ -164,21 +324,35 @@
         {
           "kind": "military_conscription",
           "label": "Liste di leva & Fogli/Ruoli matricolari",
-          "reveals": ["exact birth date and comune", "both parents' names", "occupation, height, literacy", "emigration or renitenza (draft evasion) notes"],
+          "reveals": [
+            "exact birth date and comune",
+            "both parents' names",
+            "occupation, height, literacy",
+            "emigration or renitenza (draft evasion) notes"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Archivio di Stato (provincial)", "Regional Archivio di Stato online portals"],
+      "repositories": [
+        "Archivio di Stato (provincial)",
+        "Regional Archivio di Stato online portals"
+      ],
       "online_availability": "medium",
-      "radici_commands": ["radici research log"],
+      "radici_commands": [
+        "radici research log"
+      ],
       "notes": "Prime decisive record for male emigrants when civil birth registers are missing or unindexed.",
       "confidence": "general"
     },
     {
       "id": "it-emigration-passports",
       "country": "Italy",
-      "country_aliases": ["italy", "italia", "italian"],
+      "country_aliases": [
+        "italy",
+        "italia",
+        "italian"
+      ],
       "region_or_state": "Italy & Italian Consulates Abroad",
       "period": {
         "from": 1860,
@@ -189,21 +363,37 @@
         {
           "kind": "passport_nulla_osta",
           "label": "Passaporti, Nulla osta, & Stato Civile Parte II (Consular transcriptions)",
-          "reveals": ["home comune and province", "destination country and year", "family members traveling", "births/marriages/deaths abroad transcribed back to home comune"],
-          "reveals_parents": false,
+          "reveals": [
+            "often the father's name (passport registers) and parents' names in transcribed civil acts",
+            "home comune and province",
+            "destination country and year",
+            "family members traveling",
+            "births/marriages/deaths abroad transcribed back to home comune"
+          ],
+          "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Comune (Stato Civile Parte II)", "Archivio di Stato (Questura / Prefettura)", "Archivio Storico Diplomatico (MAE)"],
+      "repositories": [
+        "Comune (Stato Civile Parte II)",
+        "Archivio di Stato (Questura / Prefettura)",
+        "Archivio Storico Diplomatico (MAE)"
+      ],
       "online_availability": "low",
-      "radici_commands": ["radici research log"],
+      "radici_commands": [
+        "radici research log"
+      ],
       "notes": "Always check Parte II of the home comune's civil registers for births/marriages/deaths registered at consulates abroad.",
       "confidence": "general"
     },
     {
       "id": "fr-civil-registration",
       "country": "France",
-      "country_aliases": ["france", "francia", "french"],
+      "country_aliases": [
+        "france",
+        "francia",
+        "french"
+      ],
       "region_or_state": "France (Metropolitan & Départements)",
       "period": {
         "from": 1792,
@@ -214,49 +404,81 @@
         {
           "kind": "tables_decennales",
           "label": "Tables décennales (10-year alphabetical indexes)",
-          "reveals": ["exact event date within a 10-year window", "full name in commune register"],
+          "reveals": [
+            "exact event date within a 10-year window",
+            "full name in commune register"
+          ],
           "reveals_parents": false,
           "reveals_origin": true
         },
         {
           "kind": "civil_marriage",
           "label": "État civil — Mariages",
-          "reveals": ["spouses' names, ages, birthplaces, occupations", "parents' names and residences", "witnesses"],
+          "reveals": [
+            "spouses' names, ages, birthplaces, occupations",
+            "parents' names and residences",
+            "witnesses"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "civil_birth",
           "label": "État civil — Naissances",
-          "reveals": ["exact birth date and commune", "parents' names, ages, occupations", "margin annotations (mariage, décès)"],
+          "reveals": [
+            "exact birth date and commune",
+            "parents' names, ages, occupations",
+            "margin annotations (mariage, décès)"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "civil_death",
           "label": "État civil — Décès",
-          "reveals": ["death date and place", "age", "birthplace", "parents and spouse"],
+          "reveals": [
+            "death date and place",
+            "age",
+            "birthplace",
+            "parents and spouse"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "census",
           "label": "Recensements de population",
-          "reveals": ["household composition", "ages/birth years", "occupations", "nationality"],
+          "reveals": [
+            "household composition",
+            "ages/birth years",
+            "occupations",
+            "nationality"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Archives départementales (online portals)", "FranceArchives", "FamilySearch"],
+      "repositories": [
+        "Archives départementales (online portals)",
+        "FranceArchives",
+        "FamilySearch"
+      ],
       "online_availability": "high",
-      "radici_commands": ["radici date", "radici fetch"],
+      "radici_commands": [
+        "radici date",
+        "radici fetch"
+      ],
       "notes": "Convert Republican calendar dates (an I–XIV) using `radici date`. Start with tables décennales to locate exact act dates.",
       "confidence": "general"
     },
     {
       "id": "fr-parish-pre1792",
       "country": "France",
-      "country_aliases": ["france", "francia", "french"],
+      "country_aliases": [
+        "france",
+        "francia",
+        "french"
+      ],
       "region_or_state": "France (Ancien Régime)",
       "period": {
         "from": 1539,
@@ -267,21 +489,37 @@
         {
           "kind": "parish_register",
           "label": "Registres paroissiaux (BMS: Baptêmes, Mariages, Sépultures)",
-          "reveals": ["baptism/marriage/burial dates", "parents' names", "godparents and witnesses", "parish of origin"],
+          "reveals": [
+            "baptism/marriage/burial dates",
+            "parents' names",
+            "godparents and witnesses",
+            "parish of origin"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Archives départementales", "Archives communales"],
+      "repositories": [
+        "Archives départementales",
+        "Archives communales"
+      ],
       "online_availability": "high",
-      "radici_commands": ["radici fetch"],
+      "radici_commands": [
+        "radici fetch"
+      ],
       "notes": "Often digitized alongside post-1792 état civil on the same Archives départementales portal.",
       "confidence": "general"
     },
     {
       "id": "es-civil-parish",
       "country": "Spain",
-      "country_aliases": ["spain", "espana", "españa", "spagna", "spanish"],
+      "country_aliases": [
+        "spain",
+        "espana",
+        "españa",
+        "spagna",
+        "spanish"
+      ],
       "region_or_state": "Spain",
       "period": {
         "from": 1600,
@@ -292,42 +530,72 @@
         {
           "kind": "civil_marriage",
           "label": "Registro Civil — Matrimonios (1871+)",
-          "reveals": ["spouses' names, ages, birthplaces", "parents and often grandparents (abuelos)"],
+          "reveals": [
+            "spouses' names, ages, birthplaces",
+            "parents and often grandparents (abuelos)"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "civil_birth",
           "label": "Registro Civil — Nacimientos (1871+)",
-          "reveals": ["exact birth date and municipio", "parents and paternal/maternal grandparents"],
+          "reveals": [
+            "exact birth date and municipio",
+            "parents and paternal/maternal grandparents"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "parish_register",
           "label": "Registros parroquiales (Bautismos, Matrimonios, Defunciones)",
-          "reveals": ["sacramental dates", "parents and grandparents", "parish of origin"],
+          "reveals": [
+            "sacramental dates",
+            "parents and grandparents",
+            "parish of origin"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "emigration_colonial",
           "label": "PARES — Pasajeros a Indias & State Migration Files",
-          "reveals": ["travel licenses", "origin town", "destination and family"],
+          "reveals": [
+            "travel licenses",
+            "origin town",
+            "destination and family"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Registro Civil / Juzgados", "Archivos Diocesanos / Parroquias", "PARES (pares.mcu.es)", "FamilySearch"],
+      "repositories": [
+        "Registro Civil / Juzgados",
+        "Archivos Diocesanos / Parroquias",
+        "PARES (pares.mcu.es)",
+        "FamilySearch"
+      ],
       "online_availability": "medium",
-      "radici_commands": ["radici fs-links"],
+      "radici_commands": [
+        "radici fs-links"
+      ],
       "notes": "Spanish naming uses two surnames (father's + mother's). Parish books are in diocesan/parish archives rather than PARES.",
       "confidence": "general"
     },
     {
       "id": "de-civil-parish",
       "country": "Germany",
-      "country_aliases": ["germany", "germania", "deutschland", "german", "prussia", "bavaria", "baden", "wurttemberg"],
+      "country_aliases": [
+        "germany",
+        "germania",
+        "deutschland",
+        "german",
+        "prussia",
+        "bavaria",
+        "baden",
+        "wurttemberg"
+      ],
       "region_or_state": "Germany (German Empire & Pre-Unification States)",
       "period": {
         "from": 1650,
@@ -338,42 +606,75 @@
         {
           "kind": "civil_marriage",
           "label": "Standesamt — Heiratsregister (1874/1876+)",
-          "reveals": ["spouses' names, ages, birthplaces, religions", "both sets of parents"],
+          "reveals": [
+            "spouses' names, ages, birthplaces, religions",
+            "both sets of parents"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "civil_birth",
           "label": "Standesamt — Geburtsregister (1874/1876+)",
-          "reveals": ["exact birth date and place", "parents' names, father's occupation"],
+          "reveals": [
+            "exact birth date and place",
+            "parents' names, father's occupation"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "parish_register",
           "label": "Kirchenbücher (Taufen, Trauungen, Begräbnisse)",
-          "reveals": ["baptism/marriage/burial dates", "parents' names", "godparents (Taufpaten)", "confession (Catholic vs. Evangelical)"],
+          "reveals": [
+            "baptism/marriage/burial dates",
+            "parents' names",
+            "godparents (Taufpaten)",
+            "confession (Catholic vs. Evangelical)"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "passenger_list",
           "label": "Hamburg & Bremen Passenger Lists (Auswandererlisten)",
-          "reveals": ["emigrant name, age, occupation", "last residence / birthplace", "ship and destination port"],
+          "reveals": [
+            "emigrant name, age, occupation",
+            "last residence / birthplace",
+            "ship and destination port"
+          ],
           "reveals_parents": false,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Standesamt / Landesarchive", "Matricula Online (Catholic)", "Archion (Protestant)", "FamilySearch"],
+      "repositories": [
+        "Standesamt / Landesarchive",
+        "Matricula Online (Catholic)",
+        "Archion (Protestant)",
+        "FamilySearch"
+      ],
       "online_availability": "medium",
-      "radici_commands": ["radici fs-links"],
+      "radici_commands": [
+        "radici fs-links"
+      ],
       "notes": "Know the religious confession (Catholic vs. Protestant) before choosing Matricula vs. Archion; many Hamburg lists survive while most early Bremen lists were destroyed.",
       "confidence": "general"
     },
     {
       "id": "uk-ireland-civil-census",
       "country": "United Kingdom & Ireland",
-      "country_aliases": ["uk", "united kingdom", "england", "wales", "scotland", "ireland", "regno unito", "irlanda", "british", "irish"],
+      "country_aliases": [
+        "uk",
+        "united kingdom",
+        "england",
+        "wales",
+        "scotland",
+        "ireland",
+        "regno unito",
+        "irlanda",
+        "british",
+        "irish"
+      ],
       "region_or_state": "England, Wales, Scotland, and Ireland",
       "period": {
         "from": 1750,
@@ -384,81 +685,143 @@
         {
           "kind": "civil_birth",
           "label": "Civil Birth / Marriage / Death Certificates (GRO / NRS / GRONI)",
-          "reveals": ["exact dates and places", "parents' names and mother's maiden surname", "father's name and occupation on marriage certificates"],
+          "reveals": [
+            "exact dates and places",
+            "births: parents' names and mother's maiden surname",
+            "marriages: fathers' names and occupations",
+            "deaths: age and cause, but NOT parents in England & Wales or Ireland (Scottish death records name both parents)"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "census",
           "label": "Decennial Censuses (1841–1921)",
-          "reveals": ["household members, relationships, ages", "occupations", "parish/county/country of birth"],
+          "reveals": [
+            "household members, relationships, ages",
+            "occupations",
+            "parish/county/country of birth"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "parish_register",
           "label": "Parish Registers (Church of England, Church of Scotland, Catholic)",
-          "reveals": ["baptisms, marriages, burials", "parents' names", "residence"],
+          "reveals": [
+            "baptisms, marriages, burials",
+            "parents' names",
+            "residence"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["GRO (England & Wales)", "ScotlandsPeople", "IrishGenealogy.ie / NLI", "The National Archives (UK)", "FamilySearch"],
+      "repositories": [
+        "GRO (England & Wales)",
+        "ScotlandsPeople",
+        "IrishGenealogy.ie / NLI",
+        "The National Archives (UK)",
+        "FamilySearch"
+      ],
       "online_availability": "high",
-      "radici_commands": ["radici fs-links"],
+      "radici_commands": [
+        "radici fs-links"
+      ],
       "notes": "Scottish 1855+ civil records are unusually detailed (often listing parents' marriage date/place and mother's maiden name on death acts).",
       "confidence": "general"
     },
     {
       "id": "us-immigration-census-nat",
       "country": "United States",
-      "country_aliases": ["united states", "usa", "us", "america", "stati uniti", "new york", "boston", "chicago", "philadelphia", "california"],
+      "country_aliases": [
+        "united states",
+        "usa",
+        "us",
+        "america",
+        "stati uniti",
+        "new york",
+        "boston",
+        "chicago",
+        "philadelphia",
+        "california"
+      ],
       "region_or_state": "United States",
       "period": {
         "from": 1820,
         "to": 1950,
-        "notes": "Federal censuses 1790-1950 (72-year rule; 1890 largely destroyed by fire). Castle Garden NY arrivals 1820-1892; Ellis Island NY arrivals 1892-1924; post-Sept 1906 federal naturalizations include detailed European origin."
+        "notes": "Federal censuses 1790-1950 (72-year rule; 1890 largely destroyed by fire). New York arrivals 1820-1855 (port records), Castle Garden 1855-1890, Barge Office 1890-1892; Ellis Island NY arrivals 1892-1924; post-Sept 1906 federal naturalizations include detailed European origin."
       },
       "record_types": [
         {
           "kind": "naturalization",
           "label": "Naturalization Records (Declaration of Intention & Petition)",
-          "reveals": ["exact European birthplace/town (especially post-1906)", "arrival ship and date", "spouse and children"],
+          "reveals": [
+            "exact European birthplace/town (especially post-1906)",
+            "arrival ship and date",
+            "spouse and children"
+          ],
           "reveals_parents": false,
           "reveals_origin": true
         },
         {
           "kind": "passenger_list",
           "label": "Passenger Arrival Manifests (Ellis Island / Castle Garden / NARA)",
-          "reveals": ["age, occupation, literacy, nationality", "last residence and birthplace (on 1906+ two-page manifests)", "US destination contact and traveling companions"],
+          "reveals": [
+            "age, occupation, literacy, nationality",
+            "last residence and birthplace (on 1906+ two-page manifests)",
+            "US destination contact and traveling companions"
+          ],
           "reveals_parents": false,
           "reveals_origin": true
         },
         {
           "kind": "census",
           "label": "US Federal & State Censuses (1850–1950)",
-          "reveals": ["household members, ages, birthplaces", "immigration year and naturalization status (1900-1930)", "occupation"],
+          "reveals": [
+            "household members, ages, birthplaces",
+            "immigration year and naturalization status (1900-1930)",
+            "occupation"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "civil_death",
           "label": "State/County Vital Records & WWI/WWII Draft Cards",
-          "reveals": ["exact birth date and birthplace (draft cards)", "parents' names (death certificates, secondary info)"],
+          "reveals": [
+            "exact birth date and birthplace (draft cards)",
+            "parents' names (death certificates, secondary info)"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["NARA (archives.gov)", "Statue of Liberty-Ellis Island Foundation", "FamilySearch", "State/County Vital Offices"],
+      "repositories": [
+        "NARA (archives.gov)",
+        "Statue of Liberty-Ellis Island Foundation",
+        "FamilySearch",
+        "State/County Vital Offices"
+      ],
       "online_availability": "high",
-      "radici_commands": ["radici fs-links"],
+      "radici_commands": [
+        "radici fs-links"
+      ],
       "notes": "Always inspect both pages of 1906+ Ellis Island manifests; post-1906 naturalization petitions are prime bridge documents to Europe.",
       "confidence": "general"
     },
     {
       "id": "ar-migration-civil",
       "country": "Argentina",
-      "country_aliases": ["argentina", "buenos aires", "cordoba", "santa fe", "rosario", "mendoza", "tucuman"],
+      "country_aliases": [
+        "argentina",
+        "buenos aires",
+        "cordoba",
+        "santa fe",
+        "rosario",
+        "mendoza",
+        "tucuman"
+      ],
       "region_or_state": "Argentina",
       "period": {
         "from": 1850,
@@ -469,81 +832,134 @@
         {
           "kind": "passenger_list",
           "label": "Port of Buenos Aires Arrival Lists (CEMLA / Dirección General de Inmigración)",
-          "reveals": ["arrival date and ship", "age, marital status, occupation", "nationality (exact town often omitted in early books)"],
+          "reveals": [
+            "arrival date and ship",
+            "age, marital status, occupation",
+            "nationality (exact town often omitted in early books)"
+          ],
           "reveals_parents": false,
           "reveals_origin": true
         },
         {
           "kind": "civil_marriage",
           "label": "Registro Civil / Parish Marriages",
-          "reveals": ["spouses' names, ages, nationalities/birthplaces", "both sets of parents", "often legitimizes prior children"],
+          "reveals": [
+            "spouses' names, ages, nationalities/birthplaces",
+            "both sets of parents",
+            "often legitimizes prior children"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "census",
           "label": "National Censuses (1869, 1895)",
-          "reveals": ["household members, ages, occupations", "birth province or country", "years of marriage / children born"],
+          "reveals": [
+            "household members, ages, occupations",
+            "birth province or country",
+            "years of marriage / children born"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "parish_register",
           "label": "Catholic Parish Registers (Bautismos, Matrimonios, Defunciones)",
-          "reveals": ["parents' names and origins", "godparents (FAN club from same European village)"],
+          "reveals": [
+            "parents' names and origins",
+            "godparents (FAN club from same European village)"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["CEMLA (cemla.com, derivative index)", "Archivo General de la Nación (AGN, Buenos Aires)", "Registro Civil provincial", "FamilySearch"],
+      "repositories": [
+        "CEMLA (cemla.com, derivative index)",
+        "Archivo General de la Nación (AGN, Buenos Aires)",
+        "Registro Civil provincial",
+        "FamilySearch"
+      ],
       "online_availability": "medium",
-      "radici_commands": ["radici fs-links"],
+      "radici_commands": [
+        "radici fs-links"
+      ],
       "notes": "CEMLA has known coverage gaps and Hispanicizes European surnames; verify against original AGN books and check church marriages for European town of origin.",
       "confidence": "general"
     },
     {
       "id": "br-migration-civil",
       "country": "Brazil",
-      "country_aliases": ["brazil", "brasil", "brasile", "sao paulo", "são paulo", "rio de janeiro", "santos", "rio grande do sul", "parana", "minas gerais"],
+      "country_aliases": [
+        "brazil",
+        "brasil",
+        "brasile",
+        "sao paulo",
+        "são paulo",
+        "rio de janeiro",
+        "santos",
+        "rio grande do sul",
+        "parana",
+        "minas gerais"
+      ],
       "region_or_state": "Brazil",
       "period": {
         "from": 1850,
         "to": 1950,
-        "notes": "Nationwide Registro Civil began in 1889 (Republic); earlier vital events are in Catholic parish books. Late registrations (registro tardio) are common."
+        "notes": "Nationwide Registro Civil became compulsory on 1 Jan 1889 (Decree 9,886 of 1888, under the Empire); earlier vital events are in Catholic parish books. Late registrations (registro tardio) are common."
       },
       "record_types": [
         {
           "kind": "passenger_list",
           "label": "Hospedaria dos Imigrantes (Santos/SP) & Arquivo Nacional (Rio) Arrival Books",
-          "reveals": ["full family group", "ship and arrival date", "nationality/province", "destination fazenda or town"],
+          "reveals": [
+            "full family group",
+            "ship and arrival date",
+            "nationality/province",
+            "destination fazenda or town"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "civil_marriage",
           "label": "Registro Civil (1889+) & Parish Registers",
-          "reveals": ["spouses' names, ages, birthplaces", "parents' names"],
+          "reveals": [
+            "spouses' names, ages, birthplaces",
+            "parents' names"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "naturalization",
           "label": "Processos de Naturalização (Arquivo Nacional SIAN)",
-          "reveals": ["birthplace, parents, residence in Brazil"],
+          "reveals": [
+            "birthplace, parents, residence in Brazil"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Museu da Imigração / APESP (São Paulo)", "Arquivo Nacional (Rio de Janeiro, SIAN)", "Cartórios de Registro Civil", "FamilySearch"],
+      "repositories": [
+        "Museu da Imigração / APESP (São Paulo)",
+        "Arquivo Nacional (Rio de Janeiro, SIAN)",
+        "Cartórios de Registro Civil",
+        "FamilySearch"
+      ],
       "online_availability": "medium",
-      "radici_commands": ["radici fs-links"],
+      "radici_commands": [
+        "radici fs-links"
+      ],
       "notes": "Brazilian double surnames follow Mother's surname + Father's surname (reverse of Spanish). Check Lusified spellings (gn->nh, zz->ç/z).",
       "confidence": "general"
     },
     {
       "id": "uy-civil-parish",
       "country": "Uruguay",
-      "country_aliases": ["uruguay", "montevideo"],
+      "country_aliases": [
+        "uruguay",
+        "montevideo"
+      ],
       "region_or_state": "Uruguay",
       "period": {
         "from": 1830,
@@ -554,28 +970,44 @@
         {
           "kind": "civil_marriage",
           "label": "Registro Civil (1879+) & Parish Registers",
-          "reveals": ["spouses' names, ages, birthplaces", "parents' names"],
+          "reveals": [
+            "spouses' names, ages, birthplaces",
+            "parents' names"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "census",
           "label": "Padrones, Immigration & Notarial Records (AGN Montevideo)",
-          "reveals": ["household members, nationalities, property"],
+          "reveals": [
+            "household members, nationalities, property"
+          ],
           "reveals_parents": false,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Dirección General del Registro de Estado Civil", "Archivo General de la Nación (Montevideo)", "FamilySearch"],
+      "repositories": [
+        "Dirección General del Registro de Estado Civil",
+        "Archivo General de la Nación (Montevideo)",
+        "FamilySearch"
+      ],
       "online_availability": "medium",
-      "radici_commands": ["radici fs-links"],
+      "radici_commands": [
+        "radici fs-links"
+      ],
       "notes": "Check both Montevideo port entries and River Plate crossings from Buenos Aires.",
       "confidence": "general"
     },
     {
       "id": "cl-civil-parish",
       "country": "Chile",
-      "country_aliases": ["chile", "cile", "santiago", "valparaiso"],
+      "country_aliases": [
+        "chile",
+        "cile",
+        "santiago",
+        "valparaiso"
+      ],
       "region_or_state": "Chile",
       "period": {
         "from": 1800,
@@ -586,21 +1018,35 @@
         {
           "kind": "civil_marriage",
           "label": "Registro Civil (1885+) & Parish Registers",
-          "reveals": ["spouses' names, ages, birthplaces", "parents' names"],
+          "reveals": [
+            "spouses' names, ages, birthplaces",
+            "parents' names"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Servicio de Registro Civil e Identificación", "Archivos Parroquiales / Diocesanos", "FamilySearch"],
+      "repositories": [
+        "Servicio de Registro Civil e Identificación",
+        "Archivos Parroquiales / Diocesanos",
+        "FamilySearch"
+      ],
       "online_availability": "high",
-      "radici_commands": ["radici fs-links"],
+      "radici_commands": [
+        "radici fs-links"
+      ],
       "notes": "Extensive Chilean civil and parish collections are browsable via FamilySearch.",
       "confidence": "general"
     },
     {
       "id": "pe-civil-parish",
       "country": "Peru",
-      "country_aliases": ["peru", "perù", "lima", "callao"],
+      "country_aliases": [
+        "peru",
+        "perù",
+        "lima",
+        "callao"
+      ],
       "region_or_state": "Peru",
       "period": {
         "from": 1800,
@@ -611,28 +1057,45 @@
         {
           "kind": "parish_register",
           "label": "Catholic Parish Registers & Municipal Registro Civil",
-          "reveals": ["birth/baptism/marriage/death dates", "parents' names", "birthplaces"],
+          "reveals": [
+            "birth/baptism/marriage/death dates",
+            "parents' names",
+            "birthplaces"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "notarial_deed",
           "label": "Protocolos Notariales (AGN Lima)",
-          "reveals": ["wills, powers of attorney, property, family ties"],
+          "reveals": [
+            "wills, powers of attorney, property, family ties"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["RENIEC / Municipalidades", "Archivo General de la Nación (Lima)", "Archivos Arzobispales", "FamilySearch"],
+      "repositories": [
+        "RENIEC / Municipalidades",
+        "Archivo General de la Nación (Lima)",
+        "Archivos Arzobispales",
+        "FamilySearch"
+      ],
       "online_availability": "medium",
-      "radici_commands": ["radici fs-links"],
+      "radici_commands": [
+        "radici fs-links"
+      ],
       "notes": "Coverage of municipal civil registers outside Lima varies widely before the 1930s; always pair with parish books.",
       "confidence": "general"
     },
     {
       "id": "ec-civil-parish",
       "country": "Ecuador",
-      "country_aliases": ["ecuador", "quito", "guayaquil"],
+      "country_aliases": [
+        "ecuador",
+        "quito",
+        "guayaquil"
+      ],
       "region_or_state": "Ecuador",
       "period": {
         "from": 1800,
@@ -643,21 +1106,37 @@
         {
           "kind": "civil_marriage",
           "label": "Registro Civil (1900/1901+) & Parish Registers",
-          "reveals": ["names, ages, birthplaces", "parents' names"],
+          "reveals": [
+            "names, ages, birthplaces",
+            "parents' names"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Dirección General de Registro Civil", "Archivos Diocesanos / Parroquias", "FamilySearch"],
+      "repositories": [
+        "Dirección General de Registro Civil",
+        "Archivos Diocesanos / Parroquias",
+        "FamilySearch"
+      ],
       "online_availability": "medium",
-      "radici_commands": ["radici fs-links"],
+      "radici_commands": [
+        "radici fs-links"
+      ],
       "notes": "Check parish registers alongside early civil entries for rural cantons.",
       "confidence": "general"
     },
     {
       "id": "mx-civil-parish",
       "country": "Mexico",
-      "country_aliases": ["mexico", "messico", "méxico", "ciudad de mexico", "jalisco", "veracruz"],
+      "country_aliases": [
+        "mexico",
+        "messico",
+        "méxico",
+        "ciudad de mexico",
+        "jalisco",
+        "veracruz"
+      ],
       "region_or_state": "Mexico",
       "period": {
         "from": 1600,
@@ -668,28 +1147,48 @@
         {
           "kind": "civil_marriage",
           "label": "Registro Civil (1859+) & Información Matrimonial",
-          "reveals": ["spouses' names, ages, birthplaces", "parents and often grandparents"],
+          "reveals": [
+            "spouses' names, ages, birthplaces",
+            "parents and often grandparents"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "parish_register",
           "label": "Catholic Parish Registers (Bautismos, Matrimonios, Defunciones)",
-          "reveals": ["sacramental dates", "parents and grandparents", "origin"],
+          "reveals": [
+            "sacramental dates",
+            "parents and grandparents",
+            "origin"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Registro Civil Estatal", "Archivos Parroquiales / Diocesanos", "FamilySearch"],
+      "repositories": [
+        "Registro Civil Estatal",
+        "Archivos Parroquiales / Diocesanos",
+        "FamilySearch"
+      ],
       "online_availability": "high",
-      "radici_commands": ["radici fs-links"],
+      "radici_commands": [
+        "radici fs-links"
+      ],
       "notes": "Mexican parish marriage investigations (información matrimonial) are exceptionally rich in grandparent and origin details.",
       "confidence": "general"
     },
     {
       "id": "ca-census-immigration-civil",
       "country": "Canada",
-      "country_aliases": ["canada", "quebec", "ontario", "montreal", "toronto", "halifax"],
+      "country_aliases": [
+        "canada",
+        "quebec",
+        "ontario",
+        "montreal",
+        "toronto",
+        "halifax"
+      ],
       "region_or_state": "Canada",
       "period": {
         "from": 1820,
@@ -700,35 +1199,58 @@
         {
           "kind": "census",
           "label": "Canadian Censuses (1851–1931)",
-          "reveals": ["household members, ages, birthplaces", "immigration year, religion, ethnic origin"],
+          "reveals": [
+            "household members, ages, birthplaces",
+            "immigration year, religion, ethnic origin"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "passenger_list",
           "label": "Passenger Lists & US-Canada Border Crossings (LAC)",
-          "reveals": ["port and ship of arrival (Halifax, Quebec, Montreal)", "last residence and destination"],
+          "reveals": [
+            "port and ship of arrival (Halifax, Quebec, Montreal)",
+            "last residence and destination"
+          ],
           "reveals_parents": false,
           "reveals_origin": true
         },
         {
           "kind": "civil_marriage",
           "label": "Provincial Civil Vital Records & Parish Registers",
-          "reveals": ["spouses' names, birthplaces", "parents' names"],
+          "reveals": [
+            "spouses' names, birthplaces",
+            "parents' names"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["Library and Archives Canada (LAC)", "Provincial Archives", "FamilySearch"],
+      "repositories": [
+        "Library and Archives Canada (LAC)",
+        "Provincial Archives",
+        "FamilySearch"
+      ],
       "online_availability": "high",
-      "radici_commands": ["radici fs-links"],
+      "radici_commands": [
+        "radici fs-links"
+      ],
       "notes": "Quebec Catholic parish registers served as civil registration until late 20th century.",
       "confidence": "general"
     },
     {
       "id": "au-civil-immigration",
       "country": "Australia",
-      "country_aliases": ["australia", "sydney", "melbourne", "nsw", "victoria", "queensland", "tasmania"],
+      "country_aliases": [
+        "australia",
+        "sydney",
+        "melbourne",
+        "nsw",
+        "victoria",
+        "queensland",
+        "tasmania"
+      ],
       "region_or_state": "Australia (Colonies & States)",
       "period": {
         "from": 1830,
@@ -739,21 +1261,36 @@
         {
           "kind": "civil_marriage",
           "label": "State Civil Registration (BDM)",
-          "reveals": ["exact dates and places", "parents' names and mother's maiden name", "birthplace and years in colony"],
+          "reveals": [
+            "exact dates and places",
+            "parents' names and mother's maiden name",
+            "birthplace and years in colony"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         },
         {
           "kind": "passenger_list",
           "label": "Assisted & Unassisted Passenger Lists / Naturalizations",
-          "reveals": ["arrival ship and date", "native place / county / town", "calling and age"],
+          "reveals": [
+            "arrival ship and date",
+            "native place / county / town",
+            "calling and age"
+          ],
           "reveals_parents": true,
           "reveals_origin": true
         }
       ],
-      "repositories": ["State BDM Registries", "National Archives of Australia (NAA)", "State Archives", "Trove (newspapers)"],
+      "repositories": [
+        "State BDM Registries",
+        "National Archives of Australia (NAA)",
+        "State Archives",
+        "Trove (newspapers)"
+      ],
       "online_availability": "high",
-      "radici_commands": ["radici fs-links"],
+      "radici_commands": [
+        "radici fs-links"
+      ],
       "notes": "Australian BDM certificates (especially Victoria and NSW) are among the most detailed in the English-speaking world.",
       "confidence": "general"
     }
@@ -772,42 +1309,66 @@
       {
         "kind": "civil_marriage",
         "label": "Civil or Parish Marriage Record",
-        "reveals": ["spouses' names, ages, and often birthplaces", "both sets of parents"],
+        "reveals": [
+          "spouses' names, ages, and often birthplaces",
+          "both sets of parents"
+        ],
         "reveals_parents": true,
         "reveals_origin": true
       },
       {
         "kind": "civil_birth",
         "label": "Civil Birth or Parish Baptism Record",
-        "reveals": ["exact birth/baptism date and place", "parents' names"],
+        "reveals": [
+          "exact birth/baptism date and place",
+          "parents' names"
+        ],
         "reveals_parents": true,
         "reveals_origin": true
       },
       {
         "kind": "civil_death",
         "label": "Civil Death or Parish Burial Record",
-        "reveals": ["death date", "approximate age", "spouse and sometimes parents (secondary info)"],
+        "reveals": [
+          "death date",
+          "approximate age",
+          "spouse and sometimes parents (secondary info)"
+        ],
         "reveals_parents": true,
         "reveals_origin": true
       },
       {
         "kind": "census",
         "label": "Population Census / Household Register",
-        "reveals": ["household composition", "approximate ages", "birthplaces"],
+        "reveals": [
+          "household composition",
+          "approximate ages",
+          "birthplaces"
+        ],
         "reveals_parents": true,
         "reveals_origin": true
       },
       {
         "kind": "passenger_list",
         "label": "Passenger Arrival / Migration / Naturalization Record",
-        "reveals": ["migration year, ship, port", "origin town or country"],
+        "reveals": [
+          "migration year, ship, port",
+          "origin town or country"
+        ],
         "reveals_parents": false,
         "reveals_origin": true
       }
     ],
-    "repositories": ["National or Provincial Archives", "Local Civil Registry / Diocese", "FamilySearch"],
+    "repositories": [
+      "National or Provincial Archives",
+      "Local Civil Registry / Diocese",
+      "FamilySearch"
+    ],
     "online_availability": "medium",
-    "radici_commands": ["radici fs-links", "radici research log"],
+    "radici_commands": [
+      "radici fs-links",
+      "radici research log"
+    ],
     "notes": "General fallback rule; confirm local archive jurisdiction and starting dates before searching.",
     "confidence": "general"
   }

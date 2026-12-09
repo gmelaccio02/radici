@@ -7,7 +7,9 @@
       "key": "intake.q.goal",
       "question": "What is the exact goal of this research (e.g., find an ancestor's birthplace, verify parents, build a lineage, or obtain documents)?",
       "why": "Defines the scope, stopping criteria, and whether original certified records are needed.",
-      "conditions": { "always": true }
+      "conditions": {
+        "always": true
+      }
     },
     {
       "topic": "subject_names",
@@ -15,7 +17,19 @@
       "key": "intake.q.subject_names",
       "question": "What is the full name of the main person(s), including any known spelling variants, maiden surnames, or nicknames?",
       "why": "Historical records often spell surnames phonetically or translate given names.",
-      "conditions": { "always": true }
+      "conditions": {
+        "always": true
+      }
+    },
+    {
+      "topic": "family_core",
+      "priority": 3,
+      "key": "intake.q.family_core",
+      "question": "Which close relatives do you already know: parents, spouse(s), children, brothers and sisters (even only first names or rough ages)?",
+      "why": "Relatives are how records are told apart: many people shared the same name in the same village, and parents' or spouse's names decide which entry is ours.",
+      "conditions": {
+        "always": true
+      }
     },
     {
       "topic": "places",
@@ -23,7 +37,9 @@
       "key": "intake.q.places",
       "question": "Which exact towns, parishes, provinces, or countries are linked to this person (both origin and destination, if any)?",
       "why": "Archives and record classes are organized by historical jurisdiction; without a place, the archive cannot be chosen.",
-      "conditions": { "always": true }
+      "conditions": {
+        "always": true
+      }
     },
     {
       "topic": "approximate_dates",
@@ -31,7 +47,9 @@
       "key": "intake.q.approximate_dates",
       "question": "What are the approximate years of birth, marriage, migration, or death?",
       "why": "Record availability changes sharply by period (e.g., civil registration vs. parish registers).",
-      "conditions": { "always": true }
+      "conditions": {
+        "always": true
+      }
     },
     {
       "topic": "documents_in_hand",
@@ -39,7 +57,9 @@
       "key": "intake.q.documents_in_hand",
       "question": "Which documents do you already have in hand (certificates, photos, passport pages, letters, tombstones)?",
       "why": "Prevents redundant searches and helps anchor provenance.",
-      "conditions": { "always": true }
+      "conditions": {
+        "always": true
+      }
     },
     {
       "topic": "existing_trees",
@@ -47,7 +67,9 @@
       "key": "intake.q.existing_trees",
       "question": "Are there existing family trees (FamilySearch, Ancestry, Geneanet, GEDCOM files) and where do their claims come from?",
       "why": "Online trees are clues to verify, never proof; knowing them avoids duplicating unverified merges.",
-      "conditions": { "always": true }
+      "conditions": {
+        "always": true
+      }
     },
     {
       "topic": "emigration",
@@ -55,7 +77,9 @@
       "key": "intake.q.emigration",
       "question": "What do you know about the emigration route (approximate year, departure/arrival port, ship name, or traveling companions)?",
       "why": "Passenger lists and naturalization files often bridge the destination country back to the exact home town.",
-      "conditions": { "requires_migration": true }
+      "conditions": {
+        "requires_migration": true
+      }
     },
     {
       "topic": "living_people",
@@ -63,7 +87,9 @@
       "key": "intake.q.living_people",
       "question": "Does this research involve living people or individuals born after 1925? If so, what privacy constraints apply?",
       "why": "Living persons must be flagged for privacy and excluded from public exports and reports.",
-      "conditions": { "birth_after": 1925 }
+      "conditions": {
+        "birth_after": 1925
+      }
     },
     {
       "topic": "citizenship_purpose",
@@ -71,7 +97,9 @@
       "key": "intake.q.citizenship_purpose",
       "question": "Is this research intended for citizenship-by-descent (e.g., iure sanguinis) or legal/official recognition?",
       "why": "Legal recognition requires an unbroken chain of certified original civil/parish extracts and naturalization checks.",
-      "conditions": { "requires_migration": true }
+      "conditions": {
+        "requires_migration": true
+      }
     },
     {
       "topic": "military_service",
@@ -79,7 +107,9 @@
       "key": "intake.q.military_service",
       "question": "Do you know if the subject served in the military, was conscripted, or was exempted/draft-evading?",
       "why": "Conscription rolls (e.g., liste di leva, draft cards) often state exact birth date, place, and parents' names.",
-      "conditions": { "always": true }
+      "conditions": {
+        "always": true
+      }
     },
     {
       "topic": "religion",
@@ -87,7 +117,9 @@
       "key": "intake.q.religion",
       "question": "What was the family's religion or denomination (Catholic, Protestant, Jewish, Orthodox, etc.)?",
       "why": "Essential for locating pre-civil or parallel sacramental registers in diocesan or denominational archives.",
-      "conditions": { "pre_civil_or_parish": true }
+      "conditions": {
+        "pre_civil_or_parish": true
+      }
     },
     {
       "topic": "occupations",
@@ -95,7 +127,9 @@
       "key": "intake.q.occupations",
       "question": "What occupations or trades did the person or family hold?",
       "why": "Occupations help disambiguate homonyms and point to guild, land, or notarial records.",
-      "conditions": { "always": true }
+      "conditions": {
+        "always": true
+      }
     },
     {
       "topic": "family_stories",
@@ -103,7 +137,9 @@
       "key": "intake.q.family_stories",
       "question": "Are there family stories, oral traditions, or relatives' names (siblings, godparents, witnesses) worth testing?",
       "why": "Oral traditions and FAN-club associates often contain kernels of truth or decisive tie-breaking clues.",
-      "conditions": { "always": true }
+      "conditions": {
+        "always": true
+      }
     },
     {
       "topic": "already_searched",
@@ -111,7 +147,9 @@
       "key": "intake.q.already_searched",
       "question": "Which archives, portals, or years have you already searched, including negative results?",
       "why": "Avoids repeating dead-end searches and logs negative evidence properly.",
-      "conditions": { "always": true }
+      "conditions": {
+        "always": true
+      }
     },
     {
       "topic": "language_skills",
@@ -119,7 +157,9 @@
       "key": "intake.q.language_skills",
       "question": "Which languages or scripts can you read comfortably (e.g., Italian, Latin, Spanish, French, German Kurrent)?",
       "why": "Helps plan whether paleography or translation assistance is needed.",
-      "conditions": { "always": true }
+      "conditions": {
+        "always": true
+      }
     },
     {
       "topic": "time_budget",
@@ -127,7 +167,9 @@
       "key": "intake.q.time_budget",
       "question": "Do you have any time, budget, or travel constraints (e.g., online-only vs. paid archive requests)?",
       "why": "Prioritizes online digitized collections first if on-site or paid requests are out of scope.",
-      "conditions": { "always": true }
+      "conditions": {
+        "always": true
+      }
     }
   ]
 }

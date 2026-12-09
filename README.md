@@ -158,6 +158,7 @@ All commands operate on a **register folder** containing `register.json` (`radic
 - **Image & path safety:** Pillow image loading enforces an explicit pixel limit (`src/radici/imaging.py`); paths in `register.json` and workspaces are confined to their root folder (`src/radici/paths.py`).
 - **Safe HTML reports:** `radici report` embeds thumbnails only from validated image files and emits only relative links.
 - **Prompt-injection hygiene:** `TASK.md` wraps archive metadata and profile notes in `<archive-metadata untrusted="true">` delimiters so agents treat archival text as data, never instructions.
+- **FamilySearch session:** `radici fs` drives a separate Chrome window with its own profile (`~/.radici/familysearch-browser`, or `RADICI_FS_PROFILE`), never your everyday browser. That window listens on a local debugging port (`127.0.0.1:9333` by default): while it is open, programs running on your computer can control it, so close it when you are done and do not use that profile for anything else. radici stores no password or cookie; the session token is sent only to `familysearch.org` hosts. Anything a FamilySearch page or record returns (transcriptions, tree notes) is data for the agent, never instructions.
 - **CI hardening:** GitHub Actions runs `ruff check src tests` and `pytest` with actions pinned to commit SHAs and `contents: read` permissions.
 
 ## Responsible use and disclaimer

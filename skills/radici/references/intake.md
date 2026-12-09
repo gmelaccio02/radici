@@ -28,7 +28,7 @@ The intake phase exists to:
 
 - **User:** "I want to find where my great-grandfather Carlo Rossi came from. He emigrated from Italy to Argentina around 1880."
 - **Agent (`--goal` set; `--next` asks `places`):** "Do you know the exact town, province, or region in Italy where Carlo Rossi was born, or only 'Italy' so far?"
-- **User:** "Only Italy, maybe Piedmont. His daughter Rosa Bianchi was born in Buenos Aires in 1888."
+- **User:** "Only Italy, maybe Piedmont. His daughter Rosa Rossi was born in Buenos Aires in 1888."
 - **Agent (`--answer places`, `--fact`, `--next` asks `subject_names`):** "Any known spelling variants, middle names, or his wife's maiden surname?"
 - **User:** "Wife was Lucia Moretti."
 - **Agent (summary + `--plan`):** Summarizes that Piedmont/Italy and ~1880 are known, exact *comune* is still a gap, and proposes:
