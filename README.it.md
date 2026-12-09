@@ -10,7 +10,7 @@ Toolkit open source e Agent Skill per la ricerca genealogica assistita da agenti
 
 ## Installazione
 
-Richiede Python 3.10+ e [uv](https://docs.astral.sh/uv/).
+Richiede Python 3.11+ e [uv](https://docs.astral.sh/uv/).
 
 ```bash
 # Installazione globale come tool uv

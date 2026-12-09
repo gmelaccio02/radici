@@ -15,7 +15,7 @@ Historical handwriting is easy to misread and tempting to hallucinate. `radici` 
 
 ## Installation
 
-Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 # Install the CLI globally as a uv tool

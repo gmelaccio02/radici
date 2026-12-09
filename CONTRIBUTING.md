@@ -1,6 +1,6 @@
 # Contributing to radici
 
-Thank you for your interest in improving `radici`. This project is an evidence-first genealogy toolkit written in Python (>=3.10) with minimal dependencies and strict respect for archives and privacy.
+Thank you for your interest in improving `radici`. This project is an evidence-first genealogy toolkit written in Python (>=3.11) with minimal dependencies and strict respect for archives and privacy.
 
 ## Development setup
 
@@ -14,7 +14,7 @@ uv run --extra dev pytest
 ### Coding conventions
 
 - **Language:** English for all code, docstrings, comments, CLI messages, and tests.
-- **Style:** Python 3.10+, 4-space indentation, `snake_case`, type hints (`from __future__ import annotations`).
+- **Style:** Python 3.11+, 4-space indentation, `snake_case`, type hints (`from __future__ import annotations`).
 - **Dependencies:** Standard library plus the runtime dependencies declared in `pyproject.toml` (`pillow`, `img2pdf`, `jsonschema`, `websocket-client`). Avoid adding new dependencies unless strictly necessary.
 - **Networking:** All HTTP requests must go through `radici.http.Client` so scheme validation, response size caps (200 MB), retries, and optional local caching are applied consistently.
 - **CLI registration:** Every feature module exposes `register(subparsers)` and sets `func(args) -> int` (see [src/radici/cli.py](src/radici/cli.py) and [docs/formats.md](docs/formats.md)).

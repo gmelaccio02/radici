@@ -6,9 +6,8 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+from .imaging import open_image
 from .transcribe.io import load_register
-
-MAX_IMAGE_PIXELS = 250_000_000
 
 
 def _parse_box(raw: str) -> tuple[float, float, float, float]:
@@ -67,8 +66,7 @@ def zoom_page(
     if x0 >= x1 or y0 >= y1:
         raise ValueError(f"Invalid box ({x0},{y0},{x1},{y1}): require x0 < x1 and y0 < y1")
 
-    Image.MAX_IMAGE_PIXELS = MAX_IMAGE_PIXELS
-    with Image.open(image_path) as img:
+    with open_image(image_path) as img:
         width, height = img.size
         if fraction:
             if not (0.0 <= x0 < x1 <= 1.0 and 0.0 <= y0 < y1 <= 1.0):

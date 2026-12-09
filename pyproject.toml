@@ -9,7 +9,7 @@ description = "AI-assisted genealogy research: find, download, transcribe and ci
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [{ name = "gmelaccio02" }]
 keywords = ["genealogy", "iiif", "archives", "transcription", "ai-agents", "family-history"]
 classifiers = [
@@ -19,7 +19,7 @@ classifiers = [
     "Intended Audience :: End Users/Desktop",
 ]
 dependencies = [
-    "pillow>=10.0",
+    "pillow>=13.0",
     "img2pdf>=0.5",
     "jsonschema>=4.20",
     "websocket-client>=1.7",
@@ -46,7 +46,7 @@ addopts = "-q"
 
 [tool.ruff]
 line-length = 120
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S"]

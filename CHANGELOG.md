@@ -4,6 +4,16 @@ All notable changes to `radici` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-12-09
+
+### Security
+- Require Pillow 13.0 or later, fixing the 43 Pillow advisories (memory corruption, decompression-bomb bypasses and denial of service) reported against the locked 12.3.0.
+- Image loading refuses EPS, the only format Pillow decodes through an external program (Ghostscript); every other format Pillow can open stays supported (JPEG, JPEG 2000, TIFF, PNG, WebP, AVIF, GIF, BMP, PSD and more). `radici zoom` now uses the same safe loader.
+- CI audits the locked dependencies with `pip-audit`; Dependabot checks uv dependencies and GitHub Actions weekly.
+
+### Changed
+- Python 3.11 or later is now required (Pillow 13 dropped Python 3.10, which reached end of life in October 2026).
+
 ## [0.3.0] - 2026-12-09
 
 ### Added

@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.13"]
+        python-version: ["3.11", "3.13"]
 
     steps:
       - name: Checkout repository
@@ -36,6 +36,11 @@ jobs:
 
       - name: Run pytest
         run: uv run --extra dev --python ${{ matrix.python-version }} pytest
+
+      - name: Audit locked dependencies for known vulnerabilities
+        run: |
+          uv export --frozen --no-hashes --no-emit-project --all-extras --python ${{ matrix.python-version }} -o "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit --strict --no-deps --disable-pip -r "$RUNNER_TEMP/requirements.txt"
 
       - name: Validate example transcriptions against schema
         run: |
