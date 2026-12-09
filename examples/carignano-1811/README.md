@@ -43,3 +43,22 @@ Generate an HTML report and a citation for record #31 on image 10:
 radici report examples/carignano-1811 -o examples/carignano-1811/report.html
 radici cite examples/carignano-1811 --page 10 --record 31
 ```
+
+## Human-verified reference (`gold/`)
+
+`gold/p010.json`–`p012.json` are the same 15 record fragments checked by a person against the
+images, in two rounds (December 2026):
+
+1. every fragment compared with the page (original French text and structured fields);
+2. every doubtful reading the AI had marked with `[?]` reviewed one by one (42 doubts in the text,
+   margins and fields).
+
+Translations are not part of the reference (they were not verified). Score any new reading with:
+
+```bash
+radici transcribe eval examples/carignano-1811 --gold examples/carignano-1811/gold
+```
+
+Result for the AI reading in `transcriptions/`: character error rate 0.00% on the original text,
+100% on every structured field, 16 `[?]` marks in the text, none of which was a real error (a cautious
+reader). Three pages are a small sample: treat this as a smoke test, not a benchmark.

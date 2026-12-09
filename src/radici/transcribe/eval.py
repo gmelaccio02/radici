@@ -20,13 +20,18 @@ def normalize_text(text: str) -> str:
     return _WHITESPACE_RE.sub(" ", cleaned).strip()
 
 
+def strip_doubt(text: str) -> str:
+    """Remove the ``[?]`` doubt marker: accuracy scores the reading, calibration scores the doubt."""
+    return normalize_text(text.replace(_UNCERTAIN_MARKER, ""))
+
+
 def normalize_field(value: object) -> str:
-    """Normalize a structured field value for exact comparison."""
+    """Normalize a structured field value for exact comparison (doubt markers ignored)."""
     if value is None:
         return ""
     if isinstance(value, list):
-        return ", ".join(normalize_text(str(item)).casefold() for item in value)
-    return normalize_text(str(value)).casefold()
+        return ", ".join(strip_doubt(str(item)).casefold() for item in value)
+    return strip_doubt(str(value)).casefold()
 
 
 def levenshtein(source: str, target: str) -> int:
@@ -155,15 +160,15 @@ def evaluate_register(
         records_extra += extra
 
         for g_block, p_block in pairs:
-            g_orig = normalize_text(str(g_block.get("original", "")))
-            p_orig = normalize_text(str(p_block.get("original", "")))
+            g_orig = strip_doubt(str(g_block.get("original", "")))
+            p_orig = strip_doubt(str(p_block.get("original", "")))
             orig_edits += levenshtein(g_orig, p_orig)
             orig_ref_chars += len(g_orig)
 
             # a gold file may verify only the original text: then the translation is not scored
             if "translation" in g_block:
-                g_trans = normalize_text(str(g_block.get("translation", "")))
-                p_trans = normalize_text(str(p_block.get("translation", "")))
+                g_trans = strip_doubt(str(g_block.get("translation", "")))
+                p_trans = strip_doubt(str(p_block.get("translation", "")))
                 trans_edits += levenshtein(g_trans, p_trans)
                 trans_ref_chars += len(g_trans)
 
@@ -273,5 +278,9 @@ def render_eval_report(report: dict) -> str:
         f"Uncertainty [?]: marked={unc['marked_total']} (wrong={unc['marked_wrong']}, "
         f"correct={unc['marked_correct']}), unmarked_errors={unc['unmarked_errors']}, "
         f"precision={prec}, recall={unc['recall']:.0%}"
+    )
+    lines.append(
+        "  (precision = share of [?] marks that were real errors; recall = share of real errors that carried [?]."
+        " Low precision with high recall means a cautious reader: it doubts correct words but flags its mistakes.)"
     )
     return "\n".join(lines)

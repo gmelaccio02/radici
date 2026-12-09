@@ -1,0 +1,203 @@
+{
+  "schema": "radici/transcription/1",
+  "image": 10,
+  "reader": "human (verified)",
+  "pages": [
+    {
+      "side": "left",
+      "kind": "records",
+      "blocks": [
+        {
+          "kind": "record",
+          "number": "29",
+          "margin": "Mejnardi Jacques Antoine",
+          "continues_from_previous": false,
+          "continues_on_next": false,
+          "original": "L'an mil huit cent onze ce jourd'hui treize de janvier à quatre heures après midi, par devant nous maire soussigné faisant fonction d'officier de l'état civil de la commune de Carignan, département du Pô, est comparu Dominique Mejnardi cultivateur âgé de cinquante-huit ans domicilié en cette commune, lequel nous a présenté un enfant de sexe masculin né le onze de janvier courant à sept heures du soir, de lui déclarant et de Marie Noé son épouse domiciliée en cette commune, et auquel enfant il a dit de vouloir donner les prénoms de Jacques Antoine. Ces présentations et déclarations faites en présence des sieurs Jean Augustin Testa secrétaire de la mairie âgé de soixante-trois ans, et Jean Baptiste Arduino huissier âgé de trente-trois ans, qui ont signé avec nous après lecture, le comparant ayant dit de ne pas savoir écrire.",
+          "original_lang": "fr",
+          "signatures": [
+            "Jean Augustin Testa",
+            "Jean Baptiste Arduino",
+            "[firma del sindaco]"
+          ],
+          "fields": {
+            "event_type": "birth",
+            "record_date": "1811-01-13",
+            "record_time": "4 del pomeriggio",
+            "event_date": "1811-01-11",
+            "event_time": "7 di sera",
+            "surname": "Mejnardi",
+            "given_name": "Jacques Antoine",
+            "given_name_normalized": "Giacomo Antonio",
+            "sex": "M",
+            "father": "Dominique Mejnardi",
+            "father_age": "58",
+            "father_occupation": "cultivateur (coltivatore)",
+            "mother": "Marie Noé",
+            "residence": "comune di Carignano",
+            "informant": "il padre",
+            "witnesses": [
+              "Jean Augustin Testa, segretario del municipio, 63 anni",
+              "Jean Baptiste Arduino, usciere, 33 anni"
+            ],
+            "event_place": "Carignano"
+          },
+          "uncertain": []
+        },
+        {
+          "kind": "record",
+          "number": "30",
+          "margin": "Nicola Dominique",
+          "continues_from_previous": false,
+          "continues_on_next": false,
+          "original": "L'an mil huit cent onze ce jourd'hui treize de janvier à cinq heures après midi, par devant nous maire soussigné faisant fonction d'officier de l'état civil de la commune de Carignan, département du Pô, est comparu Nicola Jean Baptiste âgé de quarante-cinq ans boulanger domicilié en cette commune, lequel nous a présenté un enfant de sexe masculin né le onze de janvier courant à une heure après minuit, de lui déclarant et de Marie Luietta son épouse domiciliée de même en cette commune, et auquel enfant il a dit de vouloir donner les prénoms de Dominique. Ces présentations et déclarations faites en présence des sieurs Jean Augustin Testa secrétaire de la mairie âgé de soixante-trois ans, et Jean Baptiste Arduino huissier âgé de trente-trois ans, qui ont signé avec nous et le comparant après lecture.",
+          "original_lang": "fr",
+          "signatures": [
+            "Jean Augustin Testa",
+            "Jean Baptiste Arduino",
+            "Nicola Gio Batta",
+            "[firma del sindaco]"
+          ],
+          "fields": {
+            "event_type": "birth",
+            "record_date": "1811-01-13",
+            "record_time": "5 del pomeriggio",
+            "event_date": "1811-01-11",
+            "event_time": "1 dopo mezzanotte",
+            "surname": "Nicola",
+            "given_name": "Dominique",
+            "given_name_normalized": "Domenico",
+            "sex": "M",
+            "father": "Jean Baptiste Nicola",
+            "father_age": "45",
+            "father_occupation": "boulanger (panettiere)",
+            "mother": "Marie Luietta",
+            "residence": "comune di Carignano",
+            "informant": "il padre",
+            "witnesses": [
+              "Jean Augustin Testa, segretario del municipio, 63 anni",
+              "Jean Baptiste Arduino, usciere, 33 anni"
+            ],
+            "notes": "il padre sa firmare: firma «Nicola Gio Batta»",
+            "event_place": "Carignano"
+          },
+          "uncertain": []
+        }
+      ]
+    },
+    {
+      "side": "right",
+      "kind": "records",
+      "blocks": [
+        {
+          "kind": "record",
+          "number": "31",
+          "margin": "Strumia Joseph Antoine Marie",
+          "continues_from_previous": false,
+          "continues_on_next": false,
+          "original": "L'an mil huit cent onze ce jourd'hui quatorze de janvier à neuf heures du matin, par devant nous maire soussigné faisant fonction d'officier de l'état civil de la commune de Carignan, département du Pô, est comparu Joseph Strumia âgé de vingt-huit ans cultivateur domicilié sur ce territoire, lequel nous a présenté un enfant de sexe masculin né le douze de janvier courant à neuf heures du matin, de lui déclarant et de Charlotte Franchetto son épouse domiciliée de même sur ce territoire, et auquel enfant il a dit de vouloir donner les prénoms de Joseph Antoine Marie. Ces présentations et déclarations faites en présence des sieurs Jean Augustin Testa secrétaire de la mairie âgé de soixante-trois ans, et Jean Baptiste Arduino huissier âgé de trente-trois ans, qui ont signé avec nous après lecture, le comparant ayant dit de ne pas savoir écrire.",
+          "original_lang": "fr",
+          "signatures": [
+            "Jean Augustin Testa",
+            "Jean Baptiste Arduino",
+            "[firma del sindaco]"
+          ],
+          "fields": {
+            "event_type": "birth",
+            "record_date": "1811-01-14",
+            "record_time": "9 del mattino",
+            "event_date": "1811-01-12",
+            "event_time": "9 del mattino",
+            "surname": "Strumia",
+            "given_name": "Joseph Antoine Marie",
+            "given_name_normalized": "Giuseppe Antonio Maria",
+            "sex": "M",
+            "father": "Joseph Strumia",
+            "father_age": "28",
+            "father_occupation": "cultivateur (coltivatore)",
+            "mother": "Charlotte Franchetto",
+            "residence": "territorio di Carignano",
+            "informant": "il padre",
+            "witnesses": [
+              "Jean Augustin Testa, segretario del municipio, 63 anni",
+              "Jean Baptiste Arduino, usciere, 33 anni"
+            ],
+            "event_place": "Carignano"
+          },
+          "uncertain": []
+        },
+        {
+          "kind": "record",
+          "number": "32",
+          "margin": "Richetta Marie Louise",
+          "continues_from_previous": false,
+          "continues_on_next": false,
+          "original": "L'an mil huit cent onze ce jourd'hui quinze de janvier à neuf heures du matin, par devant nous maire soussigné faisant fonction d'officier de l'état civil de la commune de Carignan, département du Pô, est comparu François Richetta journalier âgé de quarante-neuf ans domicilié en cette commune, lequel nous a présenté un enfant de sexe féminin né le quatorze de janvier courant à une heure après midi, de lui déclarant et de Catherine Amborno son épouse domiciliée en cette commune, et auquel enfant il a dit de vouloir donner les prénoms de Marie Louise. Ces présentations et déclarations faites en présence des sieurs Jean Augustin Testa secrétaire de la mairie âgé de soixante-trois ans, et Jean Baptiste Arduino huissier âgé de trente-trois ans, qui ont signé avec nous après lecture, le comparant ayant dit de ne pas savoir écrire.",
+          "original_lang": "fr",
+          "signatures": [
+            "Jean Augustin Testa",
+            "Jean Baptiste Arduino",
+            "[firma del sindaco]"
+          ],
+          "fields": {
+            "event_type": "birth",
+            "record_date": "1811-01-15",
+            "record_time": "9 del mattino",
+            "event_date": "1811-01-14",
+            "event_time": "1 del pomeriggio",
+            "surname": "Richetta",
+            "given_name": "Marie Louise",
+            "given_name_normalized": "Maria Luisa",
+            "sex": "F",
+            "father": "François Richetta",
+            "father_age": "49",
+            "father_occupation": "journalier (bracciante)",
+            "mother": "Catherine Amborno",
+            "residence": "comune di Carignano",
+            "informant": "il padre",
+            "witnesses": [
+              "Jean Augustin Testa, segretario del municipio, 63 anni",
+              "Jean Baptiste Arduino, usciere, 33 anni"
+            ],
+            "event_place": "Carignano"
+          },
+          "uncertain": []
+        },
+        {
+          "kind": "record",
+          "number": "33",
+          "margin": "Payetti Laurent",
+          "continues_from_previous": false,
+          "continues_on_next": true,
+          "original": "L'an mil huit cent onze ce jourd'hui seize de janvier à dix heures du matin, par devant nous maire soussigné faisant fonction …",
+          "original_lang": "fr",
+          "signatures": [],
+          "fields": {
+            "event_type": "birth",
+            "record_date": "1811-01-16",
+            "record_time": "10 del mattino",
+            "event_date": "1811-01-13",
+            "event_time": "9 del mattino",
+            "surname": "Payetti",
+            "given_name": "Laurent",
+            "given_name_normalized": "Lorenzo",
+            "sex": "M",
+            "father": "Étienne Payetti",
+            "father_age": "26",
+            "father_occupation": "cultivateur (coltivatore)",
+            "mother": "Thérèse Mejnardi",
+            "residence": "territorio di Carignano",
+            "informant": "il padre",
+            "witnesses": [
+              "Jean Augustin Testa, segretario del municipio, 63 anni",
+              "Jean Baptiste Arduino, usciere, 33 anni"
+            ],
+            "event_place": "Carignano"
+          },
+          "uncertain": []
+        }
+      ],
+      "notes": "pagina con numero 9 in alto a destra"
+    }
+  ]
+}

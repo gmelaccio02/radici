@@ -102,7 +102,7 @@ def test_translation_not_scored_when_gold_has_none(tmp_path) -> None:
     example = Path(__file__).resolve().parents[1] / "examples" / "carignano-1811"
     register = tmp_path / "reg"
     shutil.copytree(example, register)
-    gold = register / "gold"
+    gold = register / "gold_no_translation"
     gold.mkdir()
     for path in (register / "transcriptions").glob("*.json"):
         data = json.loads(path.read_text(encoding="utf-8"))
