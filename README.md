@@ -2,7 +2,40 @@
 
 Evidence-first toolkit and Agent Skill for AI-assisted genealogy research: find, download, tile, transcribe, verify, and cite historical records from archives worldwide.
 
-*(Leggi la guida rapida in italiano: [README.it.md](README.it.md))*
+*(Leggi la guida in italiano: [README.it.md](README.it.md))*
+
+`radici` ("roots" in Italian) turns your AI coding agent — Claude Code, Codex or Gemini CLI — into a careful genealogy research assistant. You say who you are looking for; the agent plans the search, finds and downloads the original records, reads the old handwriting with every doubt marked, builds the family tree link by link, and cites the exact image behind every fact. Everything stays as plain files on your computer, so you — or a second reader — can check every step.
+
+## What it does
+
+- **Plans before searching.** A short adaptive interview (`radici research intake`) asks what you already know — names, approximate dates, places, documents at home, family stories — skips what it already has, and turns the answers into a research plan with the record types worth checking first.
+- **Searches the archives.**
+  - *Portale Antenati*: download registers and search the name index (`radici fetch`, `radici names`).
+  - *Any IIIF archive worldwide*: download from a manifest URL (`radici fetch`).
+  - *FamilySearch*, through your own signed-in browser: indexed records, full-text search of unindexed records, digital films, full-resolution images, Family Tree persons with their sources, ancestors and descendants (`radici fs …`).
+- **Downloads originals at full resolution** — the highest quality the archive serves — with their archival metadata and persistent links; downloads resume where they stopped and can also produce a PDF.
+- **Prepares pages for reading.** Overlapping, contrast-enhanced tiles (`radici tiles`), close-ups of hard passages (`radici zoom`), and French Republican calendar conversion (`radici date`).
+- **Transcribes without guessing.** It writes a bounded task for your agent or a human reader (`radici transcribe prepare`), validates the result against a schema (`check`), compares two independent readings (`reconcile`) and measures accuracy against human-verified pages (`eval`). Doubtful words, illegible passages and covered areas must be marked, never filled in.
+- **Builds the family tree from evidence.** A research workspace holds people, events, relationships and sources. Import GEDCOM files or FamilySearch trees as leads — never as proof — find and merge duplicates, and rebuild ancestor or descendant trees on request, with every link marked proven or unproven (`radici research …`).
+- **Cites and reports.** An exact citation for every image (`radici cite`), timelines per person, self-contained HTML reports and research dossiers, and GEDCOM 7.0 export that leaves living people out.
+
+## How it works in practice
+
+You talk to your agent in plain words:
+
+> "I'm looking for my great-great-grandfather Giovanni Rossi, born around 1811 near Carignano, in Piedmont."
+
+1. **Interview.** The agent asks what you already know (parents, documents, family stories) and proposes a plan: Carignano birth registers for 1810–1812 first, then marriages.
+2. **Search.** It checks the Portale Antenati name index and FamilySearch, and finds the 1811 Carignano birth register.
+3. **Download and prepare.** It downloads the pages at full resolution and cuts them into readable tiles.
+4. **Read.** It transcribes the record — written in French, as civil records were in Napoleonic Piedmont — marking every doubtful word; a second independent reading is compared with the first.
+5. **Record.** The birth, the parents and the source go into the research workspace; links not yet backed by a document stay "unproven".
+6. **Report.** You get the family tree, a dossier with each transcription next to its original image, and a citation for every fact.
+
+## Who it's for — and what it isn't
+
+- **For** anyone researching family history with an AI agent: from beginners looking for their great-grandparents to genealogists who want transcriptions they can audit. You talk to your agent; the agent runs the commands.
+- **Not** an online service or a database. It runs on your computer and keeps your research there; it never calls AI model APIs by itself; it uses your own FamilySearch account in a dedicated browser; and it does not replace reading the original record when a fact matters.
 
 ## Why evidence-first?
 

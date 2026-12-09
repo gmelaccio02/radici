@@ -1,8 +1,41 @@
-# radici (Guida rapida in italiano)
+# radici (guida in italiano)
 
-Toolkit open source e Agent Skill per la ricerca genealogica assistita da agenti AI, orientato alle prove (*evidence-first*): scarica registri d'archivio, prepara i riquadri di lettura, guida la trascrizione, valida e riconcilia i JSON, produce report HTML e citazioni.
+Toolkit open source e Agent Skill per la ricerca genealogica con agenti AI, orientato alle prove (*evidence-first*): trova, scarica, prepara, trascrive, verifica e cita documenti storici dagli archivi di tutto il mondo.
 
 *(Full documentation in English: [README.md](README.md))*
+
+`radici` trasforma il tuo agente AI — Claude Code, Codex o Gemini CLI — in un assistente di ricerca genealogica scrupoloso. Tu dici chi stai cercando; l'agente pianifica la ricerca, trova e scarica i documenti originali, legge la vecchia grafia segnalando ogni dubbio, costruisce l'albero un legame alla volta e cita l'immagine esatta dietro ogni fatto. Tutto resta in semplici file sul tuo computer, così tu — o un secondo lettore — potete controllare ogni passaggio.
+
+## Cosa fa
+
+- **Pianifica prima di cercare.** Una breve intervista adattiva (`radici research intake`) chiede cosa sai già — nomi, date approssimative, luoghi, documenti di casa, racconti di famiglia — salta ciò che conosce già e trasforma le risposte in un piano di ricerca con i tipi di atti da consultare per primi.
+- **Cerca negli archivi.**
+  - *Portale Antenati*: scarica i registri e cerca nell'indice dei nomi (`radici fetch`, `radici names`).
+  - *Qualsiasi archivio IIIF nel mondo*: scarica a partire dal link del manifest (`radici fetch`).
+  - *FamilySearch*, con il tuo browser e il tuo account: atti indicizzati, ricerca a testo pieno negli atti non indicizzati, film digitali, immagini a piena risoluzione, persone del Family Tree con le loro fonti, antenati e discendenti (`radici fs …`).
+- **Scarica gli originali alla massima risoluzione** — la qualità più alta che l'archivio mette a disposizione — con i metadati d'archivio e i link permanenti; i download riprendono da dove si erano fermati e possono produrre anche un PDF.
+- **Prepara le pagine per la lettura.** Riquadri sovrapposti ad alto contrasto (`radici tiles`), ingrandimenti dei passaggi difficili (`radici zoom`) e conversione delle date del calendario rivoluzionario francese (`radici date`).
+- **Trascrive senza indovinare.** Scrive un compito circoscritto per l'agente o per un lettore umano (`radici transcribe prepare`), valida il risultato con uno schema (`check`), confronta due letture indipendenti (`reconcile`) e misura l'accuratezza su pagine verificate a mano (`eval`). Parole dubbie, passi illeggibili e zone coperte vanno segnalati, mai riempiti.
+- **Costruisce l'albero dalle prove.** Uno spazio di ricerca raccoglie persone, eventi, relazioni e fonti. Importa file GEDCOM o alberi FamilySearch come indizi — mai come prove — trova e unisce i duplicati e ricostruisce su richiesta alberi di antenati o discendenti, con ogni legame segnato come provato o non provato (`radici research …`).
+- **Cita e documenta.** Citazione esatta per ogni immagine (`radici cite`), cronologia per persona, report HTML e dossier di ricerca autonomi, esportazione GEDCOM 7.0 che esclude le persone viventi.
+
+## Come funziona in pratica
+
+Parli al tuo agente con parole normali:
+
+> «Cerco il mio trisnonno Giovanni Rossi, nato intorno al 1811 vicino a Carignano, in Piemonte.»
+
+1. **Intervista.** L'agente chiede cosa sai già (genitori, documenti, racconti) e propone un piano: prima i registri delle nascite di Carignano 1810–1812, poi i matrimoni.
+2. **Ricerca.** Controlla l'indice dei nomi del Portale Antenati e FamilySearch e trova il registro delle nascite di Carignano del 1811.
+3. **Download e preparazione.** Scarica le pagine alla massima risoluzione e le divide in riquadri leggibili.
+4. **Lettura.** Trascrive l'atto — scritto in francese, come gli atti civili del Piemonte napoleonico — segnalando ogni parola dubbia; una seconda lettura indipendente viene confrontata con la prima.
+5. **Registrazione.** Nascita, genitori e fonte entrano nello spazio di ricerca; i legami non ancora sostenuti da un documento restano «non provati».
+6. **Risultato.** Ottieni l'albero, un dossier con ogni trascrizione accanto all'immagine originale e una citazione per ogni fatto.
+
+## A chi serve, e cosa non è
+
+- **Serve** a chiunque ricostruisca la storia della propria famiglia con un agente AI: da chi cerca per la prima volta i bisnonni ai genealogisti che vogliono trascrizioni verificabili. Tu parli con l'agente; l'agente usa i comandi.
+- **Non è** un servizio online né una banca dati. Funziona sul tuo computer e lì conserva la ricerca; non chiama mai da solo API di modelli AI; usa il tuo account FamilySearch in un browser dedicato; e non sostituisce la lettura dell'atto originale quando un fatto conta.
 
 ## Perché *evidence-first*
 
