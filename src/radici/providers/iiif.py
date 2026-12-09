@@ -408,5 +408,5 @@ def register(subparsers) -> None:
     parser.add_argument("--pdf", action="store_true", help="also build a PDF from the images (img2pdf)")
     parser.add_argument("--first", type=int, metavar="N", help="first page to download (1-based)")
     parser.add_argument("--last", type=int, metavar="M", help="last page to download (inclusive)")
-    parser.add_argument("--delay", type=float, default=0.4, metavar="S", help="seconds between requests (default 0.4)")
+    parser.add_argument("--delay", type=float, default=0.0, metavar="S", help="optional pause in seconds between requests (default 0)")
     parser.set_defaults(func=_cmd_fetch)

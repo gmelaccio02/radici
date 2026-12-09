@@ -4,7 +4,7 @@ Rules every provider must follow:
 - standard library only (urllib), no scraping of logged-in sessions;
 - only ``http`` and ``https`` URLs (including after redirects);
 - a per-response byte cap (``max_bytes``, default 200 MB);
-- a minimum delay between requests to the same host (``min_interval``);
+- an optional delay between requests to the same host (``min_interval``, default 0);
 - a small number of retries with backoff on network errors and 429/5xx;
 - an optional on-disk cache written atomically so repeated runs do not hit the archive again.
 """
@@ -78,7 +78,7 @@ class Client:
     def __init__(
         self,
         headers: dict[str, str] | None = None,
-        min_interval: float = 0.5,
+        min_interval: float = 0.0,
         retries: int = 4,
         timeout: float = 60.0,
         cache_dir: str | Path | None = None,

@@ -235,6 +235,12 @@ def register(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) ->
     p_report.add_argument("-o", "--output", help="output HTML path (default: <dir>/dossier.html)")
     p_report.set_defaults(func=_cmd_report)
 
+    # v0.3 extensions: each module adds its own research sub-commands
+    from . import gedcom_import, intake, tree
+
+    for module in (intake, gedcom_import, tree):
+        module.register_research(sub)
+
     p_ged = sub.add_parser("export-gedcom", help="export workspace to GEDCOM 7.0")
     p_ged.add_argument("dir", help="workspace directory")
     p_ged.add_argument("-o", "--output", required=True, help="output .ged file path")

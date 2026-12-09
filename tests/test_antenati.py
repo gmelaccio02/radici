@@ -86,12 +86,10 @@ def test_search_names_without_place_or_details():
     assert "s_facet_query" not in urlsplit(site.calls[0]).query
 
 
-def test_pace_never_below_minimum():
-    site = FakeSite()
-    antenati.search_names("Rossi", None, site, fetch_details=False)
-    assert site.min_interval >= 0.3
-    client = antenati.make_client(0.0)
-    assert client.min_interval >= 0.3
+def test_pace_is_chosen_by_the_user():
+    assert antenati.make_client(0.0).min_interval == 0.0
+    client = antenati.make_client(1.5)
+    assert client.min_interval == 1.5
     assert client.headers["Referer"].startswith("https://antenati.cultura.gov.it")
     assert "Mozilla" in client.headers["User-Agent"]
 

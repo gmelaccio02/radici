@@ -42,7 +42,7 @@ BROWSER_HEADERS = {
     "Origin": BASE_URL,
 }
 
-MIN_INTERVAL = 0.3  # seconds between two requests: never go below this
+MIN_INTERVAL = 0.0  # no enforced pause: the user chooses the pace with --delay
 
 _MANIFEST_RE = re.compile(r"https://dam-antenati\.cultura\.gov\.it/antenati/containers/[^\"'\s\\<>]+/manifest")
 _ID_RE = re.compile(r"detail-nominative/\?s_id=(\d+)")
@@ -64,7 +64,7 @@ def is_antenati_url(url: str) -> bool:
     return host in ANTENATI_HOSTS
 
 
-def make_client(min_interval: float = 0.4, **kwargs) -> Client:
+def make_client(min_interval: float = 0.0, **kwargs) -> Client:
     """Build a Client with the browser-like headers the portal requires."""
     headers = {**BROWSER_HEADERS, **kwargs.pop("headers", {})}
     return Client(headers=headers, min_interval=max(min_interval, MIN_INTERVAL), **kwargs)
@@ -212,5 +212,5 @@ def register(subparsers) -> None:
     parser.add_argument("--place", "-p", help="restrict to a place (locality facet), e.g. Carignano")
     parser.add_argument("-o", "--output", help="output JSON file (default: print to stdout)")
     parser.add_argument("--no-details", action="store_true", help="skip the detail page of each record")
-    parser.add_argument("--delay", type=float, default=0.4, help="seconds between requests (minimum 0.3, default 0.4)")
+    parser.add_argument("--delay", type=float, default=0.0, help="optional pause in seconds between requests (default 0)")
     parser.set_defaults(func=_cmd_names)

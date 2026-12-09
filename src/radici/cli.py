@@ -22,6 +22,7 @@ COMMAND_MODULES = [
     "radici.render.report",             # report
     "radici.cite",                      # cite
     "radici.providers.familysearch",    # fs-links
+    "radici.providers.fs_session",      # fs login|search|fulltext|film|image|person|tree
     "radici.calendar",                  # date (French republican calendar, ...)
     "radici.research.commands",         # research init|check|log|timeline|report|export-gedcom
 ]

@@ -99,3 +99,44 @@ timeline, discarded leads, full log, sources: every claim links to its source),
 
 Schema files: `src/radici/data/research.schema.json`. Python API: `radici.research.model`
 (`load_workspace(dir) -> Workspace`, dataclasses, `validate_workspace(ws) -> list[str]`).
+
+## v0.3 additions to the research workspace
+
+### Provenance
+Every person, event and relationship may carry `provenance`:
+`document` (proved by a record in `sources.json`), `tree` (taken from an online tree or a GEDCOM:
+a lead, never proof), `user` (told by the user in the intake), `mixed`.
+Imported data always starts as `tree` (or `user`) and becomes `document` only when an assertion
+from a record supports it.
+
+### relationships.json
+`{"schema": "radici/research/1", "items": [...]}`, item:
+`{id: "R1", type: parent|spouse, person1, person2, status: proven|from_tree|from_user|conflict|rejected,
+provenance, assertions: [ids], origin?: {system: gedcom|familysearch, ref: "@I12@" | "G33S-YNM"}, notes}`
+For `parent`, `person1` is the parent and `person2` the child.
+`people`, `events` and `sources` items may also carry `origin` with the same shape, so a re-import
+updates instead of duplicating.
+
+### intake.json — the interview before any search
+`{"schema": "radici/research/1", "status": "in-progress|complete", "answers": [{"topic", "question", "answer", "asked_at"}],
+"known_facts": [{"statement", "provenance": "user|tree|document", "person?"}],
+"documents_in_hand": [{"kind", "description", "date?", "place?"}],
+"goal": "...", "constraints": ["..."],
+"plan": {"approved": bool, "steps": [{"id": "T1", "priority": 1, "lead": "...", "documents_needed": ["..."],
+"why": "what this document would reveal", "where": ["archive / collection / command"],
+"years": "1879-1881", "places": ["..."], "hypothesis?": "H1", "status": "todo|doing|done|dropped"}]}}`
+
+### Commands (v0.3)
+- `radici research intake DIR` — interactive or `--json` driven interview; `intake DIR --next` prints the next
+  best question given what is already known (for agents); `intake DIR --answer TOPIC "text"` stores an answer;
+  `intake DIR --plan` proposes the plan from `src/radici/data/record_guide.json` (which records exist for a
+  place and period, what each reveals, where they are) and writes it into `intake.json`;
+  `intake DIR --approve` marks the plan approved. Research commands warn when the plan is not approved.
+- `radici research import-gedcom DIR file.ged [--as tree|user]` — GEDCOM 5.5.1 and 7.0; people, events,
+  sources, relationships with `origin` refs; living persons flagged.
+- `radici research tree DIR --root P1 [--ancestors N] [--descendants N] [--line paternal|maternal]
+  [--proven-only] [-o OUTDIR | --gedcom out.ged | --html out.html]` — rebuild a tree on request, every person
+  and link labelled proven / from tree / conflict.
+- `radici fs ...` — FamilySearch through the user's own logged-in browser session (see README):
+  `fs login`, `fs search`, `fs fulltext`, `fs film`, `fs image`, `fs person`, `fs tree PID [--generations N]
+  [--import DIR]`.
