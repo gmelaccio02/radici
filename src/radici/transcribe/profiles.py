@@ -22,3 +22,9 @@ def load_profile(name_or_file: str) -> dict:
     profile = json.loads(front_matter.strip())
     profile["path"] = str(path)
     return profile
+
+
+def list_profiles() -> list[str]:
+    """Names of the bundled profiles, sorted."""
+    folder = Path(__file__).parents[1] / "data" / "profiles"
+    return sorted(path.stem for path in folder.glob("*.md"))

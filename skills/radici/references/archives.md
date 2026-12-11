@@ -10,6 +10,11 @@ Overview of key archival institutions and digital portals used in genealogy work
   - `radici names <surname> [--place P] -o out.json` queries the public name index.
   - `radici fetch <ark-url> -o DIR` resolves the public IIIF manifest and downloads register images (`--delay` optional, default `0`).
 - **Caveats:** Name-index coverage is uneven and contains frequent clerical/transcription typos. Many registers are unindexed—browse by *Archivio di Stato* -> *Comune* -> year and use chronological binary search inside a volume. Expect tight bindings, microfilm targets, and occasional out-of-order scans.
+- **Index anatomy:** Annual indexes are usually bound at the **end** (sometimes the start) of each year's volume; some years have a **separate register** titled "…, indice" listed next to the acts; **decennial indexes** (*indici decennali*) cover ten years. Entries may be sorted by surname, by given name, or chronologically within each initial letter; Bourbon-era (Two Sicilies) indexes often add the parents' names. Before declaring an index missing, open the first and last images of every volume of the year and the complete register list for that year.
+- **Coverage first:** Check which years and series each *Archivio di Stato* has actually published (some stop around 1910, some publish births only to an earlier year); record the coverage in the log before concluding a negative.
+- **Two Sicilies marriages (1809–1865):** The civil register records the *solenne promessa di matrimonio* (solemn promise); the church celebration is added later as a **marginal note** with its date. Cite both dates.
+- ***Allegati* / *processetti*:** Marriage supplements (birth extracts of the spouses, death acts of deceased parents, publication of banns) are filed in separate volumes; they often bridge a generation.
+- **Downloads vs. viewer:** Cloudflare may block direct image downloads from sandboxes or scripts; the portal's own browser viewer still works—read there and cite the image number it shows.
 
 ## Italy — Archivi di Stato & Archivio Centrale dello Stato (ACS)
 
@@ -43,6 +48,7 @@ Overview of key archival institutions and digital portals used in genealogy work
 - **Caveats:**
   - **Family Tree entries are leads (`provenance: tree`), never proof.** Always verify relationships and dates against original record images before upgrading an assertion to `document`.
   - Many collections are **Catalog-only** (unindexed images browsable by locality and film/DGS number—never stop at indexed search!).
+  - **Italian tribunal copies after 1866** (e.g. *Tribunale* collections for several Tuscan and Emilian provinces) are often **browse-only**: a name search returning nothing does not mean the area is not covered—check the collection's browsable images before concluding.
   - Some films are restricted to FamilySearch Centers or affiliate libraries due to archive contracts.
   - Full-Text Search is invaluable for unindexed notarial deeds and arrival books, but handwritten OCR misses distorted spellings and collections often have multi-year gaps—always log which films and years were actually covered.
 
@@ -76,6 +82,8 @@ Overview of key archival institutions and digital portals used in genealogy work
   - **Always inspect both pages** of two-page manifests (from 1906–1907 onward, exact birthplace and destination contact are on page 2!).
   - Transcription errors on foreign surnames are pervasive—search by phonetic variants, given name + arrival year + origin, or ship/date browsing.
   - Check crossed-out rows (non-sailors) and detention/Special Inquiry sheets at the end of the manifest.
+  - Indexes may record the **wrong sex** or garbled ages; married women frequently travel under their **maiden surname**.
+  - Many Italians landed at **Boston, Philadelphia** or other ports, not New York—search all ports before concluding.
 
 ## United States — NARA (National Archives and Records Administration)
 
@@ -83,6 +91,7 @@ Overview of key archival institutions and digital portals used in genealogy work
 - **Holdings:** Federal historical records of the United States: decennial federal censuses (1790–1950, with the 72-year privacy rule; note 1890 mostly destroyed by fire), passenger arrival lists for all US ports (New York, Boston, Philadelphia, Baltimore, New Orleans, San Francisco, etc.), federal court naturalization records (Declarations of Intention & Petitions for Naturalization—prime decisive documents for exact European village and arrival ship), WWI/WWII Selective Service draft cards, passport applications (pre-1925), and military/pension files.
 - **Access:** Online catalog and digitized holdings via the NARA website, plus partner repositories (FamilySearch, etc.) and archival reproduction requests.
 - **Caveats:** Pre-1906 naturalization records were often filed in state, county, or municipal courts (not federal courts) and rarely give the exact village of birth; post-September 1906 federal naturalizations are far more detailed. Always cite NARA microfilm publication, roll, and frame/page numbers.
+- **Useful bridges:** The census "year of immigration" is approximate—use it to bound the arrival search, not as a date. Post-1906 **petitions for naturalization** often give ship and date for the spouse and children too. **County marriage certificates** usually name both sets of parents. The **SS-5** (Social Security application) can be requested under FOIA and names parents and birthplace. **WWII draft registration cards (1940–42)** give exact birth date and town for men born roughly 1877–1924.
 
 ## Brazil — Arquivo Nacional & Brazilian Registers
 
@@ -120,6 +129,25 @@ Overview of key archival institutions and digital portals used in genealogy work
 - **Holdings:** Consular civil status registers (*registri di stato civile consolare*—births, marriages, deaths registered by citizens abroad and transcribed back to the Italian home *comune*), consular registration rolls (*registri dei nazionali* / *matricole consolari*), passport issuances, military conscription medical visits abroad, repatriation dossiers, and estate/succession files (*successioni*).
 - **Access:** Historical records transferred to the *Archivio Storico Diplomatico* (Rome) or held locally by consulates; consulted via formal research inquiries or on-site consultation (and indirectly via *Parte II* transcriptions in the ancestor's Italian home *comune* civil registers!).
 - **Caveats:** Coverage varies sharply by post and period (some consular archives suffered war loss or weedings). Always check the Italian home *comune*'s *Parte II* civil registers first—acts registered at an Italian consulate in Buenos Aires, New York, or São Paulo were legally transmitted back to the home *comune* for transcription.
+
+## Germany — Arolsen Archives
+
+- **URL:** `https://collections.arolsen-archives.org`
+- **Holdings:** Documents on victims of Nazi persecution, forced labourers, and prisoners of war, including Italian Military Internees (IMI): registration cards, camp lists, and post-war tracing files.
+- **Access:** Free online search; the user must accept the terms of use—ask for the user's consent before accepting them on their behalf.
+- **Caveats:** Cards are mostly in German; Italian names appear in German or phonetic forms (e.g. *Vinzenz* for Vincenzo); search variants and birth date rather than exact spelling.
+
+## Italy — WWII Internees (IMI) and Returnee Sources
+
+- **Teca digitale ACS** (Archivio Centrale dello Stato): 1945 lists of returnees (*reduci*) by province, **image-only** printed lists—no name search. Read with OCR or page by page (see [transcription.md](transcription.md) on printed lists) and record which pages were covered.
+- **ANRP — LeBI and Albo IMI Caduti:** Online databases of Italian military internees and of internees who died in captivity; derivative—verify against original cards (e.g. Arolsen) where possible.
+- **Archivio di Stato di Bolzano:** Lists of the repatriation assistance centre (*Centro assistenza rimpatriati*) through which many returnees passed in 1945.
+- **Caveats:** The same person can appear more than once (different centres or lists); treat duplicates as one person only after matching birth date and place.
+
+## Finding Aids — Surname Distribution and Volunteer Transcriptions
+
+- **Surname-distribution sites** (e.g. *Cognomix*): map where a surname is concentrated today to **prioritise which *comuni*** to search first; never evidence of origin.
+- **Volunteer transcription sites and blogs** (local act abstracts, index transcriptions): excellent **finding aids** for act numbers and years, but derivative—cite them with `"citing"` and verify each act on the original image before upgrading to `document`.
 
 ## Global — Geneanet and Online Family Trees
 

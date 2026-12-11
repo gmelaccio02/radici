@@ -27,5 +27,8 @@
   "margherita": ["Margherita", "Marguerite", "Margarita", "Margaret", "Margarete", "Margarida"],
   "giacinta": ["Giacinta", "Hyacinthe", "Jacinta", "Hyacintha", "Hyacinth"],
   "antonia": ["Antonia", "Antoinette", "Antonieta", "Antónia"],
-  "antonietta": ["Antonietta", "Antoinette", "Antonieta", "Antonia"]
+  "antonietta": ["Antonietta", "Antoinette", "Antonieta", "Antonia"],
+  "vincenzo": ["Vincenzo", "Vincent", "Vicente", "Vincentius", "Vinzenz", "Vinzens"],
+  "giulio": ["Giulio", "Jules", "Julio", "Julius"],
+  "rosaria": ["Rosaria", "Rosario", "Rose", "Rosina"]
 }

@@ -170,6 +170,26 @@
       "conditions": {
         "always": true
       }
+    },
+    {
+      "topic": "autonomy",
+      "priority": 17,
+      "key": "intake.q.autonomy",
+      "question": "Should I ask you before each step, or go ahead and update you at milestones?",
+      "why": "Sets how often the agent stops for confirmation; decisions that change the plan or involve living people still need approval.",
+      "conditions": {
+        "always": true
+      }
+    },
+    {
+      "topic": "prior_context",
+      "priority": 18,
+      "key": "intake.q.prior_context",
+      "question": "Should I use only what you tell me here, or may I also use memory and earlier conversations?",
+      "why": "Facts from other sessions are used only with consent and recorded as provenance: user.",
+      "conditions": {
+        "always": true
+      }
     }
   ]
 }

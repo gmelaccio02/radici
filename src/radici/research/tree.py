@@ -294,8 +294,11 @@ def build_subset_workspace(ws: Workspace, sel: TreeSelection, out_dir: Path) -> 
     )
 
 
-def render_tree_text(ws: Workspace, sel: TreeSelection) -> str:
-    """Render an ASCII tree for ancestors and descendants of ``sel.root_id``."""
+def render_tree_text(ws: Workspace, sel: TreeSelection, sosa: dict[str, list[int]] | None = None) -> str:
+    """Render an ASCII tree for ancestors and descendants of ``sel.root_id``.
+
+    With ``sosa`` (person id -> Sosa numbers), ancestor lines are prefixed with ``#n``.
+    """
     people_by_id = ws.person_by_id()
     lines: list[str] = []
 
@@ -320,8 +323,9 @@ def render_tree_text(ws: Workspace, sel: TreeSelection) -> str:
             next_prefix = prefix + ("    " if is_last else "|   ")
             par = people_by_id[par_id]
             p_status = sel.person_status.get(par_id, STATUS_FROM_TREE)
+            num = f"#{'/'.join(str(n) for n in sosa[par_id])} " if sosa and par_id in sosa else ""
             lines.append(
-                f"{prefix}{branch}^ {par_id} {_person_label(par, ws)} [person: {p_status}, link: {rel_lbl}]"
+                f"{prefix}{branch}^ {num}{par_id} {_person_label(par, ws)} [person: {p_status}, link: {rel_lbl}]"
             )
             if par_id not in seen:
                 _walk_anc(par_id, next_prefix, depth + 1, seen | {par_id})
@@ -549,7 +553,12 @@ def _cmd_tree(args: argparse.Namespace) -> int:
         did_output = True
 
     if args.text or not did_output:
-        print(render_tree_text(ws, sel))
+        sosa = None
+        if args.sosa:
+            from .kinship import sosa_by_person
+
+            sosa = sosa_by_person(ws, args.root, proven_only=args.proven_only)
+        print(render_tree_text(ws, sel, sosa))
 
     return 0
 
@@ -567,4 +576,5 @@ def register_research(sub: argparse._SubParsersAction[argparse.ArgumentParser]) 
     p.add_argument("--gedcom", help="export subset to a GEDCOM 7.0 file")
     p.add_argument("--html", help="render self-contained HTML tree")
     p.add_argument("--text", action="store_true", help="print ASCII tree to stdout")
+    p.add_argument("--sosa", action="store_true", help="prefix ancestors with Sosa/Ahnentafel numbers in text output")
     p.set_defaults(func=_cmd_tree)

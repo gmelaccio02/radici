@@ -10,7 +10,7 @@ Toolkit open source e Agent Skill per la ricerca genealogica con agenti AI, orie
 
 - **Pianifica prima di cercare.** Una breve intervista adattiva (`radici research intake`) chiede cosa sai già — nomi, date approssimative, luoghi, documenti di casa, racconti di famiglia — salta ciò che conosce già e trasforma le risposte in un piano di ricerca con i tipi di atti da consultare per primi.
 - **Cerca negli archivi.**
-  - *Portale Antenati*: scarica i registri e cerca nell'indice dei nomi (`radici fetch`, `radici names`).
+  - *Portale Antenati*: scarica i registri e cerca nell'indice dei nomi (`radici fetch`, `radici names`), ed elenca tutti i registri di un comune e di un anno, compresi indici separati e decennali (`radici antenati registers`), anche tramite un browser dedicato quando le richieste dirette sono bloccate (`--browser`).
   - *Qualsiasi archivio IIIF nel mondo*: scarica a partire dal link del manifest (`radici fetch`).
   - *FamilySearch*, con il tuo browser e il tuo account: atti indicizzati, ricerca a testo pieno negli atti non indicizzati, film digitali, immagini a piena risoluzione, persone del Family Tree con le loro fonti, antenati e discendenti (`radici fs …`).
 - **Scarica gli originali alla massima risoluzione** — la qualità più alta che l'archivio mette a disposizione — con i metadati d'archivio e i link permanenti; i download riprendono da dove si erano fermati e possono produrre anche un PDF.
@@ -110,12 +110,17 @@ radici research export-gedcom mia-ricerca -o mia-ricerca/albero.ged
 - `radici cite <register> --page N [--record 31] [--style short]` — Stampa la citazione archivistica.
 - `radici fs login|status|search|fulltext|film|image|person|tree` — Interroga FamilySearch tramite una finestra Chrome dedicata con profilo separato in cui accedi personalmente (`fs film` scorre un intero film partendo dal numero DGS o da una sua immagine e scarica l'intervallo richiesto; `fs person` mostra fatti e fonti collegate; `fs tree --import DIR` importa l'albero come indizi).
 - `radici fs-links --surname S [--given G] [--place P] [--birth-place B] [--from Y --to Y] [--collection ID] [--fulltext "..."] [--variants]` — Alternativa con soli URL di ricerca FamilySearch (`--birth-place` separato da `--place`).
+- `radici antenati registers --place P [--year Y] [--type T] [--browser]` — Elenca tutti i registri del Portale Antenati di un comune e anno, indici compresi.
+- `radici ocr <register>` e `radici find-name <register> <cognome> [--variants]` — OCR di elenchi a stampa con tesseract e ricerca approssimata del cognome, con le pagine da verificare a vista.
+- `radici research summary|find|coverage|verify|relationship|ancestors <dir> ...` — Riprendere una ricerca (provato e ipotesi), cercare nel dossier, copertura delle ricerche, atti verificati sull'originale, parentela e grado civile, antenati con numerazione Sosa.
 - `radici date <testo> [--to republican|gregorian]` — Converte date tra calendario repubblicano francese (an I–XIV) e gregoriano.
 - `radici research init|intake|check|log|timeline|report|import-gedcom|tree|duplicates|merge|export-gedcom` — Gestisce workspace `radici/research/1`: colloquio iniziale e piano approvato, import GEDCOM 5.5.1/7.0 come indizi, rilevamento/unione duplicati, ricostruzione alberi su richiesta, piste scartate, dossier HTML ed export GEDCOM 7.0 (persone viventi escluse).
 
 **Profili inclusi (9):** `civil-birth-fr-napoleonic`, `civil-death-fr-napoleonic`, `civil-death-generic`, `civil-marriage-fr-napoleonic`, `generic`, `military-conscription-it`, `parish-baptism-es`, `parish-latin-catholic`, `passenger-list`.
 
 ## Uso con agenti AI (Agent Skill)
+
+Dove non si possono installare pacchetti (per esempio una chat con sandbox), `python scripts/build_skill_zip.py` crea `dist/radici-skill.zip` con il CLI incluso, da avviare con `PYTHONPATH=<cartella-skill>/vendor python3 -m radici`. Se la verifica TLS di un archivio fallisce perché il Python non ha il certificato radice, installa l'extra facoltativo `radici[truststore]`.
 
 La cartella [`skills/radici/`](skills/radici/SKILL.md) contiene la skill e i riferimenti di metodo (Genealogical Proof Standard, citazioni, trascrizione, archivi, varianti di nomi). Collegala nella cartella delle skill di Claude Code, Codex o Gemini CLI.
 

@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import ssl
 import tempfile
 import time
 import urllib.error
@@ -39,6 +40,22 @@ def _validate_url(url: str) -> None:
     scheme = urllib.parse.urlsplit(url).scheme.lower()
     if scheme not in _ALLOWED_SCHEMES:
         raise HttpError(url, None, f"unsupported URL scheme: {scheme or '(empty)'}")
+
+
+_TLS_HINT = (
+    "TLS certificate verification failed. The CA bundle of this Python may lack the archive's root "
+    "certificate: install the optional extra `pip install 'radici[truststore]'` to use the operating "
+    "system's trust store, or point SSL_CERT_FILE to an up-to-date CA bundle."
+)
+
+
+def _ssl_context() -> ssl.SSLContext:
+    """Return a verifying TLS context, preferring the OS trust store when `truststore` is installed."""
+    try:
+        import truststore
+    except ImportError:
+        return ssl.create_default_context()
+    return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
 
 
 class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -91,7 +108,9 @@ class Client:
         self.cache_dir = Path(cache_dir) if cache_dir else None
         self.max_bytes = max_bytes
         self._last: dict[str, float] = {}
-        self._opener = urllib.request.build_opener(_SafeRedirectHandler())
+        self._opener = urllib.request.build_opener(
+            _SafeRedirectHandler(), urllib.request.HTTPSHandler(context=_ssl_context())
+        )
 
     def _wait(self, url: str) -> None:
         host = urllib.parse.urlsplit(url).netloc
@@ -129,6 +148,8 @@ class Client:
                 if e.code not in (429, 500, 502, 503, 504):
                     break
             except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+                if isinstance(getattr(e, "reason", None), ssl.SSLCertVerificationError):
+                    raise HttpError(url, None, f"{e.reason}. {_TLS_HINT}") from e
                 last_error = e
             if attempt + 1 < self.retries:
                 time.sleep(2 * (attempt + 1))

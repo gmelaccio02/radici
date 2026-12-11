@@ -4,6 +4,21 @@ All notable changes to `radici` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-11
+
+Lessons from real research sessions: index registers missed, readings not re-checked, findings forgotten between sessions, coverage not recorded, kinship computed by hand.
+
+### Added
+- `radici antenati registers` — list every Portale Antenati register of a place and year (volumes, parts, separate and decennial indexes), with a one-year look-back because the portal filters on the first year of multi-year registers; `--count-images`, `--archive`, `--type`, `--json`.
+- `radici antenati browser` and `--browser` for `radici fetch` / `antenati registers` — run requests inside a dedicated Chrome profile when direct requests are blocked.
+- `radici ocr` (tesseract) and `radici find-name` — OCR printed lists and search surnames fuzzily, with pages to verify by eye and pages without OCR.
+- `radici research summary`, `find`, `coverage`, `verify`, `relationship` (common ancestors, cousin degree, Italian civil and canonical degree, `--html` diagram), `ancestors` (`--sosa`, `--furthest`, `--missing-parents`); `research tree --text --sosa`.
+- `research log` coverage fields (`--coverage`, `--images`, `--completeness`, `--quality`); optional `verified_on_original` on sources and assertions; `research check` reports records identified vs verified on the original.
+- Four transcription profiles: `civil-birth-it-kingdom`, `civil-marriage-two-sicilies`, `register-index-it`, `printed-list` (13 in total).
+- `scripts/build_skill_zip.py` — self-contained skill bundle with the CLI vendored, for environments where packages cannot be installed.
+- Optional extra `truststore` (system trust store) and a clear TLS error hint.
+- Skill: golden rules on missing indexes, re-reading before recording a conflict, age tolerance, re-reading the dossier, never linking acts by name alone; "If the radici CLI is not available"; parents' marriage search strategy; Portale Antenati index anatomy; Arolsen Archives, IMI sources, surname-distribution sites, volunteer transcriptions, browse-only FamilySearch collections, US migration records; Americanized and German name forms; intake questions on autonomy and prior context.
+
 ## [0.3.1] - 2026-12-09
 
 ### Security

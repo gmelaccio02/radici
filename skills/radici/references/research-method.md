@@ -98,6 +98,24 @@ Structure complex investigations—especially cross-border migration chains—in
    - A **naturalization petition, consular registration, or passport dossier** giving exact village of origin and arrival ship.
 4. **Log every search—including negative results and discarded leads:** Record date, repository, collection, query terms, year coverage, known gaps, and the explicit reason any homonym was ruled out.
 
+### Search Strategy for the Parents' Marriage
+
+The parents' marriage act usually names both sets of grandparents, so search it **before** anything else in a generation:
+
+1. **Start from the year before the first known child's birth** and go **backwards year by year, never skipping a year.**
+2. **Stop** when the bride would have been about 16 (or the groom implausibly young); widen to neighbouring *comuni* only after that range is exhausted.
+3. **Unindexed or missing-index year = browse act by act**, never skip it (see the Golden Rule on declaring an index missing).
+4. **Order of work for each year:** index entry → act → marriage supplements (*allegati*, *processetti*), which often carry the spouses' birth extracts and the parents' death acts.
+5. **Log each year examined** (positive or negative) with its coverage, so the range is provably complete.
+
+*Invented example:* the first known child of Giovanni Rossi and Maria Bianchi was born in 1868 in a *comune* in Apulia; Maria declared age 24 then. Search marriages 1867, 1866, 1865 … down to about 1860 (Maria aged ~16), one year at a time, browsing 1863 act by act because its index volume is not digitised.
+
+### Two Readings That Disagree, and Same-Name Acts
+
+- **Re-read before recording a conflict.** If a death act calls the father "Giulio" and the birth act "Tullio", re-open both originals at higher zoom: most such "conflicts" are first-reading errors.
+- **Declared ages drift.** A man aged 30 at marriage and "45" at death nine years later is within the normal ±5–10 year tolerance of oral declarations.
+- **Name alone never links acts.** Finding a "Giovanni Rossi" marrying in 1861 does not make him a third marriage of *our* Giovanni Rossi; without parents, age, spouse or residence agreeing, record it as an unlinked homonym and log why.
+
 ## 9. Recording Everything with `radici research`
 
 Track the entire investigation in a structured, git-friendly `radici/research/1` workspace (full JSON contracts in `docs/formats.md`):

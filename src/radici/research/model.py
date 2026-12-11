@@ -22,6 +22,13 @@ _FIRST_ISO_RE = re.compile(r"(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?")
 _ID_NUM_RE = re.compile(r"^([A-Z]+)(\d+)$")
 
 
+def _opt_bool(value: Any) -> bool | None:
+    """Return a bool for JSON booleans, None when the key is absent or null."""
+    if value is None:
+        return None
+    return bool(value)
+
+
 @dataclass
 class Origin:
     system: str
@@ -193,6 +200,7 @@ class Source:
     accessed: str = ""
     provenance: str = ""
     origin: Origin | None = None
+    verified_on_original: bool | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Source:
@@ -210,6 +218,7 @@ class Source:
             accessed=str(data.get("accessed", "")),
             provenance=str(data.get("provenance", "")),
             origin=Origin.from_dict(raw_origin) if isinstance(raw_origin, dict) else None,
+            verified_on_original=_opt_bool(data.get("verified_on_original")),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -236,6 +245,8 @@ class Source:
             out["provenance"] = self.provenance
         if self.origin is not None:
             out["origin"] = self.origin.to_dict()
+        if self.verified_on_original is not None:
+            out["verified_on_original"] = self.verified_on_original
         return out
 
 
@@ -250,6 +261,7 @@ class Assertion:
     field: str = ""
     value: str = ""
     notes: str = ""
+    verified_on_original: bool | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Assertion:
@@ -263,6 +275,7 @@ class Assertion:
             information=str(data.get("information", "undetermined")),
             evidence=str(data.get("evidence", "indirect")),
             notes=str(data.get("notes", "")),
+            verified_on_original=_opt_bool(data.get("verified_on_original")),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -281,6 +294,8 @@ class Assertion:
             out["value"] = self.value
         if self.notes:
             out["notes"] = self.notes
+        if self.verified_on_original is not None:
+            out["verified_on_original"] = self.verified_on_original
         return out
 
 
@@ -457,6 +472,10 @@ class LogEntry:
     reason: str = ""
     sources: list[str] = field(default_factory=list)
     next_step: str = ""
+    coverage: str = ""
+    images: str = ""
+    completeness: str = ""
+    quality: str = ""
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> LogEntry:
@@ -472,6 +491,10 @@ class LogEntry:
             reason=str(data.get("reason", "")),
             sources=list(data.get("sources", [])),
             next_step=str(data.get("next_step", "")),
+            coverage=str(data.get("coverage", "")),
+            images=str(data.get("images", "")),
+            completeness=str(data.get("completeness", "")),
+            quality=str(data.get("quality", "")),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -494,6 +517,10 @@ class LogEntry:
             out["sources"] = list(self.sources)
         if self.next_step:
             out["next_step"] = self.next_step
+        for key in ("coverage", "images", "completeness", "quality"):
+            value = getattr(self, key)
+            if value:
+                out[key] = value
         return out
 
 

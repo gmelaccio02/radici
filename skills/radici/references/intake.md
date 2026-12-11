@@ -52,3 +52,14 @@ The intake phase exists to:
 - **Agent (detects post-1925 birth, `--next` triggers `living_people`):** "Because Giulia Bianchi was born in 1950, she and her children are likely living. What is your relationship to them, and are there privacy restrictions on storing or exporting their data?"
 - **User:** "She is my aunt; please keep all living persons private and do not export them."
 - **Agent (summary + `--plan`):** Adds a privacy warning (`living=true` in `people.json`, excluded from `export-gedcom` and public reports), proposes checking only authorized family/public civil extracts in Milan, and asks for approval before any lookup.
+
+---
+
+## 4. Working Agreement and Fallback Plan
+
+Two questions settle how the research will run; ask them before `--plan` (topics `autonomy` and `prior_context`):
+
+- **Autonomy:** "Should I ask you at every step, or proceed and update you at milestones?" Record the answer and respect it—still stop for decisions that change the plan or touch living people.
+- **Prior context:** "Should I use only what you tell me here, or may I also use memory and earlier conversations?" Never import facts from other sessions without this consent; when allowed, cite them as `provenance: user`.
+
+Every plan should also state a **fallback for each main step**: what to try if the primary path fails (e.g. index missing → browse act by act; civil register lost → parish register or tribunal copy; name search empty → browse-only collection; download blocked → browser viewer).

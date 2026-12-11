@@ -88,7 +88,8 @@
         "repository": { "type": "string" },
         "accessed": { "type": "string" },
         "provenance": { "$ref": "#/$defs/provenance" },
-        "origin": { "$ref": "#/$defs/origin" }
+        "origin": { "$ref": "#/$defs/origin" },
+        "verified_on_original": { "type": "boolean" }
       }
     },
     "assertion": {
@@ -104,7 +105,8 @@
         "value": { "type": "string" },
         "information": { "enum": ["primary", "secondary", "undetermined"] },
         "evidence": { "enum": ["direct", "indirect", "negative"] },
-        "notes": { "type": "string" }
+        "notes": { "type": "string" },
+        "verified_on_original": { "type": "boolean" }
       }
     },
     "event_person": {
@@ -177,7 +179,11 @@
           "type": "array",
           "items": { "type": "string", "pattern": "^S[1-9][0-9]*$" }
         },
-        "next_step": { "type": "string" }
+        "next_step": { "type": "string" },
+        "coverage": { "type": "string" },
+        "images": { "type": "string", "pattern": "^[0-9]+(-[0-9]+)?$" },
+        "completeness": { "enum": ["full", "partial", "none"] },
+        "quality": { "enum": ["good", "faded", "illegible"] }
       }
     },
     "people_file": {

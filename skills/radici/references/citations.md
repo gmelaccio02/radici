@@ -111,7 +111,8 @@ Always describe **what you actually examined first**, then identify the underlyi
 ## 4. Citation Hygiene Checklist
 
 - **Never collapse layers:** Keep the original archival reference clearly separated from the digital provider or derivative database.
-- **Image number vs. folio/page number:** Always distinguish the 1-based scan position (`image 10 of 68`) from the handwritten/printed folio (`fol. 114v`, `p. 9, right`).
+- **Image number vs. folio/page number:** Always distinguish the 1-based scan position (`image 10 of 68`) from the handwritten/printed folio (`fol. 114v`, `p. 9, right`). In digitised printed lists and PDFs, "page N" in your notes means **position N in the file**, not the printed page number—state which one you cite.
+- **Cite finding aids honestly:** When a volunteer transcription, blog or index led you to an act, cite it as a derivative (`"citing …"`) and record whether the act was **verified on the original** (e.g. *"verified on original image 42, 2026-12-01"*) or not yet.
 - **Flag index-only leads:** Any assertion based solely on an index or database without examining the scan must carry an explicit caveat (*"index entry only; original image not yet examined"*) and be classified as a **derivative source** in `sources.json`.
 - **Prefer persistent identifiers:** Preserve ARK permalinks (`ark:/...`), FHL/DGS microfilm numbers, and NARA roll/publication numbers over ephemeral viewer URLs.
 - **Record the access date:** Online portals periodically re-index, split image groups, or change viewer endpoints.

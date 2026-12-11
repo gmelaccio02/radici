@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -22,6 +23,8 @@ from .model import (
     validate_workspace,
 )
 from .report import render_research_report
+
+_IMAGES_RE = re.compile(r"^[0-9]+(-[0-9]+)?$")
 
 _WORKSPACE_README = """# Research Workspace (`radici/research/1`)
 
@@ -88,6 +91,10 @@ def _cmd_check(args: argparse.Namespace) -> int:
         f"OK: {len(ws.people)} people, {len(ws.sources)} sources, {len(ws.assertions)} assertions, "
         f"{len(ws.events)} events, {len(ws.hypotheses)} hypotheses, {len(ws.log)} log entries"
     )
+    from .workspace_tools import format_verification, verification_status
+
+    for line in format_verification(verification_status(ws)):
+        print(line)
     return 0
 
 
@@ -106,6 +113,15 @@ def _cmd_log(args: argparse.Namespace) -> int:
     if args.result == "discarded" and not (args.reason or "").strip():
         print("ERROR: --reason is required when --result is 'discarded'", file=sys.stderr)
         return 1
+    images = (args.images or "").replace(" ", "")
+    if images and not _IMAGES_RE.match(images):
+        print("ERROR: --images must be a number or a range like 1-40", file=sys.stderr)
+        return 1
+    if images and "-" in images:
+        first, last = (int(x) for x in images.split("-"))
+        if last < first:
+            print("ERROR: --images range must go from low to high (e.g. 1-40)", file=sys.stderr)
+            return 1
     entry = LogEntry(
         id=ws.next_id("L"),
         date=date.today().isoformat(),
@@ -118,6 +134,10 @@ def _cmd_log(args: argparse.Namespace) -> int:
         reason=args.reason or "",
         sources=_split_csv(args.sources),
         next_step=args.next_step or "",
+        coverage=args.coverage or "",
+        images=images,
+        completeness=args.completeness or "",
+        quality=args.quality or "",
     )
     ws.log.append(entry)
     ws.research.updated = date.today().isoformat()
@@ -234,6 +254,10 @@ def register(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) ->
     p_log.add_argument("--terms")
     p_log.add_argument("--sources", help="comma-separated source IDs (e.g. S1,S2)")
     p_log.add_argument("--next-step", dest="next_step")
+    p_log.add_argument("--coverage", help='free text on what was examined, e.g. "images 1-40 full; 41-60 top half only"')
+    p_log.add_argument("--images", help="image range examined, e.g. 1-40")
+    p_log.add_argument("--completeness", choices=["full", "partial", "none"], help="how completely the range was read")
+    p_log.add_argument("--quality", choices=["good", "faded", "illegible"], help="legibility of the images")
     p_log.set_defaults(func=_cmd_log)
 
     p_timeline = sub.add_parser("timeline", help="print chronological events for a person")
@@ -248,9 +272,9 @@ def register(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) ->
     p_report.set_defaults(func=_cmd_report)
 
     # v0.3 extensions: each module adds its own research sub-commands
-    from . import gedcom_import, intake, merge, tree
+    from . import gedcom_import, intake, kinship, merge, tree, workspace_tools
 
-    for module in (intake, gedcom_import, merge, tree):
+    for module in (intake, gedcom_import, merge, tree, kinship, workspace_tools):
         module.register_research(sub)
 
     p_ged = sub.add_parser("export-gedcom", help="export workspace to GEDCOM 7.0")

@@ -134,3 +134,46 @@ updates instead of duplicating.
 - `radici research tree DIR --root P1 [--ancestors N] [--descendants N] [--line paternal|maternal] [--proven-only] [-o OUTDIR | --gedcom FILE | --html FILE | --text]` — rebuild a tree on request (ASCII text, self-contained HTML, GEDCOM 7.0, or new workspace), with every person and link labelled proven / from tree / conflict.
 - `radici research duplicates DIR` / `radici research merge DIR KEEP_ID DROP_ID` — list likely duplicate persons after an import and merge confirmed duplicates while preserving assertions, events, and relationships.
 - `radici fs [--port PORT] [--delay S] <subcommand>` — query FamilySearch through the user's own logged-in dedicated Chrome profile session: `fs login`, `fs status`, `fs search`, `fs fulltext`, `fs film`, `fs image`, `fs person`, `fs tree PID [--generations N] [--descendants N] [--import DIR]`. `radici fs-links` remains available as a URL-only alternative.
+
+## v0.4 additions: resuming sessions, coverage, kinship, verification
+
+All new fields are optional: workspaces written by earlier versions load and pass `research check` unchanged.
+
+### New optional fields
+- **log entry**: `coverage?` (free text, e.g. `"images 1-40 full; 41-60 top half only"`), `images?` (`"40"` or `"1-40"`),
+  `completeness?: full|partial|none`, `quality?: good|faded|illegible`.
+- **source** and **assertion**: `verified_on_original?: bool`, true when the claim was read on the original image
+  (not only on an index, transcription or tree). An assertion without its own flag inherits the flag of its source;
+  an explicit `false` on the assertion overrides the source.
+
+### Commands (v0.4)
+- `radici research log DIR ... [--coverage TEXT] [--images A-B] [--completeness full|partial|none] [--quality good|faded|illegible]`
+- `radici research coverage DIR [--json]` — what was examined per repository / collection, with result, images,
+  completeness and quality; entries with partial/none completeness, faded/illegible images, partial or discarded
+  results, or no coverage recorded are marked `!` and listed under "To revisit".
+- `radici research find DIR "TEXT" [--json]` — case- and accent-insensitive search (every word must match) across
+  persons (names, alternative names, as written, notes), events, assertions, sources, hypotheses, relationship notes,
+  log entries (query, terms, reason, coverage, next step) and research.json. Living persons are matched but shown
+  as "Living person" without their text.
+- `radici research summary DIR [--last N] [--json]` — read at the start of every resumed session: proven claims
+  (assertions whose source has `document` or no provenance, hypotheses with status `proven`), proven links,
+  hypotheses (assertions from tree/user/mixed sources, open or supported hypotheses), unproven links, open plan
+  steps from `intake.json` and `next_step` values from the log, search counts by result, negative searches by
+  repository, the last N log entries (default 5) and the verification status.
+- `radici research verify DIR ID [ID ...] [--undo]` — set (or clear) `verified_on_original` on assertions (`A1`)
+  or sources (`S1`). `research check` and `research summary` print "N records identified, M verified on original"
+  and list the assertions still to verify with their basis (derivative source, tree, original not yet checked).
+- `radici research relationship DIR P1 P2 [--proven-only] [--json] [--html FILE]` — closest common ancestor
+  couple(s) (MRCA) over the same parent-child links as `research tree`, path generation by generation from each
+  side, English relationship name (sibling, uncle/aunt, nephew/niece, Nth cousin K times removed, direct ancestor
+  or descendant; `half-` when only one parent is shared and both other parents are known, a note when the other
+  parent is unknown), Italian civil-law degree (art. 76 c.c.: generations up to and down from the common ancestor,
+  ancestor excluded; note beyond the 6th degree, art. 77) and canonical degree (longer line). Several groups of
+  common ancestors (e.g. double cousins, pedigree collapse) are all listed, closest first. `--html` writes a
+  self-contained two-column diagram (no external assets, all text escaped).
+- `radici research ancestors DIR P1 [--sosa] [--furthest] [--missing-parents] [--proven-only] [--json]` —
+  Sosa/Ahnentafel numbering (root 1, father 2n, mother 2n+1; generation = bit length, root = 1). A parent of
+  unknown sex fills the free slot (with a note); pedigree collapse gives a person several numbers. Default output
+  is grouped by generation; `--sosa` prints a flat list by number; `--furthest` reports the deepest generation and
+  the three earliest-born ancestors (`~` = approximate date); `--missing-parents` lists blocked lines.
+- `radici research tree DIR --root P1 --text --sosa` — prefixes ancestor lines with their Sosa number(s) (`#4`).

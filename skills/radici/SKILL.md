@@ -13,6 +13,7 @@ Use `radici <command> ...` if installed, or `uvx --from git+https://github.com/g
 
 ## Core Workflow (Intake to Research Dossier)
 
+0. **Resuming a research?** Read the workspace first: `radici research summary <dir>` (proven vs hypotheses, last searches, next steps) and `radici research find <dir> "<name or place>"` before answering what is already known or not found.
 1. **Always start with the intake interview ("grill me")** — never search blindly:
    - Initialize the workspace and run the adaptive interview in the user's language, **one question at a time** (see [references/intake.md](references/intake.md)):
      ```bash
@@ -44,7 +45,10 @@ Use `radici <command> ...` if installed, or `uvx --from git+https://github.com/g
      ```
      URL-only alternative: `radici fs-links --surname S [--given G] [--place P] [--birth-place B] [--from Y --to Y] [--variants]`.
    - **Portale Antenati** name index: `radici names <surname> [--place P] -o out.json [--no-details]`
+   - **Portale Antenati** register list for a place and year (all volumes, parts, separate and decennial indexes — check it before concluding that an index is missing): `radici antenati registers --place P --year Y [--type nati|matrimoni|morti] [--archive A] [--count-images] [--browser]`; if Cloudflare blocks direct requests, open the dedicated browser with `radici antenati browser` and add `--browser` (also to `radici fetch`).
    - Log every search: `radici research log <dir> --repository R --query Q --result positive|negative|partial|discarded [--reason "..."]`
+     Record what was actually examined: `--coverage "images 1-40 full; 41-60 top half" [--images A-B] [--completeness full|partial|none] [--quality good|faded|illegible]`; review it with `radici research coverage <dir>`.
+   - **Printed or typed lists** (hundreds of pages, no index): `radici ocr <register> [--lang ita] [--pages A-B] [--jobs N]` (needs `tesseract`), then `radici find-name <register> <surname> [--given G] [--variants] [--max-distance 2]`; check every hit and every page without OCR by eye.
 4. **Fetch and tile the register** (`--delay` optional, default `0`):
    ```bash
    radici fetch <url|manifest|file> -o <register> [--pdf] [--first N --last M] [--delay S]
@@ -54,7 +58,7 @@ Use `radici <command> ...` if installed, or `uvx --from git+https://github.com/g
    ```bash
    radici transcribe prepare <register> --profile <NAME> [--lang it] [--batches N] [--overlap 1]
    ```
-   9 profiles: `civil-birth-fr-napoleonic`, `civil-death-fr-napoleonic`, `civil-death-generic`, `civil-marriage-fr-napoleonic`, `generic`, `military-conscription-it`, `parish-baptism-es`, `parish-latin-catholic`, `passenger-list`.
+   13 profiles: `civil-birth-fr-napoleonic`, `civil-birth-it-kingdom`, `civil-death-fr-napoleonic`, `civil-death-generic`, `civil-marriage-fr-napoleonic`, `civil-marriage-two-sicilies`, `generic`, `military-conscription-it`, `parish-baptism-es`, `parish-latin-catholic`, `passenger-list`, `printed-list`, `register-index-it`.
 6. **Read, zoom, transcribe, and convert dates**:
    - Follow `<register>/TASK.md`; read `tiles/`, and crop hard words/signatures with `radici zoom <register> --page N --box x0,y0,x1,y1 [--fraction] [--scale 2]`.
    - Convert French Republican dates (an I–XIV) with `radici date "<text>" [--to republican|gregorian]`.
@@ -70,7 +74,10 @@ Use `radici <command> ...` if installed, or `uvx --from git+https://github.com/g
    radici research tree <dir> --root P1 [--ancestors N] [--descendants N] [--line paternal|maternal] [--proven-only] [--text | --html tree.html | --gedcom sub.ged | -o <new_dir>]
    radici report <register> [-o report.html]
    radici cite <register> --page N [--record 31] [--style short]
-   radici research check <dir> && radici research timeline <dir> P1
+   radici research check <dir> && radici research timeline <dir> P1   # check also prints records identified vs verified on the original
+   radici research verify <dir> A1 S2 [--undo]          # mark assertions/sources as read on the original image
+   radici research relationship <dir> P1 P2 [--proven-only] [--html kin.html]   # common ancestors, cousin degree, Italian civil degree
+   radici research ancestors <dir> P1 [--sosa] [--furthest] [--missing-parents]
    radici research report <dir> -o dossier.html && radici research export-gedcom <dir> -o tree.ged
    ```
 
@@ -82,7 +89,21 @@ Use `radici <command> ...` if installed, or `uvx --from git+https://github.com/g
 - **Mark every uncertainty explicitly.** Use `word[?]`, `[…]`, `[covered]`, and each block's `uncertain` array.
 - **Trees are leads, never proof.** Keep imported data as `provenance: tree` until verified against an original record.
 - **Record every conclusion in `research` with its source** and always log discarded leads with `--reason`.
+- **Never declare an index or register missing** until you have seen every opening and closing image of every volume for that year *and* the full list of registers for that year (separate index volumes, decennial indexes). Sampling a few images is not coverage.
+- **Re-read before you reconcile.** A discrepancy between two acts is first checked by re-reading the original at higher zoom (`radici zoom --scale 2`); only then is it recorded as a conflict.
+- **Ages and parents' names are declared orally.** An age gap of ±5–10 years between acts is normal tolerance, not a contradiction.
+- **Re-read the dossier before answering "not found".** Check `research.json`, the log and earlier findings in the conversation first; never contradict a result already obtained.
+- **Never link two acts by name alone.** A match needs at least one independent element (parents, spouse, age consistent with a date, residence, occupation, witnesses).
 - **Protect living people's privacy.** Record living people only when the user needs them to reach the ancestors and has a legitimate interest (their own family); keep them `living: true` (excluded from `export-gedcom` and shown as "Living person" in trees), never publish or share them, and never commit `images/`, `tiles/`, `zoom/`, or `*.pdf`.
+
+## If the radici CLI Is Not Available
+
+In sandboxes where `pip`/`uvx` downloads are blocked (e.g. claude.ai), apply the same method by hand:
+
+- If the skill bundle contains the `radici/` source, run it directly: `PYTHONPATH=<skill-dir>/vendor python3 -m radici <command> ...`.
+- Otherwise keep the research workspace as Markdown/JSON files that follow the same schema concepts: **people** (with `living` flag), **facts** with provenance (`user` / `tree` / `document`) and the source supporting them, **sources** (citation, original vs. derivative, verified or not), and a **log** of every search, including negative results, discarded leads with the reason, and the exact coverage examined (volumes, years, image ranges).
+- When image downloads are blocked (e.g. Cloudflare on Portale Antenati), read the registers in the archive's own web viewer in the browser and cite the image number shown there.
+- Intake, plan approval and all Golden Rules apply unchanged.
 
 ## Reference Guides
 

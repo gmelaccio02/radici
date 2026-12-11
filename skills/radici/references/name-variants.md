@@ -60,6 +60,9 @@ Historical scribes recorded names in the administrative language of the time and
   - *Giovanni Battista* / *Jean Baptiste* / *Juan Bautista* frequently drops the first element in adult life, appearing as *Battista*, *Bautista*, or *Batta*.
   - *Maria* / *Marie* / *José* often appear as secondary names for either sex and may be omitted later.
   - A child baptized with multiple names (e.g., *Joseph Antoine Marie*) may use only the second or third name (*Antonio*) in adult documents.
+- **Non-phonetic Americanizations:** Emigrants sometimes adopted an unrelated "equivalent" name in the US, e.g. *Michelina* → *Margaret*, *Rosaria* → *Rose* / *Rosina*. Treat these as Americanization clues (to be confirmed by age, parents, ship, or residence), not as true equivalents. German-language records render *Vincenzo* as *Vinzenz/Vinzens* and *Giulio* as *Julius*.
+- **Southern Italian naming custom:** The first son usually takes the paternal grandfather's name and the first daughter the paternal grandmother's; later children honour the maternal grandparents. Consequently **same-named cousins** often live in the same village at the same time—disambiguate by parents, never by name alone.
+- **Typical misreadings:** *Giulio/Tullio*, *Sabino/Fabio*, *Carmela/Carmina* in faded script, and linking-vowel swaps in compound surnames (*Santoro* vs. *Santaro*, *-o-* vs. *-a-*). Re-read at higher zoom before accepting a reading that breaks a link.
 - **False-cognate traps:** Do not equate *Giacomo* (*Jacobus*) with *Giacinto* (*Hyacinthus*), *Anna* with *Giovanna*, *Domenico* with *Donato*, *Elisabetta* with *Isabella* in Italy (though Spanish *Isabel* corresponds to *Elizabeth*), or *Luigi* (*Aloysius*) with a separate *Aloisio* without checking context.
 
 ## 3. Surname Deformation Patterns (Arrival & Cross-Border Records)

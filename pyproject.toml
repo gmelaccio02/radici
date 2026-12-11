@@ -27,6 +27,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.8"]
+truststore = ["truststore>=0.10"]
 
 [project.scripts]
 radici = "radici.cli:main"

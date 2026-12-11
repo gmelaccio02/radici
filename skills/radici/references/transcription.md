@@ -67,3 +67,13 @@ Never guess silently. An explicit `[?]` is always superior to a plausible halluc
   ```bash
   radici transcribe eval <register> --gold gold [--dir transcriptions] [--json]
   ```
+
+## 7. Printed Lists (OCR Workflow)
+
+For long printed or typed lists (e.g. returnee lists, published rolls) that are image-only:
+
+1. **OCR** the pages (ask the user before running OCR or sending images to an external service).
+2. **Search the OCR text with variants** of the target name (see [name-variants.md](name-variants.md)), including OCR confusions (`rn`/`m`, `li`/`h`, `c`/`e`).
+3. **Verify every hit by eye** on the page image; OCR text is never evidence by itself.
+4. **Declare coverage precisely:** pages fully read, pages partly legible, pages where OCR failed (and whether they were read by eye). Page numbers are positions in the file unless stated otherwise.
+5. **Expect duplicates within the same source** (the same person listed at two centres or in two sections); merge only after matching birth date and place.

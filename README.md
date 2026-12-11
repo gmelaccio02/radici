@@ -10,7 +10,7 @@ Evidence-first toolkit and Agent Skill for AI-assisted genealogy research: find,
 
 - **Plans before searching.** A short adaptive interview (`radici research intake`) asks what you already know — names, approximate dates, places, documents at home, family stories — skips what it already has, and turns the answers into a research plan with the record types worth checking first.
 - **Searches the archives.**
-  - *Portale Antenati*: download registers and search the name index (`radici fetch`, `radici names`).
+  - *Portale Antenati*: download registers and search the name index (`radici fetch`, `radici names`), and list every register of a place and year, separate and decennial indexes included (`radici antenati registers`), optionally through a dedicated browser session when direct requests are blocked (`--browser`).
   - *Any IIIF archive worldwide*: download from a manifest URL (`radici fetch`).
   - *FamilySearch*, through your own signed-in browser: indexed records, full-text search of unindexed records, digital films, full-resolution images, Family Tree persons with their sources, ancestors and descendants (`radici fs …`).
 - **Downloads originals at full resolution** — the highest quality the archive serves — with their archival metadata and persistent links; downloads resume where they stopped and can also produce a PDF.
@@ -149,24 +149,35 @@ If you prefer not to connect a browser session, `radici fs-links` remains availa
 | `radici cite <register> --page N [--record 31] [--style short]` | Print an Evidence Explained–style archival citation for a specific page and optional record number. |
 | `radici fs login\|status\|search\|fulltext\|film\|image\|person\|tree` | Query FamilySearch through a dedicated logged-in Chrome profile (`fs tree --import DIR` imports Family Tree leads into a workspace). |
 | `radici fs-links --surname S [--given G] [--place P] [--birth-place B] [--from Y --to Y] [--collection ID] [--fulltext "..."] [--variants]` | Generate FamilySearch search URLs (`--birth-place` separated from `--place`) as a URL-only alternative to `radici fs`. |
+| `radici antenati registers --place P [--year Y] [--type T] [--archive A] [--count-images] [--browser] [--json]` | List all Portale Antenati registers of a place and year (volumes, parts, separate and decennial indexes). |
+| `radici antenati browser [--port 9334]` | Open the dedicated Chrome profile used by `--browser` for the Portale Antenati. |
+| `radici ocr <register> [--lang ita] [--pages A-B] [--jobs N]` | OCR printed/typed pages with `tesseract`; failures recorded in `ocr/status.json`. |
+| `radici find-name <register> <surname> [--given G] [--variants] [--max-distance 2] [--json]` | Fuzzy surname search on OCR text; lists pages to verify by eye and pages without OCR. |
+| `radici research summary\|find\|coverage\|verify\|relationship\|ancestors <dir> ...` | Resume a research (what is proven, what is a hypothesis), search the workspace, review search coverage, mark records verified on the original, compute kinship and Italian civil degree, list ancestors with Sosa numbers. |
 | `radici date <text> [--to republican\|gregorian]` | Convert dates between the French Republican calendar (an I–XIV) and the Gregorian calendar. |
 | `radici research init\|intake\|check\|log\|timeline\|report\|import-gedcom\|tree\|duplicates\|merge\|export-gedcom` | Manage `radici/research/1` workspaces: pre-search intake interview and plan approval, GEDCOM 5.5.1/7.0 import as leads, duplicate detection/merge, on-demand tree rebuilding, negative/discarded logs, dossiers, and GEDCOM 7.0 export (excluding living persons). |
 
 ### Built-in transcription profiles
 
-All 9 profiles live in [src/radici/data/profiles/](src/radici/data/profiles/generic.md):
+All 13 profiles live in [src/radici/data/profiles/](src/radici/data/profiles/generic.md):
 
 - `civil-birth-fr-napoleonic` — French Napoleonic civil birth registers (1792–1814; France, Piedmont, annexed territories).
 - `civil-death-fr-napoleonic` — French Napoleonic civil death registers (1792–1814).
 - `civil-death-generic` — Generic civil death registers (19th–20th century, any language).
 - `civil-marriage-fr-napoleonic` — French Napoleonic civil marriage registers (1792–1814).
 - `generic` — Fallback profile for uncategorized archival pages (censuses, notarial deeds, indexes, mixed registers).
+- `civil-birth-it-kingdom` — Italian Kingdom civil birth acts (1866+), including marginal annotations.
+- `civil-marriage-two-sicilies` — Two Sicilies *solenne promessa di matrimonio* (1809–1865) with the church-celebration note.
+- `register-index-it` — Annual, decennial and separate index registers (line → act number).
+- `printed-list` — Printed or typed lists, one row per person.
 - `military-conscription-it` — Italian military conscription lists (*Liste di leva*, *Ruoli/Fogli matricolari*).
 - `parish-baptism-es` — Spanish and Latin American Catholic parish baptism registers.
 - `parish-latin-catholic` — Latin Catholic parish registers (baptisms, marriages, burials).
 - `passenger-list` — Ship passenger arrival and disembarkation lists.
 
 ## Using with AI coding agents (Claude Code, Codex, Gemini CLI)
+
+Where packages cannot be installed (for example a chat sandbox), build a self-contained skill bundle with `python scripts/build_skill_zip.py` (writes `dist/radici-skill.zip`, CLI vendored) and run it with `PYTHONPATH=<skill-dir>/vendor python3 -m radici`. If TLS verification fails against an archive whose root certificate your Python bundle lacks, install the optional extra `radici[truststore]` to use the system trust store.
 
 `radici` ships with an [Agent Skill](skills/radici/SKILL.md) and methodological reference guides in [`skills/radici/references/`](skills/radici/references/):
 
